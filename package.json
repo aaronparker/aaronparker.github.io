@@ -11,12 +11,12 @@
     "watch": "tailwindcss -i assets/css/main.css -o assets/css/style.css --watch"
   },
   "devDependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "lucide-static": "^1.84.0",
-    "simple-icons": "^16.39.0",
+    "lucide-static": "^1.88.0",
+    "simple-icons": "^16.40.0",
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {
