@@ -7,8 +7,6 @@ applyTo: "**/*.drawio,**/*.drawio.svg,**/*.drawio.png"
 
 > **Skill**: Load `.github/skills/draw-io/SKILL.md` for full workflow, XML recipes, and troubleshooting before generating or editing any `.drawio` file.
 
----
-
 ## Required Workflow
 
 Follow these steps for every draw.io task:
@@ -19,8 +17,6 @@ Follow these steps for every draw.io task:
 4. **Generate** valid mxGraph XML following the rules below
 5. **Validate** using `python .github/skills/draw-io/scripts/validate-drawio.py <file>`
 6. **Confirm** the file renders by opening it in VS Code with the draw.io extension (`hediet.vscode-drawio`)
-
----
 
 ## XML Structure Rules (Non-Negotiable)
 
@@ -46,8 +42,6 @@ Follow these steps for every draw.io task:
 - Every cell except id=0 must have `parent` pointing to an existing id
 - Children of a container (swimlane) use **coordinates relative to their parent**, not the canvas
 
----
-
 ## Mandatory Style Conventions
 
 ### Semantic Color Palette — Use consistently across the project
@@ -63,7 +57,7 @@ Follow these steps for every draw.io task:
 
 ### Always include on vertex shapes
 
-```
+```scp
 whiteSpace=wrap;html=1;
 ```
 
@@ -71,11 +65,9 @@ whiteSpace=wrap;html=1;
 
 ### Standard connectors
 
-```
+```scp
 edgeStyle=orthogonalEdgeStyle;html=1;
 ```
-
----
 
 ## Diagram-Type Quick Reference
 
@@ -87,8 +79,6 @@ edgeStyle=orthogonalEdgeStyle;html=1;
 | ER Diagram | `shape=table;childLayout=tableLayout` | `shape=tableRow`, `shape=partialRectangle` | `entityRelationEdgeStyle;endArrow=ERmany;startArrow=ERone` |
 | UML Class | `swimlane` per class | text rows for attributes/methods | `endArrow=block;endFill=0` (inherit), `dashed=1` (realize) |
 
----
-
 ## Layout Best Practices
 
 - Align all coordinates to the **10 px grid** (values divisible by 10)
@@ -98,11 +88,10 @@ edgeStyle=orthogonalEdgeStyle;html=1;
 - Default canvas: A4 landscape `1169 × 827` px
 - Maximum **40 cells per page** — split into multiple pages for larger diagrams
 - Add a **title text cell** at top of every page:
-  ```
+
+  ```scp
   style="text;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;align=center;"
   ```
-
----
 
 ## File and Naming Conventions
 
@@ -110,8 +99,6 @@ edgeStyle=orthogonalEdgeStyle;html=1;
 - Naming: `kebab-case` — e.g. `order-flow.drawio`, `database-schema.drawio`
 - Location: `docs/` or `architecture/` alongside the code they document
 - Multi-page: use one `<diagram>` element per logical view within the same `<mxfile>`
-
----
 
 ## Validation Checklist (run before every commit)
 
@@ -128,8 +115,6 @@ edgeStyle=orthogonalEdgeStyle;html=1;
 # Run automated validation
 python .github/skills/draw-io/scripts/validate-drawio.py <file.drawio>
 ```
-
----
 
 ## Reference Files
 

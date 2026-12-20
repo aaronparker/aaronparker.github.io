@@ -3,10 +3,12 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
+
 Custom Jekyll 4.4.1 theme for stealthpuppy.com, built with Tailwind CSS v4 and `@tailwindcss/typography`.
 
 ## Build Pipeline
-```
+
+```bash
 npm run build           # fonts + icons + css (full build)
 npm run build:css       # Tailwind only — run after ANY HTML or CSS change
 npm run build:icons     # Regenerates SVG icons from npm packages (OVERWRITES manual edits)
@@ -21,6 +23,7 @@ bundle exec jekyll build  # Production build to _site/
 ## Architecture
 
 ### Tailwind CSS v4
+
 - Config: `assets/css/main.css` → compiled to `assets/css/style.css`
 - Dark mode: `@custom-variant dark (&:where(.dark, .dark *))` — class-based via `.dark` on `<html>`
 - Accessible mode: `@custom-variant accessible` — `.accessible` class on `<html>` overlays yellow (`#fde047`) accent and high-contrast backgrounds; toggled by accessible-theme button in the topbar
@@ -30,13 +33,16 @@ bundle exec jekyll build  # Production build to _site/
 - `--sidebar-width: 280px` CSS token used by layout offset
 
 ### Accent Colour Theme System
+
 8 predefined accent themes + rainbow (animated `hue-rotate` via CSS `@property`):
+
 - Themes: blue, purple, pink, red, orange, amber, green, gray, rainbow
 - Applied as `.theme-{name}` class on `<html>`; swatches in sidebar footer
 - Three CSS tokens control all accent colouring: `--color-accent`, `--color-accent-dark`, `--color-accent-deepest`
 - Stored in `localStorage` under key `accent-theme`; `accent-theme.js` reads and applies on page load
 
 ### Colour Palette (dark / light)
+
 | Role | Dark | Light |
 |------|------|-------|
 | Page background | `slate-900` | `white` |
@@ -48,6 +54,7 @@ bundle exec jekyll build  # Production build to _site/
 | Muted text | `slate-400` | `gray-500` |
 
 ### Icon SVGs
+
 - Icons live in `_includes/icons/`
 - **`npm run build:icons` OVERWRITES icon files** — it runs `scripts/copy-icons.js` which copies fresh SVGs from npm packages
 - Simple Icons (GitHub, Bluesky, Ko-fi, Spotify): `scripts/copy-icons.js` injects `fill="currentColor"` on write, so it survives rebuilds
@@ -55,6 +62,7 @@ bundle exec jekyll build  # Production build to _site/
 - LinkedIn: inline SVG fallback with `fill="currentColor"` (removed from simple-icons)
 
 ### Layouts
+
 - `_layouts/base.html` — root HTML shell; body: `bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-300`; loads all core JS, modals, and conditional features (TOC, Mermaid, zoom)
 - `_layouts/default.html` — sidebar + mobile topbar + main content wrapper; includes back-to-top button and search modal
 - `_layouts/home.html` — homepage: hero section with site title/tagline, recent posts grid (up to 9), browse-by-category section
@@ -68,6 +76,7 @@ bundle exec jekyll build  # Production build to _site/
 - `_layouts/redirect.html` — standalone redirect (no `base.html`); meta refresh + JS redirect with canonical link
 
 ### Key Includes
+
 - `_includes/head.html` — `<head>` content: theme init script (prevents flash), meta tags, `{% seo %}`, favicon, Tailwind CSS, Geist fonts, RSS link, DNS prefetch
 - `_includes/sidebar.html` — fixed sidebar: avatar, nav (from `site.menu`), More section (Archive, RSS), social icons, 8+1 accent colour swatches
 - `_includes/footer.html` — copyright, CC BY-SA 4.0 link, Changelog link
@@ -81,7 +90,9 @@ bundle exec jekyll build  # Production build to _site/
 - `_includes/my-scripts.html` — empty hook file reserved for custom scripts
 
 ### JavaScript Modules (`assets/js/`)
+
 Each file is standalone (no bundler):
+
 - `dark-mode.js` — detects system preference vs. `localStorage.theme`; sets `.dark` on `<html>`; prevents white flash via early inline script
 - `accent-theme.js` — reads `localStorage['accent-theme']`, applies `.theme-{name}` class to `<html>`; exposes `setAccentTheme()` for sidebar swatches
 - `sidebar.js` — mobile sidebar toggle; focus trapping within open overlay; closes on Escape or backdrop click
@@ -93,21 +104,25 @@ Each file is standalone (no bundler):
 - `zoom.js` — medium-zoom image lightbox; capped 85vw/85vh; respects `prefers-reduced-motion`
 
 **Vendor libraries** (copied to `assets/js/` by `npm run build:fonts`):
+
 - `lunr.min.js` — full-text search engine (v2.3.9)
 - `medium-zoom.min.js` — image zoom library (v1.1.0)
 
 ### Collections & Permalinks
+
 - `featured_categories` → `/:name/` — category landing pages in `_featured_categories/`
 - `featured_tags` → `/tag-:name/` — tag pages in `_featured_tags/`
 - Posts permalink: `/:categories/:year-:month-:day-:title/`
 - Pagination: 10 posts per page at `/:num/`
 
 ### Data Files (`_data/`)
+
 - `authors.yml` — author profiles (name, picture with srcset, social links)
 - `resume.yml`, `publications.yml`, `presentations.yml`, `awards.yml` — used on the About/resume page
 - `projects.yml` — project listing data
 
 ### Post Front Matter
+
 ```yaml
 layout: post
 description: >
@@ -135,6 +150,7 @@ series_part: 1          # part number within the series (used for ordering)
 ## Resolved Issues & Patterns
 
 ### Unlayered CSS Override Pattern
+
 When a Tailwind utility (in `@layer utilities`) beats a component rule, add the override **outside any `@layer` block** at the bottom of `main.css`. This unlayered CSS wins the cascade unconditionally.
 
 ```css
@@ -144,54 +160,70 @@ When a Tailwind utility (in `@layer utilities`) beats a component rule, add the 
 ```
 
 ### Browser Cache After CSS Rebuild
+
 After `npm run build:css`, the Jekyll dev server serves the new file but the browser may cache the old one. Cache-bust in the console:
+
 ```js
 document.querySelector('link[rel="stylesheet"]').href = '/assets/css/style.css?v=' + Date.now();
 ```
 
 ### Post Hero Title Overlay
+
 The post hero (`_layouts/post.html`) uses dual-path rendering:
+
 - **With hero** (`page.image.path` set): title, metadata, and tags are rendered as an overlay on the image using a `linear-gradient(transparent → dark)` gradient background. Hero height is `clamp(360px, 48vw, 580px)`.
 - **Without hero**: traditional full header is shown below the topbar.
 
 Attribution pin (`.post-hero-credit`) sits top-right on the hero with a hover tooltip. Performance attributes on the hero `<img>`: `fetchpriority="high" loading="eager" decoding="auto"`.
 
 ### Outdated Content Warning
+
 Auto-shows in the post body if the publish date is >2 years ago OR if `outdated: true` is in front matter. Rendered before the article body inside `.post-content`.
 
 ### Series Navigation
+
 If `page.series` is defined, `post.html` filters `site.posts` by matching `series` value and sorts by `series_part`. The current post is bold and non-linked; all others are linked. Rendered before the article body.
 
 ### Social Share Buttons
+
 LinkedIn, Bluesky, and copy-link buttons are rendered after the post body. The copy-link button shows a "Copied!" state with visual feedback using JS.
 
 ### Image Spacing in Posts
+
 Image-only `<p>` paragraphs get special treatment to achieve ~8px spacing above/below instead of prose's default 28px+:
+
 - `margin-top: -20px; padding-top: 0.5rem` on `p:has(> img)` / `p:has(> a > img)` — negative margin cancels preceding paragraph's 20px margin-bottom via collapsing; padding provides the 8px gap
 - `line-height: 0` on the `<p>` and wrapping `<a>` eliminates phantom inline gap
 - Wrapping `<a>` set to `display: block`
 
 ### Related Posts Path Matching
+
 `post.path` in Jekyll includes a prefix (e.g. `_posts/2025-07-29-post.md`). Front matter stores bare filenames (`2025-07-29-post.md`). Use `where_exp` with `contains` rather than `where` with exact match:
+
 ```liquid
 {% assign related = site.posts | where_exp: "post", "post.path contains related_path" | first %}
 ```
 
 ### Liquid Ternary Operators
+
 Liquid does **not** support `{{ condition ? a : b }}`. Use `{% if %}...{% else %}...{% endif %}` instead.
 
 ### Grid/List View Toggle
+
 - Blog homepage (`_layouts/blog.html`) has `#posts-container` with toggle buttons `#view-grid-btn` / `#view-list-btn`
 - JavaScript at bottom of `blog.html` adds/removes `.posts-list` class and persists to `localStorage` under key `blog-view`
 - List layout CSS is unlayered (to beat `sm:grid-cols-2`): `#posts-container.posts-list { grid-template-columns: 1fr; }`
 
 ### Dark-Toggle & Social Link Hover
+
 Both `.dark-toggle` and `.sidebar__social-link` use the same hover pattern: `p-2 rounded-md` background highlight + colour change. Light mode overrides in `html:not(.dark)` block.
 
 ### TOC (Table of Contents)
+
 `toc.js` moves kramdown's `#markdown-toc` into `#toc-container` on `DOMContentLoaded`, then uses IntersectionObserver (`rootMargin: '0px 0px -60% 0px'`) to highlight the topmost visible heading. The aside uses `hidden xl:block` — `xl:block` overrides `hidden` at xl+ viewports (correct). Verified working after layout refactors.
 
 ### Responsive Breakpoints
+
 | Breakpoint | Post cards | TOC | Sidebar |
 |------------|-----------|-----|---------|
 | Mobile (<640px) | 1 column | hidden | overlay |
