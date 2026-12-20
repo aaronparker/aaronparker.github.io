@@ -8,6 +8,7 @@
     "build:icons": "node scripts/copy-icons.js",
     "build:fonts": "node scripts/copy-fonts.js",
     "build": "npm run build:fonts && npm run build:icons && npm run build:css",
+    "baseline:redesign": "node scripts/redesign-baseline.js",
     "watch": "tailwindcss -i assets/css/main.css -o assets/css/style.css --watch"
   },
   "devDependencies": {
