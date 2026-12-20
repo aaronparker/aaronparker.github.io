@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies Geist and Geist Mono variable fonts from npm packages into assets/fonts/
+// Copies self-hosted variable fonts from npm packages into assets/fonts/
 // This makes fonts self-hosted without depending on external CDNs.
 // Run via: npm run build:fonts
 
@@ -23,7 +23,8 @@ const fontsOutDir = path.join(__dirname, '..', 'assets', 'fonts');
 fs.mkdirSync(fontsOutDir, { recursive: true });
 
 const fonts = [
-  { pkg: '@fontsource-variable/geist', dest: 'geist' },
+  { pkg: '@fontsource-variable/sora', dest: 'sora' },
+  { pkg: '@fontsource-variable/dm-sans', dest: 'dm-sans' },
   { pkg: '@fontsource-variable/geist-mono', dest: 'geist-mono' },
 ];
 

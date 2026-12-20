@@ -12,8 +12,9 @@
 /* Accessible high-contrast theme — toggles via .accessible on <html> */
 @custom-variant accessible (&:where(.accessible, .accessible *));
 
-/* Self-hosted Geist fonts */
-@import "../../assets/fonts/geist/index.css";
+/* Self-hosted variable fonts */
+@import "../../assets/fonts/sora/index.css";
+@import "../../assets/fonts/dm-sans/index.css";
 @import "../../assets/fonts/geist-mono/index.css";
 
 /* Tailwind will scan these paths for utility classes */
@@ -31,7 +32,8 @@
 
 @theme {
   /* Fonts */
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Sora Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Code", monospace;
 
   /* Accent colour — indigo (default) */
@@ -99,6 +101,10 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 
   code, pre, kbd, samp {
