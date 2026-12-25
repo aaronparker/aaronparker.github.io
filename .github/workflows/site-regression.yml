@@ -1,0 +1,50 @@
+name: Site regression checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@d04c0ade5751d863a3a446549819cebffb0a6973
+        with:
+          ruby-version: "3.4.3"
+          bundler-cache: true
+          cache-version: 0
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build CSS and assets
+        run: npm run build
+
+      - name: Build site at root URL
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check root URL build
+        run: npm run test:site
+
+      - name: Build site with a base URL
+        run: bundle exec jekyll build --baseurl /ci-base
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check base URL build
+        run: npm run test:site -- --baseurl /ci-base

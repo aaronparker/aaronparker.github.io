@@ -1,0 +1,3181 @@
+{
+  "schemaVersion": 1,
+  "siteOrigin": "https://stealthpuppy.com",
+  "postsPerPage": 10,
+  "canonicalExemptions": [
+    "/google1b9bd801dde4de22.html"
+  ],
+  "staticRoutes": [
+    "/",
+    "/404.html",
+    "/about/",
+    "/AGENTS/",
+    "/applications/",
+    "/archive/",
+    "/assets/fonts/dm-sans/",
+    "/assets/fonts/dm-sans/CHANGELOG/",
+    "/assets/fonts/geist-mono/",
+    "/assets/fonts/geist-mono/CHANGELOG/",
+    "/assets/fonts/sora/",
+    "/assets/fonts/sora/CHANGELOG/",
+    "/automation/",
+    "/changelog/",
+    "/citrix/",
+    "/community_review/",
+    "/community/",
+    "/DESIGN/",
+    "/disclaimer/",
+    "/docs/agents/domain/",
+    "/docs/agents/issue-tracker/",
+    "/docs/redesign/00-project-brief/",
+    "/docs/redesign/01-current-state/",
+    "/docs/redesign/02-requirements/",
+    "/docs/redesign/04-design-directions/",
+    "/docs/redesign/05-design-system/",
+    "/docs/redesign/06-implementation-plan/",
+    "/evergreen/",
+    "/faqs/",
+    "/general/",
+    "/google1b9bd801dde4de22.html",
+    "/hardware/",
+    "/licence/",
+    "/microsoft/",
+    "/orgmessages/",
+    "/posts/",
+    "/PRODUCT/",
+    "/projects/",
+    "/tag-automation/",
+    "/tag-evergreen/",
+    "/tag-intune/",
+    "/tag-office/",
+    "/tag-powershell/",
+    "/user-experience-virtualzation-intune/",
+    "/vmware/"
+  ],
+  "redirects": {
+    "/user-experience-virtualzation-intune/": "/user-experience-virtualization-intune/"
+  },
+  "postAnchors": {
+    "/0xc0040357-the-server-referenced-by-array-servername-does-not-exist/": [],
+    "/200-app-v-recipes-tips-and-tricks-to-keep-you-busy/": [],
+    "/2015-os-deployment-automation-survey/": [],
+    "/4-lessons-avd/": [
+      "azure-virtual-desktop-is-an-azure-service-first",
+      "build-avd-on-a-solid-foundation",
+      "ensure-avd-service-urls-arent-blocked",
+      "rdp-can-perform-better-than-hdx",
+      "wrapping-up"
+    ],
+    "/400-app-v-recipes/": [],
+    "/a-quick-look-at-the-windows-vista-mmc-consoles/": [],
+    "/a-quick-look-at-work-folders-in-windows-server-2012-r2/": [
+      "server-configuration",
+      "client-configuration",
+      "conclusion"
+    ],
+    "/aac-42-and-swivel-pinsafe/": [],
+    "/access-based-enumeration-in-windows-server/": [],
+    "/access-gateway-423-includes-network-speed-setting/": [],
+    "/access-gateway-advanced-and-outlook-web-access-2007/": [],
+    "/access-gateway-advanced-edition-session-viewer/": [],
+    "/access-gateway-and-certificate-revocation-lists/": [],
+    "/access-gateway-and-http-error-500/": [],
+    "/access-gateway-citrix_admin_monitorexe-and-proxy-servers/": [],
+    "/access-gateway-hangs-when-changes-made-to-aac-logon-point/": [],
+    "/access-gateway-traffic-flow-diagram/": [],
+    "/access-gateway-vs-secure-gateway-part-1-a-case-of-mistaken-identity/": [],
+    "/access-gateway-vs-secure-gateway-part-2-its-in-the-details/": [
+      "licensing",
+      "presentation-server-integration",
+      "other-features",
+      "conclusion"
+    ],
+    "/acdc-vs-softbar-fight/": [],
+    "/active-directory-migration-tool-v30/": [],
+    "/adding-shell-extensions-to-app-v-packages/": [
+      "caveats",
+      "right-click-items-for-winrar",
+      "editing-the-msi",
+      "component-table",
+      "registry-table",
+      "featurecomponents-table",
+      "installexecutesequence-table",
+      "install-the-package"
+    ],
+    "/addressing-apple-bonjour-with-adobe-cs3-apps-on-softgrid/": [],
+    "/addressing-licensing-issues-with-adobe-cs3-apps-on-softgrid/": [],
+    "/adobe-cs3-app-v-45-and-0xc0150002/": [],
+    "/adobe-customisation-wizard-9-available/": [],
+    "/adobe-reader-81-direct-download-links/": [],
+    "/adobe-reader-81-released/": [],
+    "/adobe-reader-811-available/": [],
+    "/adobe-reader-xi-deployment/": [
+      "customisation",
+      "deployment",
+      "finally"
+    ],
+    "/adobe-readeracrobat-8-citrix-presentation-server-and-seamless-windows/": [],
+    "/adventures-in-access-gateway-45-upgrade/": [],
+    "/adventures-with-sap-gui-saplpd-and-terminal-server/": [],
+    "/an-archive-and-analysis-of-appv-tweets/": [],
+    "/an-exchange-2007-upgrade-is-like-a-poke-in-the-eye/": [],
+    "/announcing-the-server-app-v-recipes-tips-tricks-feed/": [],
+    "/app-v-4-6-released/": [],
+    "/app-v-45-putting-its-best-foot-forward/": [],
+    "/app-v-5-0-delivers-internet-explorer-plugin-nirvana/": [
+      "implementing-runvirtual",
+      "publishing-packages",
+      "enabling-a-connection-group",
+      "configure-runvirtual",
+      "the-end-to-installing-plugins"
+    ],
+    "/app-v-5-powershell-one-liners-adding-and-publishing-a-folder-of-app-v-client-packages/": [],
+    "/app-v-5-powershell-one-liners-adding-and-publishing-app-v-client-packages/": [],
+    "/app-v-5-powershell-one-liners-adding-and-publishing-app-v-server-packages/": [],
+    "/app-v-5-powershell-one-liners-sequencing-an-application/": [],
+    "/app-v-5-sequencer-template/": [],
+    "/app-v-and-sccm-2007-r2-are-virtualised-applications-delivered-the-same-way/": [],
+    "/app-v-books-from-packt-publishing-available-with-discounts-in-may/": [],
+    "/app-v-errors-00000006-and-000d3002-when-adding-packages/": [],
+    "/app-v-faq-1-what-is-application-virtualisation/": [
+      "how-application-virtualisation-works"
+    ],
+    "/app-v-faq-10-does-app-v-allow-me-to-run-applications-on-linux-or-mac-os/": [],
+    "/app-v-faq-11-what-are-the-dependencies-of-the-app-v-client/": [
+      "app-v-45",
+      "app-v-46"
+    ],
+    "/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client/": [
+      "quick-tip",
+      "resources"
+    ],
+    "/app-v-faq-13-how-do-i-configure-the-app-v-client-in-stand-alone-mode/": [
+      "importing-a-package-in-stand-alone-mode",
+      "resources"
+    ],
+    "/app-v-faq-14-can-i-configure-the-app-v-client-via-group-policy/": [
+      "group-policy-preferences",
+      "resources"
+    ],
+    "/app-v-faq-15-find-out-how-the-app-v-client-works/": [],
+    "/app-v-faq-16-where-can-i-find-information-on-sequencing-applications/": [],
+    "/app-v-faq-17-can-i-run-an-application-on-windows-7-that-was-sequenced-on-windows-xp/": [],
+    "/app-v-faq-18-can-i-virtualise-internet-explorer-with-app-v/": [
+      "microsofts-recommend-solutions",
+      "other-methods-of-delivering-internet-explorer",
+      "conclusion",
+      "resources"
+    ],
+    "/app-v-faq-19-does-app-v-replace-citrix-xenapp-or-remote-desktop-services/": [
+      "resources"
+    ],
+    "/app-v-faq-2-what-is-microsoft-application-virtualization/": [
+      "app-v-overview",
+      "app-v-components"
+    ],
+    "/app-v-faq-20-what-are-the-deployment-methods-for-app-v/": [
+      "resources"
+    ],
+    "/app-v-faq-21-does-the-delivery-method-change-how-applications-are-sequenced/": [
+      "guidelines-for-urls-in-osd-files",
+      "conclusion",
+      "resources"
+    ],
+    "/app-v-faq-22-do-i-need-to-backup-the-app-v-management-server/": [
+      "backing-up-the-content-share",
+      "what-if-you-lose-the-content-share-completely",
+      "backing-up-the-app-v-management-database",
+      "recovery-options-for-the-app-v-management-server",
+      "conclusion",
+      "resources"
+    ],
+    "/app-v-faq-23-how-do-i-troubleshoot-the-app-v-management-server/": [
+      "before-you-deploy",
+      "troubleshooting-tools",
+      "resources",
+      "knowledgebase-articles"
+    ],
+    "/app-v-faq-24-can-i-use-active-upgrade-without-rtsps/": [
+      "resources"
+    ],
+    "/app-v-faq-25-what-tools-does-microsoft-provide-for-appv/": [
+      "application-virtualization-sequencing-superflow",
+      "application-virtualization-dashboard",
+      "application-virtualization-dynamic-suite-composition-tool",
+      "application-virtualization-administrative-template-adm-template",
+      "application-virtualization-application-listing-tool",
+      "application-virtualization-cache-configuration-tool",
+      "application-virtualization-client-log-parser-utility",
+      "application-virtualization-sft-parser-tool",
+      "application-virtualization-sft-view",
+      "application-virtualization-msi-compat-transform",
+      "application-virtualization-best-practices-analyzer",
+      "application-virtualization-45-security-configuration-roles",
+      "msi-utility-for-microsoft-application-virtualization",
+      "resources"
+    ],
+    "/app-v-faq-26-what-3rd-party-tools-are-there-for-managing-app-v/": [
+      "paid-tools",
+      "free-tools",
+      "scripts",
+      "resources"
+    ],
+    "/app-v-faq-27-how-do-i-get-an-application-into-the-app-v-bubble-for-troubleshooting/": [
+      "the-old-way--editing-osd-files",
+      "a-better-way--use-sfttray-instead",
+      "bonus-methods",
+      "resources"
+    ],
+    "/app-v-faq-3-how-is-app-v-licensed/": [
+      "microsoft-app-v-for-desktops",
+      "microsoft-app-v-for-remote-desktop-services",
+      "technet-and-msdn-subscribers",
+      "app-v-management-server-and-streaming-server",
+      "are-any-of-the-components-available-separately",
+      "resources"
+    ],
+    "/app-v-faq-4-where-can-i-download-app-v/": [
+      "app-v-for-desktops",
+      "app-v-for-rds",
+      "technet-and-msdn-subscribers",
+      "app-v-46-service-packs",
+      "is-a-trial-version-of-app-v-available"
+    ],
+    "/app-v-faq-5-what-are-the-current-versions-of-app-v/": [
+      "app-v-client",
+      "app-v-management-server-and-streaming-server",
+      "app-v-sequencer",
+      "the-complete-list",
+      "resources"
+    ],
+    "/app-v-faq-6-what-are-the-system-requirements-for-app-v/": [
+      "app-v-desktop-client",
+      "app-v-remote-desktop-services-client",
+      "app-v-management-server-and-streaming--server",
+      "sql-server",
+      "app-v-sequencer",
+      "virtualisation",
+      "resources"
+    ],
+    "/app-v-faq-7-is-app-v-an-application-compatibility-solution/": [
+      "least-privilege",
+      "remote-desktop-services",
+      "application-versions-and-conflicts",
+      "resources"
+    ],
+    "/app-v-faq-8-can-i-use-application-compatibility-shims-with-app-v/": [
+      "resources"
+    ],
+    "/app-v-faq-9-can-app-v-be-used-to-run-16-bit-applications-on-windows-x64/": [
+      "resources"
+    ],
+    "/app-v-frequently-asked-question-series/": [],
+    "/app-v-management-pack-for-opsmgr-2007/": [],
+    "/app-v-mvp-renewed-for-2012/": [],
+    "/app-v-presentations-teched-australia-nz-2010/": [
+      "teched-australia",
+      "teched-new-zealand"
+    ],
+    "/app-v-resource-kit-tools-available/": [],
+    "/app-v-sequencer-fails-to-install/": [],
+    "/app-v-talk-at-wmug/": [],
+    "/app-v-talk-slide-deck/": [],
+    "/app-v-video-series-available-from-microsoft/": [],
+    "/app-v-white-papers/": [],
+    "/apple-tv-4-media-center/": [
+      "my-media-history-so-far",
+      "apple-tv-3",
+      "apple-tv-4",
+      "hardware-connection-and-initial-setup",
+      "video-sources",
+      "4k-content",
+      "power-consumption",
+      "user-experience",
+      "conclusions",
+      "other-uses"
+    ],
+    "/application-compatibility-and-softgrid/": [],
+    "/application-virtualisation-sequencing-superflow-available/": [],
+    "/application-virtualization-45-podcast/": [],
+    "/applications-vendors-and-citrix-presentation-server/": [],
+    "/applying-the-principle-of-least-privilege-to-user-accounts-on-windows-xp/": [],
+    "/appsense-environment-manager-8-x-baseline-configuration/": [
+      "introduction",
+      "an-environment-manager-baseline-configuration",
+      "the-configuration-in-detail",
+      "downloads"
+    ],
+    "/appv-46-sp1-sequencer-helps-you-implement-best-practices/": [
+      "sequencer-installation",
+      "sequencer-templates",
+      "preparing-for-sequencing",
+      "creating-packages",
+      "editing-packages",
+      "install-phase",
+      "first-run-tasks",
+      "identifying-potential-virtualization-issues",
+      "summary"
+    ],
+    "/appv-5-server-iis-prerequisites-powershell/": [],
+    "/appv-publishing-xendesktop-powershell/": [],
+    "/appv5-faq-deliver-office/": [
+      "general-resources",
+      "microsoft-office-2016",
+      "microsoft-office-2013",
+      "microsoft-office-2010"
+    ],
+    "/appv5-faq-download-appv5/": [
+      "microsoft-volume-license",
+      "microsoft-developer-network-msdn",
+      "additional-downloads",
+      "evaluating-app-v",
+      "previously"
+    ],
+    "/appv5-faq-license-appv5/": [
+      "physical-or-virtual-desktops",
+      "remote-desktop-services",
+      "understanding-licensing",
+      "additional-resources",
+      "previously"
+    ],
+    "/appv5-faq-suppress-uac-prompts/": [],
+    "/appv5-faq-training/": [],
+    "/appv5-faq-visualc-redistributables/": [
+      "1-rely-on-app-v-to-package-and-deliver",
+      "2-manage-runtimes-on-your-base-os-and-turn-off-the-feature",
+      "3-manage-runtimes-on-your-base-os-and-leave-the-feature-on"
+    ],
+    "/appv5-faq-what-is-appv5/": [
+      "additional-resources",
+      "previously"
+    ],
+    "/appv5-faq-what-versions-windows/": [
+      "application-virtualization-components",
+      "desktop-client",
+      "rds-client",
+      "management-server",
+      "publishing-server",
+      "reporting-server",
+      "additional-resources",
+      "previously"
+    ],
+    "/automate-intune-documentation-azure/": [
+      "backup-your-intune-configurations",
+      "generating-a-markdown-report",
+      "convert-the-markdown-to-pdf",
+      "code-and-pipeline-hosting-options",
+      "intune-backup-and-document-pipeline-with-azure-devops",
+      "backup-document-tag-publish-pipeline",
+      "configure-the-repository",
+      "configure-the-pipeline",
+      "configure-permissions",
+      "execute-the-pipeline",
+      "concluding",
+      "github-repository-template"
+    ],
+    "/automate-intune-documentation-github/": [
+      "backup-your-intune-configurations",
+      "generating-a-markdown-report",
+      "convert-the-markdown-to-pdf",
+      "code-and-pipeline-hosting-options",
+      "intune-backup-and-document-pipeline-with-github",
+      "backup-document-tag-workflow",
+      "release-workflow",
+      "configure-the-repository",
+      "workflow-code",
+      "backup-document-tag",
+      "release",
+      "concluding",
+      "github-repository-template"
+    ],
+    "/automate-sharefile-drive-mapper-install/": [
+      "extract-the-code-signing-certificate",
+      "installing-the-sharefile-drive-mapper-certificate",
+      "deploy-the-certificate-via-group-policy",
+      "install-the-certificate-via-certutilexe",
+      "deploying-the-drive-mapper-client",
+      "summary"
+    ],
+    "/automated-citrix-receiver-deployment-hangs-indefinitely/": [],
+    "/automating-the-xendesktop-7-virtual-desktop-agent-installation/": [],
+    "/automation-survey-results-build-master-images/": [
+      "building-a-master-image",
+      "whos-automating-their-deployments",
+      "next-up"
+    ],
+    "/automation-survey-results-deliver-images/": [
+      "image-delivery-solutions",
+      "observations",
+      "next-up"
+    ],
+    "/automation-survey-results-hypervisor/": [
+      "responses",
+      "what-platforms-are-used-to-host-your-virtual-desktop-environment",
+      "adjusted-results",
+      "average-user-count",
+      "next-up"
+    ],
+    "/automation-survey-results-update-images/": [
+      "updating-gold-images",
+      "patching-by-average-organisation-size",
+      "what-about-other",
+      "automation-reduces-risk",
+      "conclusion"
+    ],
+    "/automation-survey-results-vdi-platforms/": [
+      "major-desktop-virtualization-platforms",
+      "individual-virtual-desktop-solution-breakdown",
+      "running-xenapp-or-xendesktop-only",
+      "next-up"
+    ],
+    "/avd-w365-secure-authentication/": [
+      "entra-conditional-access-policy-details",
+      "assignments",
+      "access-controls",
+      "user-experience",
+      "why-no-prompts-for-re-authn",
+      "addressing-secure-requirements",
+      "improving-the-end-user-experience"
+    ],
+    "/avoiding-explorers-security-warning-prompts/": [],
+    "/better-screen-shots-for-documentation-and-blogging/": [
+      "taking-screen-shots-with-window-clippings",
+      "editing-screen-shots-with-paintnet",
+      "optimising-screen-shots-with-pngout",
+      "wrapping-up"
+    ],
+    "/better-together-networking-scenarios-with-vista-and-longhorn-server/": [],
+    "/blog-plug-vista-vitals/": [],
+    "/blogging-with-word-2007/": [],
+    "/bomberman-evolved/": [],
+    "/book-windows-server-2008-networking-and-network-access-protection/": [],
+    "/briforum-2014-hands-off-my-gold-image-the-slides/": [],
+    "/briforum-london-2012-slide-deck-for-the-definitive-guide-to-delivering-office-with-app-v/": [],
+    "/briforum-talk-office-and-app-v/": [],
+    "/building-dynamic-start-menus-with-access-based-enumeration/": [
+      "create-a-share-to-host-the-start-menu",
+      "improving-the-share-configuration",
+      "create-the-start-menus",
+      "redirect-the-start-menu",
+      "lets-see-what-it-looks-like",
+      "summary",
+      "more-resources"
+    ],
+    "/bypass-windows-live-installer-with-direct-install-downloads/": [],
+    "/can-i-virtualize-the-net-framework/": [
+      "visual-c-2005-sp1",
+      "visual-c-2008-sp1",
+      "visual-c-2010",
+      "net-framework-11--20--30--35--40",
+      "visual-j",
+      "visual-studio-2010-f-runtime-20",
+      "further-reading-and-resources"
+    ],
+    "/cddvd-writing-via-script-with-imapiv2/": [],
+    "/changes-to-dacl-settings-in-windows-vista/": [],
+    "/changing-icons-and-labels-for-mapped-drives/": [],
+    "/changing-the-citrix-web-interface-font-face/": [],
+    "/checklist-access-gateway-with-advanced-access-control/": [],
+    "/cisco-and-microsoft-unveil-joint-architecture-for-nac-nap-interoperability/": [],
+    "/citrix-aac-and-microsofts-nap/": [],
+    "/citrix-access-gateway-45-beta/": [],
+    "/citrix-access-gateway-and-scans-for-domain-membership/": [],
+    "/citrix-application-isolation-environment-launch-delays/": [],
+    "/citrix-client-and-hotfix-updates/": [],
+    "/citrix-drops-the-icon-ball/": [],
+    "/citrix-enters-the-profile-management-space/": [],
+    "/citrix-hotfix-turns-oracle-jinitiator-pink/": [],
+    "/citrix-presentation-server-client-package-9230-released/": [],
+    "/citrix-release-virtualised-ica-client/": [],
+    "/citrix-sharefile-drive-mapper/": [
+      "using-the-drive-mapper",
+      "enabling-the-citrix-sharefile-drive-mapper",
+      "installation",
+      "the-sharefile-drive-mapper-client",
+      "client-settings",
+      "client-settings-and-locations",
+      "group-policy-management",
+      "performance",
+      "final-thoughts"
+    ],
+    "/citrix-starts-blogging/": [],
+    "/citrix-synergy-2015/": [
+      "ive-got-99-problems-and-folder-redirection-is-every-one-of-them",
+      "geek-speak-tonight",
+      "geekovation",
+      "user-group-initiatives"
+    ],
+    "/citrix-workspace-app-microsoft-intune/": [
+      "windows-10",
+      "microsoft-store",
+      "powershell",
+      "re-package-citrix-workspace-app-for-windows-installer",
+      "hdx-realtime-media-engine",
+      "bonus-citrix-workspace-app-for-chrome",
+      "macos",
+      "convert-the-installer",
+      "distribute-with-intune",
+      "hdx-realtime-media-engine-1",
+      "ios",
+      "android",
+      "android-store-app",
+      "android-work-profile-app",
+      "wrap-up"
+    ],
+    "/cleaning-up-and-reducing-the-size-of-your-master-image/": [],
+    "/cli02-pd-new-features-in-app-v-45/": [],
+    "/cli09-is-microsoft-application-virtualization-discussion/": [],
+    "/client-side-performance-testing-coming-to-login-vsi/": [
+      "what-is-login-vsi",
+      "client-side-performance-testing",
+      "scenarios",
+      "additional-points"
+    ],
+    "/command-prompt-in-windows-7-7048/": [],
+    "/comparing-esata-to-usb-for-external-drives/": [],
+    "/comparing-user-profiles-sizes-for-office-suites/": [],
+    "/configmgr-intune-windows10-releases/": [
+      "the-modern-desktop",
+      "faster-release-schedules",
+      "download-the-slide",
+      "view-the-session"
+    ],
+    "/configure-vistas-kms-on-windows-server-2003/": [],
+    "/configuring-an-automatic-resolution-policy-for-offline-files-in-windows-7/": [
+      "why-do-we-need-an-automatic-resolution-policy",
+      "the-feature-does-exist",
+      "configuring-an-automatic-resolution-policy",
+      "implementing-a-policy",
+      "conclusion"
+    ],
+    "/configuring-hyper-v-virtual-networks-with-powershell/": [],
+    "/context-automation-mac-os-x/": [
+      "installing-controlplane",
+      "configuring-contexts",
+      "enabling-actions",
+      "action-details",
+      "life-is-good"
+    ],
+    "/converting-ctx114501-to-a-readable-format/": [],
+    "/country-of-origin-control-netscaler-azuread/": [
+      "saml-all-the-things",
+      "conditions-in-conditional-access-policies",
+      "enabling-country-of-origin"
+    ],
+    "/crash-the-isa-server-firewall-service-open-all-inbound-ports/": [],
+    "/creating-app-v-5-0-connection-groups-with-powershell/": [
+      "whats-in-a-definition-file",
+      "enter-powershell",
+      "examples",
+      "finally"
+    ],
+    "/creating-custom-metaframe-admins-with-vbscript-part-1/": [],
+    "/creating-custom-metaframe-admins-with-vbscript-part-2/": [],
+    "/ctp-award/": [],
+    "/custom-default-start-menu-intune/": [
+      "customise-with-powershell",
+      "looking-for-alternatives",
+      "packaging-a-start-menu-customisation",
+      "create-a-windows-installer-package",
+      "configure-the-enrolment-status-page",
+      "user-experience",
+      "wrapping-up"
+    ],
+    "/customise-logon-point-source-files/": [],
+    "/customise-the-windows-vista-default-user-profile/": [],
+    "/customising-office-2010-before-deployment/": [
+      "obtaining-and-running-the-office-customization-tool",
+      "before-customising-office-2010",
+      "creating-a-custom-installation"
+    ],
+    "/customising-the-presentation-server-client-installation-part-1/": [],
+    "/customising-the-presentation-server-client-installation-part-2/": [],
+    "/customize-the-windows-default-profile/": [
+      "multiple-methods",
+      "group-policy-as-a-last-resort",
+      "a-better-way---edit-the-default-profile-directly",
+      "editing-the-default-profile",
+      "finding-settings",
+      "editing-the-registry",
+      "pinning-and-unpinning-shortcuts",
+      "modifying-the-windows-libraries",
+      "implementing-a-script-to-modify-the-default-profile",
+      "example-scripts",
+      "windows-7",
+      "windows-81",
+      "summing-up"
+    ],
+    "/customizing-the-windows-8-1-start-screen-dont-follow-microsofts-guidance/": [],
+    "/cutepdf-f-a-i-l/": [],
+    "/daemon-tools-you-must-reboot-after-a-previous-operation/": [],
+    "/delay-on-windows-vista-with-redirected-desktop/": [],
+    "/delivering-citrix-xenapp-controllers-and-workers-with-the-microsoft-deployment-toolkit/": [],
+    "/delivering-office-with-app-v-error-0x80070424-installing-the-office-2010-deployment-kit/": [],
+    "/delivering-office-with-app-v-sequencer-recommendations/": [
+      "obtain-background-information",
+      "dos-and-donts",
+      "donts",
+      "dos",
+      "hardware",
+      "windows",
+      "sequencer",
+      "application-install-source",
+      "snapshots",
+      "sequencer-template",
+      "package-options",
+      "exclusions",
+      "using-the-sequencer-template"
+    ],
+    "/delivering-office-with-app-v-the-need-for-profile-management/": [
+      "multiple-app-v-packages-are-common",
+      "app-v-and-user-profiles",
+      "what-solution-should-i-use"
+    ],
+    "/delivering-office-with-app-v-the-user-profile/": [],
+    "/dell-owners-avoid-the-idt-92hdxxx-hd-audio-driver/": [],
+    "/delprof-what-the/": [],
+    "/deploy-adobe-reader-dc-intune-part2/": [
+      "updating-adobe-reader-dc",
+      "update-process",
+      "to-deploy-or-not-deploy",
+      "summary"
+    ],
+    "/deploy-adobe-reader-dc-microsoft-intune-part1/": [
+      "adobe-reader-dc-executable-installer",
+      "adobe-reader-windows-installer",
+      "customising-the-installer",
+      "summary"
+    ],
+    "/deploy-and-update-adobe-reader-with-gfi-languard/": [],
+    "/deploy-citrix-receiver-intune/": [
+      "citrix-receiver-for-windows-vs-citrix-receiver-for-windows-store",
+      "installing-citrix-receiver",
+      "deploying-via-intune",
+      "summary"
+    ],
+    "/deploy-enterprise-root-certificate-authority/": [
+      "basics",
+      "further-reading",
+      "deploying-an-enterprise-root-certificate-authority",
+      "installing-certificate-services",
+      "configuring-certificate-services",
+      "configuring-the-root-ca",
+      "configure-ca-extensions",
+      "configure-crl-publishing",
+      "setting-the-issued-certificate-validity-period",
+      "conclusion"
+    ],
+    "/deploy-enterprise-subordinate-certificate-authority/": [
+      "basics",
+      "further-reading",
+      "deploying-an-enterprise-subordinate-certificate-authority",
+      "installing-certificate-services",
+      "configure-dns",
+      "configuring-certificate-services",
+      "configuring-the-crl-distribution-point",
+      "issuing-the-subordinate-ca-certificate",
+      "configuring-the-subordinate-ca",
+      "viewing-the-ca-configuration-in-active-directory",
+      "conclusion"
+    ],
+    "/deploy-remoteapp-programs-start-menu-silently/": [
+      "creating-the-remoteapp-and-desktop-connections-configuration-file",
+      "adding-the-remoteapp-and-desktop-connection",
+      "advanced-configuration",
+      "more-reading"
+    ],
+    "/deploying-adobe-reader-8/": [
+      "updates"
+    ],
+    "/deploying-adobe-reader-81/": [
+      "obtaining-the-installation-files",
+      "disabling-unwanted-features",
+      "terminal-servers-and-browser-integration",
+      "hiding-menu-items",
+      "deployment-methods"
+    ],
+    "/deploying-adobe-reader-9-for-windows/": [
+      "downloading-adobe-reader",
+      "what-to-do-about-adobe-updater",
+      "extracting-reader-setup-files",
+      "creating-a-custom-transform-file",
+      "creating-a-custom-transform-with-adobe-customisation-wizard-9",
+      "disabling-menus-and-buttons",
+      "deploying-reader",
+      "updating-reader",
+      "managing-reader",
+      "what-now"
+    ],
+    "/deploying-adobe-reader-x/": [
+      "licensing-your-deployment",
+      "obtaining-the-adobe-customization-wizard",
+      "downloading-the-reader-x-msi",
+      "creating-a-custom-transform-for-reader-x",
+      "disabling-additional-menu-items",
+      "enforcing-protected-mode",
+      "finding-more-reader-preferences-and-policies",
+      "additional-reading"
+    ],
+    "/deploying-office-2007-with-group-policy-startup-scripts/": [],
+    "/deploying-winzip-110/": [],
+    "/diary-of-an-exchange-2007-upgrade-part-1/": [],
+    "/diary-of-an-exchange-2007-upgrade-part-2/": [],
+    "/diary-of-an-exchange-2007-upgrade-part-3/": [],
+    "/diary-of-an-exchange-2007-upgrade-part-4/": [],
+    "/diary-of-an-exchange-2007-upgrade-part-5/": [],
+    "/diary-of-an-exchange-2007-upgrade-part-6/": [],
+    "/did-you-know-that-app-v-45-cu1-is-not-beta/": [],
+    "/didnt-we-just-have-an-ad/": [],
+    "/die-microsoft-sans-serif-die/": [],
+    "/disable-adobe-updater-when-sequencing-cs3-apps/": [],
+    "/disable-adobe-updater-with-adobe-customization-wizard-8/": [
+      "disabling-adobe-updater-the-easy-way",
+      "creating-a-transform-file",
+      "installing-adobe-reader-8"
+    ],
+    "/disable-hibernation-before-enabling-hyper-v-on-a-laptop/": [],
+    "/disable-office-user-interface-elements/": [],
+    "/disable-the-browser-choice-screen/": [],
+    "/disabling-check-for-winzip-update/": [],
+    "/disk-usage-display-improvement-in-windows-vista/": [],
+    "/display-corruption-with-mobile-intel-gm45-chipset/": [],
+    "/dont-virtualize-adobe-reader-x/": [],
+    "/download-introduction-to-network-access-protection/": [],
+    "/download-introduction-to-windows-firewall-with-advanced-security/": [],
+    "/download-microsoft-consulting-services-sequencing-guide/": [],
+    "/download-protecting-a-network-from-unmanaged-clients/": [],
+    "/download-system-center-configuration-manager-sms-network-access-protection-process-flow/": [],
+    "/dynamic-device-collections-intune/": [
+      "introduction",
+      "use-cases",
+      "dynamic-device-collections-without-configmgr",
+      "components",
+      "advanced-hardware-and-software-inventory-with-intune",
+      "kql-queries",
+      "azure-ad-group",
+      "azure-logic-app",
+      "schedule",
+      "remove-existing-group-members",
+      "query-log-analytics",
+      "query-the-microsoft-graph",
+      "authentication",
+      "parse-the-output",
+      "add-devices-to-the-group",
+      "concluding",
+      "code"
+    ],
+    "/dynamic-groups-azure-virtual-desktop/": [
+      "overview",
+      "how-devicedevicephysicalids-works",
+      "prerequisites",
+      "rule-builder",
+      "creating-the-group-in-entra-id",
+      "assigning-policies-and-profiles",
+      "considerations"
+    ],
+    "/dynamic-software-update-rings/": [
+      "dynamic-groups",
+      "software-update-rings",
+      "assigning-devices",
+      "dynamic-software-update-rings",
+      "dynamic-software-updates",
+      "wrapping-up"
+    ],
+    "/dynamic-suite-composition-and-short-names/": [],
+    "/eliminate-the-windows-start-navigation-sound/": [],
+    "/enable-appv-uev-windows-10/": [
+      "filter-drivers",
+      "enabling-the-app-v-client",
+      "enabling-the-ue-v-client",
+      "disabling-the-app-v-and-ue-v-clients",
+      "finally"
+    ],
+    "/enable-streaming-from-file-in-softgrid-45/": [],
+    "/enabling-modern-authentication-office/": [
+      "enabling-modern-authentication",
+      "enabling-modern-authentication-for-exchange-online",
+      "enabling-modern-authentication-for-skype-for-business-online",
+      "desktop-configuration",
+      "single-sign-on-with-azure-ad-connect",
+      "user-experience",
+      "outlook",
+      "skype-for-business",
+      "onedrive-for-business",
+      "conclusion"
+    ],
+    "/error-with-outlk12adm/": [],
+    "/esker-tun-plus-requires-administrative-access/": [],
+    "/event-id-11708-logged-when-installing-application-error-reporting/": [],
+    "/event-search/": [],
+    "/evergreen-change-2025/": [
+      "background",
+      "the-issue",
+      "addressing-the-issue",
+      "move-evergreen-to-a-github-organisation",
+      "move-per-application-functions-to-a-dedicated-repository",
+      "creating-a-method-to-download-per-application-functions",
+      "how-update-evergreen-works",
+      "faqs"
+    ],
+    "/evergreen-workbench-release/": [
+      "installing-the-desktop-workbench",
+      "apps-view",
+      "dynamic-filters",
+      "favourites-and-column-management",
+      "download-view",
+      "library-view",
+      "import-tab",
+      "microsoft-intune-win32-apps",
+      "nerdio-manager-shell-apps",
+      "microsoft-365-apps",
+      "authentication",
+      "install-view",
+      "update-view",
+      "settings",
+      "log-panel",
+      "wrap-up",
+      "bonus-web-workbench"
+    ],
+    "/evergreen-workbench/": [
+      "why-a-workbench",
+      "the-workbench-editions",
+      "the-web-workbench",
+      "dashboard",
+      "browsing-and-filtering-apps",
+      "searching",
+      "other-features",
+      "the-desktop-workbench",
+      "installing-and-launching",
+      "apps-and-downloads",
+      "library-management",
+      "import---microsoft-intune-and-nerdio-manager",
+      "install",
+      "settings",
+      "wrap-up"
+    ],
+    "/exchange-server-2007-and-public-folder-replicas/": [],
+    "/export-your-product-keys-before-your-technet-subscription-expires/": [],
+    "/fatal-error-during-windows-setup/": [],
+    "/files-not-moved-to-the-recycle-bin/": [],
+    "/firefox-on-vista-doesnt-have-to-be-so-ugly/": [],
+    "/first-annual-european-app-v-user-group/": [],
+    "/fixing-explorers-security-warning-prompts/": [],
+    "/fixing-windows-briefcase/": [],
+    "/flash-player-10-available-still-no-x64-support/": [],
+    "/flex-profiles-6-is-available/": [],
+    "/folder-redirection-2015-part-1/": [
+      "why-folder-redirection",
+      "2015-testing-focus",
+      "smb-21-vs-smb-302-io-and-throughput-performance",
+      "smb-21-vs-302-logon-times",
+      "part-2"
+    ],
+    "/folder-redirection-2015-part-2/": [
+      "file-server-capacity-tool",
+      "file-server-capacity-tool-cpu-performance",
+      "looking-at-the-impact-of-anti-virus",
+      "file-server-capacity-tool-disk-performance",
+      "part-3"
+    ],
+    "/folder-redirection-2015-part-3/": [
+      "file-access-performance",
+      "recommendations",
+      "determining-the-version-of-smb-negotiated",
+      "summary"
+    ],
+    "/folder-redirection-offline-files-appsense-datanow-35/": [
+      "redirected-folders-and-offline-files",
+      "what-is-appsense-datanow",
+      "approaches-to-integrating-user-folders-with-datanow",
+      "appliance-configuration",
+      "implementation",
+      "mac-client-experience",
+      "web-client-experience",
+      "conclusion"
+    ],
+    "/forefront-client-security-beta-available/": [],
+    "/free-microsoft-visio-resources/": [],
+    "/free-msi-editor-insted/": [],
+    "/fslogix-containers-capacity/": [
+      "why-containers",
+      "managing-profile-size",
+      "setting-container-size",
+      "concurrent-access-and-multiple-sessions",
+      "profile-container-exclusions",
+      "prune-the-profile",
+      "avanite-webdata-control",
+      "office-365-considerations",
+      "outlook",
+      "onedrive-for-business",
+      "microsoft-teams",
+      "3rd-party-apps",
+      "container-maintenance",
+      "storage",
+      "reporting-on-container-sizes",
+      "summary"
+    ],
+    "/fslogix-profile-containers-redirections/": [
+      "why",
+      "we-need-your-help",
+      "how-to-contribute",
+      "convert-the-list-into-redirectionsxml",
+      "install-the-script",
+      "example-usage",
+      "paths-in-redirecitonscsv"
+    ],
+    "/get-ready-now-to-deploy-internet-explorer-8/": [],
+    "/getting-rid-of-that-unblock-button/": [],
+    "/go-deep-with-appvirt/": [],
+    "/goodbye-wordpess-hello-jekyll/": [
+      "so-long-wordpress",
+      "pushing-me-over-the-edge",
+      "why-jekyll",
+      "markdown-all-the-things",
+      "getting-out-of-wordpress",
+      "working-with-jekyll",
+      "optimising-images",
+      "tools",
+      "results",
+      "stats",
+      "github-pages--cloudflare",
+      "page-rules",
+      "considerations"
+    ],
+    "/google-chrome-on-windows-7-x64/": [],
+    "/group-policy-application-deployment-done-right/": [
+      "active-directory",
+      "dns",
+      "distributed-file-system",
+      "summary"
+    ],
+    "/group-policy-diagnostic-best-practice-analyzer/": [],
+    "/group-policy-preference-client-side-extensions-available/": [],
+    "/group-policy-scripts-can-fail-due-to-uac/": [],
+    "/hands-off-my-gold-image-a-recap-from-citrix-synergy-2013/": [
+      "why-is-automation-important",
+      "whos-doing-it",
+      "how-do-you-do-it",
+      "wrapping-up"
+    ],
+    "/hands-off-my-gold-image-automating-citrix-xenapppvs-image-creation/": [
+      "requirements",
+      "setup-and-configure-mdt",
+      "import-os-binaries-and-scripts",
+      "create-a-task-sequence",
+      "create-the-pvs-image",
+      "the-pieces",
+      "finally"
+    ],
+    "/hands-off-my-gold-image-microsoft-deployment-toolkit-details/": [
+      "hosting-mdt",
+      "customsettingsini"
+    ],
+    "/hands-off-my-gold-image-the-scripts/": [
+      "approach-to-scripting",
+      "script-details",
+      "microsoft-net-framework-4-full",
+      "citrix-xenapp-65",
+      "citrix-xenapp-hotfixes",
+      "citrix-provisioning-services-device-target-x64",
+      "citrix-xenconvert-x64-2x",
+      "convert-xenapp-pvs-image",
+      "finally"
+    ],
+    "/hands-off-my-gold-image-the-task-sequence/": [
+      "importing-the-task-sequence",
+      "about-the-task-sequence",
+      "about-unattendxml"
+    ],
+    "/hands-off-my-gold-image-video-automated-pvs-image-deploy-and-capture/": [],
+    "/hands-off-my-gold-image-video-powershell-mdt-atlantis-ilio-and-xendesktop-deployment/": [],
+    "/hands-off-my-gold-image-video-windows-8-zero-touch-deployment/": [],
+    "/hey-look-a-developer-who-gets-it/": [],
+    "/hiding-the-vmware_user-account-in-windows-7/": [],
+    "/high-colour-icons-for-citrix-presentation-server-applications/": [],
+    "/hotfix-5-for-advanced-access-control-42/": [],
+    "/how-im-using-feeddemon-3-1-to-make-sense-of-the-citrix-community-blog-feed/": [],
+    "/how-to-add-office-2007-html-rendering-support-in-aac/": [],
+    "/how-to-move-a-storage-group-in-a-cluster-continuous-replication-environment/": [],
+    "/hp-and-vmware-team-to-reinvent-the-wheel/": [],
+    "/igel-disrupt-nashville/": [],
+    "/iis-70-manager-released-rsat-soon-too/": [],
+    "/iis-and-site-identifiers/": [],
+    "/iis6-ica-and-404-not-found/": [],
+    "/implement-workaround-appv-kb2984972/": [
+      "implementing-the-workaround",
+      "group-policy-preferences",
+      "powershell"
+    ],
+    "/in-defence-of-the-windows-server-2008-step-by-step-guides/": [],
+    "/inaugural-melbourne-cugc-dec-2016/": [
+      "agenda",
+      "sponsor",
+      "location"
+    ],
+    "/information-about-windows-server-2008-sp2-and-windows-vista-sp2/": [],
+    "/install-the-windows-deployment-services-console-on-vista/": [],
+    "/installing-microsoft-update-standalone-packages-silently/": [],
+    "/installing-office-2007-beta-2-over-office-2003/": [],
+    "/installing-office-2007-on-terminal-server/": [],
+    "/intel-graphics-and-the-dynamically-generated-dll/": [],
+    "/intel-nuc6i5syb-home-lab/": [
+      "intel-nuc6i5syb--nuc6i5syh-hardware",
+      "cpu",
+      "ssds",
+      "ram",
+      "installing-ram-and-ssds",
+      "configuration",
+      "installing-windows",
+      "performance",
+      "conclusion"
+    ],
+    "/intel-vpro-and-network-access-protection/": [],
+    "/intune-company-portal-macos/": [
+      "intune-web-enrollment",
+      "intune-company-portal-for-macos-experience"
+    ],
+    "/intune-endpoint-privilege-management/": [
+      "with-great-power-comes-great-responsibility",
+      "which-scenarios-is-endpoint-privilege-management-good-for",
+      "wrap-up"
+    ],
+    "/intunecd-local-environment/": [
+      "running-intunecd-locally",
+      "authentication",
+      "prerequisites",
+      "platform-configuration",
+      "windows",
+      "wsl2-and-linux",
+      "macos",
+      "wrap-up"
+    ],
+    "/is-it-legal-to-virtualize-apple-itunes/": [],
+    "/isa-client-spy/": [],
+    "/isa-server-2004-service-pack-3/": [],
+    "/isa-server-2004-to-2006-upgrade/": [
+      "published-public-web-sites",
+      "routing-and-remote-access"
+    ],
+    "/isa-server-2006-and-ldap-authentication/": [],
+    "/isa-server-2006-supportability-update/": [],
+    "/issues-sequencing-adobe-reader-7-or-8-in-app-v-45/": [],
+    "/ivanti-application-control-message-boxes/": [
+      "default-message-boxes",
+      "creating-better-message-boxes",
+      "looking-for-inspiration",
+      "updating-ivanti-application-control-message-boxes",
+      "access-denied",
+      "self-elevation",
+      "system-controls",
+      "be-aware-of-high-dpi-displays",
+      "conclusion"
+    ],
+    "/juggling-java-vms/": [],
+    "/juggling-sun-java-runtimes-in-app-v/": [
+      "introduction",
+      "building-the-pre-sequencing-environment",
+      "installing-and-capturing-the-jre",
+      "testing-the-package"
+    ],
+    "/just-how-do-exclusions-in-app-v-packages-work/": [
+      "why-exclude",
+      "exclusions-apply-at-sequencing-time-only",
+      "creating-a-package-for-testing",
+      "how-the-virtual-file-system-interacts-with-the-real-file-system",
+      "how-the-virtual-registry-interacts-with-the-real-registry",
+      "why-write-to-the-real-registry",
+      "how-to-write-to-the-real-registry",
+      "where-to-from-here"
+    ],
+    "/keeping-the-windows-vista-user-folder-clean/": [],
+    "/lab-server-to-run-esxi-hyper-v/": [
+      "picking-a-cpu",
+      "selecting-a-motherboard",
+      "filling-it-with-ram",
+      "housing-the-rig-in-a-case",
+      "keeping-it-cool",
+      "snorage",
+      "powering-the-beast",
+      "miscellaneous-additions",
+      "thoughts-on-building-this-pc",
+      "performance",
+      "spec-list"
+    ],
+    "/laptop-battery-life-reaches-76-hours-and-56-minutes/": [],
+    "/latest-receiver-version-powershell/": [],
+    "/learning-to-live-in-harmony-with-the-sccm-and-app-v-clients/": [],
+    "/lessons-from-the-field-backup-active-directory/": [],
+    "/lessons-from-the-field-presentation-server/": [],
+    "/link-access-gateway-451-hotfix/": [],
+    "/link-an-introduction-to-network-access-protection/": [],
+    "/link-introduction-to-server-domain-isolation-with-windows/": [],
+    "/link-microsoft-cluster-configuration-validation-wizard/": [],
+    "/link-update-for-publishing-exchange-server-2007-for-isa-server-2006/": [],
+    "/link-using-isa-server-to-extend-server-and-domain-isolation-interoperability/": [],
+    "/loading-local-appvirtsoftgrid-packages-on-windows-vista/": [],
+    "/looking-for-adobe-flash-player-download-links/": [
+      "adobe-flash-player",
+      "adobe-shockwave-player"
+    ],
+    "/m365apps-frontline-workers/": [
+      "supporting-frontline-workers-on-a-single-image",
+      "enable-the-microsoft-365-apps-in-viewer-mode",
+      "hide-microsoft-outlook-and-onenote",
+      "implement-web-application-alternatives",
+      "default-mail-handler",
+      "wrap-up"
+    ],
+    "/m365apps-package-factory/": [
+      "the-problem",
+      "anatomy-of-a-microsoft-365-apps-win32-package",
+      "the-solution",
+      "requirements",
+      "powershell-modules",
+      "configuration-files",
+      "using-the-packager",
+      "clone-the-repository",
+      "authentication",
+      "entra-id-app-registration",
+      "import-a-package",
+      "package-version",
+      "assignments-and-supersedence",
+      "automating-the-packager",
+      "git-and-github-actions",
+      "new-package-workflow",
+      "update-binaries-workflow",
+      "workflow-secrets",
+      "wrap-up"
+    ],
+    "/m365apps-single-package/": [
+      "viewer-mode",
+      "what-about-access",
+      "fslogix-app-masking-for-access",
+      "wrap-up"
+    ],
+    "/mac-mini-home-server/": [
+      "i-need-a-new-server",
+      "why-a-mac-mini",
+      "set-up-a-mac-mini-as-a-server",
+      "hardware-setup",
+      "first-boot-setup",
+      "performance-and-power-settings",
+      "sharing-settings",
+      "homebrew",
+      "dns-filtering-with-adguard-home",
+      "extending-apple-homekit-with-homebridge",
+      "remote-hardware-monitoring-with-istatistica",
+      "serving-up-media-with-plex-server",
+      "download-torrents-with-transmission",
+      "usage-and-observations"
+    ],
+    "/machine-creation-services-storage-capacity/": [
+      "what-is-machine-creation-services",
+      "machine-creation-services-vm-components",
+      "what-about-dedupe-and-compression",
+      "conclusion",
+      "articles"
+    ],
+    "/mailbag-deploying-multiple-editions-of-office-2010-with-app-v/": [
+      "question",
+      "answer"
+    ],
+    "/mailbag-pre-caching-app-v-4-6-packages-on-laptops-using-appsense-environment-manager-8/": [
+      "the-logic",
+      "implementing"
+    ],
+    "/malware-removal-starter-kit/": [],
+    "/managing-control-panel-in-windows-vista/": [],
+    "/managing-product-activation-with-a-technet-subscription-and-msdn-too/": [
+      "what-do-you-get-with-a-technet-subscription",
+      "strategies-for-managing-production-activations",
+      "using-the-vamt-to-track-activations-and-product-keys"
+    ],
+    "/managing-universal-apps-microsoft-intune/": [
+      "requirements-for-microsoft-intune",
+      "azure-active-directory",
+      "licensing-microsoft-intune",
+      "setting-up-intune",
+      "connect-intune-to-the-windows-store-for-business",
+      "managing-universal-apps",
+      "targeting-apps",
+      "updates",
+      "intune-company-portal",
+      "online-vs-offline-distribution",
+      "conclusion"
+    ],
+    "/may-user-group-presentations/": [],
+    "/mcs-capacity-sizing-hyper-v/": [
+      "gold-image",
+      "how-large-is-the-gold-image",
+      "mcs-machine-catalogs",
+      "temporary-cache-sizes-with-default-configurations",
+      "appdisks",
+      "personal-vdisks",
+      "base-disk",
+      "virtual-machines",
+      "clones-with-differencing-disks",
+      "full-clones",
+      "virtual-machine-sizing-on-hyper-v",
+      "common-files",
+      "delta-clones-and-full-clones",
+      "other-files",
+      "recommendations",
+      "calculating-capacity",
+      "conclusion"
+    ],
+    "/measure-impact-folder-redirection/": [
+      "previously-in-this-series",
+      "measuring-the-impact-on-logon-performance",
+      "logon-times-of-different-profile-sizes-and-no-folder-redirection",
+      "logon-times-of-different-profile-sizes-with-folder-redirection-enabled",
+      "logon-times-of-different-profile-sizes-with-citrix-profile-management",
+      "measuring-the-impact-on-file-server-load-on-logon-performance",
+      "logon-times-of-different-profile-sizes-and-no-folder-redirection-1",
+      "logon-times-of-different-profile-sizes-with-folder-redirection-enabled-1",
+      "logon-times-of-different-profile-sizes-with-citrix-profile-management-1",
+      "conclusion"
+    ],
+    "/melbourne-cugc-october-2017-meetup/": [
+      "agenda",
+      "cugc-community-presentation",
+      "sponsor",
+      "special-announcement"
+    ],
+    "/microsoft-application-virtualization-45-security-configuration-roles/": [],
+    "/microsoft-application-virtualization-best-practices-analyzer/": [],
+    "/microsoft-deployment-available-on-download-centre/": [],
+    "/microsoft-issues-update-to-fix-disabling-autorun/": [],
+    "/microsoft-office-click-to-run-for-office-2010-kb-articles-help-explain-how-office-runs-under-app-v/": [],
+    "/microsoft-surface-3-review/": [
+      "background",
+      "why-the-surface-3",
+      "hardware",
+      "using-the-surface",
+      "ports",
+      "keyboard",
+      "touch-screen",
+      "software",
+      "what-i-use",
+      "continuum",
+      "cortana",
+      "performance",
+      "conclusion"
+    ],
+    "/microsoft-systems-manager-softgrid-4/": [],
+    "/migrate-a-certificate-from-secure-gateway-to-access-gateway/": [],
+    "/migrating-packages-from-app-v-4-x-to-app-v-5-0/": [],
+    "/monitoring-mdt-task-sequences-with-powershell/": [
+      "using-powershell-with-mdt",
+      "the-complete-script"
+    ],
+    "/monitoring-windows-10-intune-mdm/": [
+      "intune-client-vs-mdm",
+      "monitoring-for-mdm-clients",
+      "signing-up-for-oms",
+      "customising-oms",
+      "deploying-the-oms-agent-via-mdm",
+      "conclusion"
+    ],
+    "/more-on-softgrid-and-adobe-acrobat/": [
+      "further-reading"
+    ],
+    "/msi-live-update-disables-user-account-control/": [],
+    "/msi-utility-for-microsoft-application-virtualization-available/": [],
+    "/mvp-in-app-v-for-2011/": [],
+    "/my-new-favourite-firefox-extension/": [],
+    "/my-product-code-is-bigger-than-yours/": [],
+    "/my-samsung-p2-review-great-device-with-room-for-improvement/": [],
+    "/my-windows-box-has-insomnia/": [],
+    "/nap-component-diagram/": [],
+    "/nap-mvp-webcast-available-to-all/": [],
+    "/nap-podcast-with-the-converging-network/": [],
+    "/nap-to-be-removed-from-windows-vista/": [],
+    "/nerdio-shell-apps-p1/": [
+      "winget-vs-shell-apps--evergreen",
+      "powershell-module",
+      "application-definitions",
+      "importing-a-shell-app",
+      "create-a-storage-account",
+      "import-the-module",
+      "authentication",
+      "read-the-application-definition",
+      "find-the-application-details",
+      "create-the-shell-app",
+      "update-the-shell-app-with-a-new-version",
+      "summary"
+    ],
+    "/nerdio-shell-apps-p2/": [
+      "tools-to-build-a-pipeline",
+      "a-note-on-secure-environments",
+      "devops-project",
+      "configure-authentication",
+      "configure-permissions",
+      "configure-pipeline-variables",
+      "create-the-pipeline",
+      "pipeline-code",
+      "summary"
+    ],
+    "/nerdio-shell-apps-p3/": [
+      "custom-applications",
+      "example-application",
+      "detection-script",
+      "install-script",
+      "uninstall-script",
+      "preparing-a-package",
+      "summary"
+    ],
+    "/netscaler-azure-ad-conditional-access/": [
+      "modern-authentication-for-netscaler",
+      "building-the-solution",
+      "adding-an-app-to-azure-ad",
+      "configuring-netscaler-for-saml-authentication",
+      "callback-url",
+      "citrix-receiver",
+      "access-control",
+      "single-sign-on",
+      "conditional-access",
+      "non-compliant-devices",
+      "conclusion"
+    ],
+    "/network-access-protection-technet-forum/": [],
+    "/new-group-policy-white-papers/": [],
+    "/new-java-runtime-coming-set-phasers-to-yawn/": [
+      "silent-install"
+    ],
+    "/no-app-v-on-windows-7-for-now/": [],
+    "/no-preview-for-you/": [],
+    "/no-redirected-folders-just-wait-longer/": [],
+    "/now-thats-not-what-i-expected/": [],
+    "/objective-7-error-logging-access-denied/": [],
+    "/office-2007-deployment-via-group-policy/": [],
+    "/office-2013-customization/": [
+      "use-preference-over-policy",
+      "office-customization",
+      "user-settings-recommendations"
+    ],
+    "/office-365-proplus-deploy-intune/": [
+      "creating-the-office-365-proplus-application",
+      "assign-the-app",
+      "summary"
+    ],
+    "/one-click-citrix-access-management-console-uninstall/": [],
+    "/one-profile-or-two-or-three-or/": [],
+    "/onedrive-intune-folder-redirection/": [
+      "how-folder-redirection-works",
+      "implementing-folder-redirection-in-powershell",
+      "deploying-with-microsoft-intune",
+      "configuring-onedrive",
+      "summary",
+      "bonus"
+    ],
+    "/onedrive-knownfoldermove-loganalytics/": [
+      "collecting-the-data",
+      "determine-the-location-of-user-folders",
+      "collect-user-folder-sizes",
+      "collect-onedrive-known-folder-move-status",
+      "creating-the-report",
+      "log-analytics",
+      "importing-data-into-azure-monitor",
+      "endpoint-analytics-proactive-remediations",
+      "run-the-script-on-endpoints",
+      "build-a-workbook",
+      "finally"
+    ],
+    "/outlook-2007-icon-already-in-vista/": [],
+    "/page-cannot-be-displayed-in-mcafee-epo/": [],
+    "/patchmypc-azure/": [
+      "the-customers-environment",
+      "system-requirements",
+      "azure-architecture",
+      "networking",
+      "virtual-machine",
+      "vm-configurations",
+      "resource-costs",
+      "variable-costs",
+      "patch-my-pc-configuration",
+      "automating-deployment-of-a-patch-my-pc-publisher-vm",
+      "summary"
+    ],
+    "/performing-vsphere-vm-ram-overhead-lookups-in-excel/": [],
+    "/persistent-v-non-persistent/": [
+      "persistency",
+      "defining-terms",
+      "who-are-we-talking-to",
+      "whats-makes-the-modern-desktop",
+      "virtual-desktops",
+      "remote-desktop-services",
+      "considerations"
+    ],
+    "/pismo-file-mount-for-using-isos-in-windows-7/": [],
+    "/placing-the-softgrid-user-data-directory/": [],
+    "/planning-and-deploying-group-policy-this-is-for-you/": [],
+    "/podcasting-with-citrix-france/": [],
+    "/policymaker-and-internet-explorer-7/": [],
+    "/powershell-10-released-for-windows-vista/": [
+      "overview",
+      "system-requirements"
+    ],
+    "/powershell-download-import-updates-mdt/": [
+      "get-latestupdate",
+      "output",
+      "import-update",
+      "using-both-scripts-to-download-and-import-updates-into-mdt",
+      "future"
+    ],
+    "/powershell-on-windows-server-core/": [],
+    "/powershell-versions-across-machines-platforms/": [
+      "visual-studio-code",
+      "user-interface",
+      "integration-with-powershell",
+      "github",
+      "getting-started-with-github",
+      "github-desktop",
+      "integrating-git-with-visual-studio-code",
+      "conclusion"
+    ],
+    "/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/": [
+      "features-to-control-in-an-enterprise",
+      "locking-down-and-controlling-firefox-options",
+      "local-settingsjs",
+      "mozillacfg",
+      "overrideini",
+      "userchromecss",
+      "installing-firefox",
+      "finally",
+      "further-reading"
+    ],
+    "/presentation-server-and-the-sun-java-vm/": [],
+    "/presentation-server-client-10-still-uses-windows-help/": [],
+    "/prevent-terminal-server-help-from-displaying-at-logon/": [],
+    "/print-migrator-utility-included-in-windows-vistalonghorn-server/": [],
+    "/product-key-issues-when-installing-the-microsoft-office-2010-deployment-kit-for-app-v/": [],
+    "/profile-changes-in-windows-vistalonghorn-server/": [],
+    "/profile-clean-up-script/": [],
+    "/project-vrc-vdi-sbc-2015-survey/": [],
+    "/protect-cloud-jump-box-duo-free/": [
+      "adding-mfa-to-a-jump-box",
+      "setup",
+      "installing-the-duo-agent",
+      "logon-experience",
+      "denied-logons",
+      "summary"
+    ],
+    "/protecting-outlook-web-access-with-rsa-authentication/": [
+      "requirements",
+      "installation"
+    ],
+    "/providing-redirected-start-menus-to-laptops/": [],
+    "/publishing-outlook-web-access-on-an-alternate-port/": [],
+    "/quering-domino-via-ldap-with-vbscript/": [],
+    "/raymond-chen-on-profile-folders/": [],
+    "/recent-documents-sidebar-gadget/": [],
+    "/reduce-logon-times-by-excluding-the-bloat/": [
+      "folder-exclusions"
+    ],
+    "/reducing-profile-size-with-a-profile-clean-up-script-powershell-edition/": [],
+    "/reducing-the-size-of-app-v-packages/": [],
+    "/remote-access-makes-users-happy/": [],
+    "/remote-desktop-certificates-os-x-clients/": [
+      "client-warnings-for-untrusted-certificates",
+      "configuring-the-certificate-template",
+      "certificate-template-options",
+      "configure-autorenrollment",
+      "os-x-configuration"
+    ],
+    "/remote-desktop-connection-client-for-windows-xp-sp2/": [],
+    "/remote-desktop-connection-in-windows-7-7048/": [],
+    "/remote-server-administration-tools-available/": [],
+    "/remoteapp-for-hyper-v-hyper-what/": [],
+    "/remoteapp-for-windows-xp-and-windows-vista-the-missing-pieces/": [
+      "what-youll-need",
+      "configure-the-remoteapp-host",
+      "creating-remoteapp-connections",
+      "remoteapp-in-action",
+      "so-whats-left",
+      "update-october-2011"
+    ],
+    "/replacing-redirected-folders-and-offline-files-with-appsense-datanow/": [
+      "redirected-folders-and-offline-files-are-fundamentally-broken",
+      "what-is-appsense-datanow",
+      "approaches",
+      "implementation",
+      "conclusion"
+    ],
+    "/replicate-2015-folder-redirection-test/": [
+      "test-environment",
+      "throughput-tests-with-diskspd",
+      "file-server-capacity-tool",
+      "uberagent-for-splunk"
+    ],
+    "/replies-in-outlook-for-mac/": [],
+    "/repost-microsoft-australia-technet-updates-june/": [],
+    "/resolving-issues-starting-ca-offline-crl/": [
+      "the-issue",
+      "the-workaround",
+      "the-cause-of-an-offline-crl",
+      "how-to-fix-it",
+      "conclusion"
+    ],
+    "/restrict-applications-in-an-app-v-package/": [
+      "applocker",
+      "3rd-party-alternatives",
+      "resources"
+    ],
+    "/retrieving-a-vms-uuid-from-hyper-v/": [],
+    "/retrieving-a-vms-uuid-from-vsphere/": [],
+    "/rimo3-evergreen/": [
+      "purpose",
+      "about-rimo3",
+      "about-evergreen",
+      "about-the-solution",
+      "components",
+      "workflow-process",
+      "under-the-hood",
+      "application-install",
+      "initial-application-list",
+      "authenticating-to-the-rimo3-api",
+      "importing-an-application",
+      "orchestration",
+      "workflow-execution",
+      "updating-packages",
+      "secrets",
+      "summary"
+    ],
+    "/roaming-local-settings-in-office-2010/": [],
+    "/running-the-latest-oracle-jinitiator/": [],
+    "/safely-remove-hardware-gets-a-facelift-almost/": [],
+    "/safeword-remoteaccess-keeps-you-waiting/": [],
+    "/safeword-remoteaccess-vs-security-configuration-wizard/": [],
+    "/santa-claus-is-watching-you/": [],
+    "/scheduling-reboots-for-the-access-gateway/": [],
+    "/script-update-published-application-icons/": [],
+    "/secure-access-to-exchange/": [],
+    "/securing-the-network-using-microsoft-isa-server-2004/": [],
+    "/sequencing-adobe-illustrator-cs3/": [
+      "sequencing-illustrator-cs3",
+      "running-illustrator-cs3-on-the-client"
+    ],
+    "/sequencing-adobe-indesign-cs3/": [],
+    "/sequencing-adobe-photoshop-cs3/": [
+      "sequencing-photoshop-cs3",
+      "running-photoshop-cs3-on-the-client"
+    ],
+    "/sequencing-apple-itunes-10/": [
+      "what-you-lose-by-virtualizing-itunes",
+      "itunes-components",
+      "prepare-the-sequencing-vm",
+      "what-to-do-about-appdata",
+      "before-sequencing--create-the-appdata-folders",
+      "installing-itunes",
+      "automating-the-itunes-install",
+      "sequencer-exclusions",
+      "sequencing-itunes",
+      "post-sequencing",
+      "running-itunes"
+    ],
+    "/sequencing-apple-itunes-11-with-app-v-5/": [
+      "itunes-10-with-app-v-46",
+      "itunes-components",
+      "prepare-the-sequencing-vm",
+      "user-profile",
+      "sequencer-template",
+      "installing-itunes",
+      "sequencing-itunes",
+      "virtualization-issues",
+      "dcom",
+      "driver",
+      "deploying-itunes",
+      "finally"
+    ],
+    "/sequencing-apple-quicktime-7x/": [
+      "installing-quicktime",
+      "quicktime-preferences",
+      "change-the-preferences-folder-location",
+      "copy-the-preferences-file-at-runtime",
+      "include-local-appdata-for-capturing-preferences-when-sequencing",
+      "virtualising-the-quicktime-package"
+    ],
+    "/sequencing-google-chrome-15/": [
+      "what-you-lose-by-virtualizing-chrome",
+      "managing-the-chrome-profile--virtualize-or-not",
+      "chrome-features-to-disable",
+      "configuring-chrome-defaults",
+      "sequencing-platform",
+      "sequencer-configuration",
+      "sequencing-chrome",
+      "shortcuts",
+      "first-run-tasks-and-primary-feature-block",
+      "finally"
+    ],
+    "/sequencing-microsoft-comic-chat/": [
+      "getting-ready-to-sequence-comic-chat",
+      "sequencing-comic-chat",
+      "comic-chat-package-accelerator"
+    ],
+    "/sequencing-mozilla-firefox-13-with-app-v-4-6/": [
+      "user-experience",
+      "firefox-features-to-disable",
+      "managing-the-firefox-profile",
+      "sequencing-platform",
+      "sequencer-configuration",
+      "installing-firefox",
+      "shortcuts",
+      "first-run-tasks-and-primary-feature-block",
+      "finally"
+    ],
+    "/sequencing-mozilla-firefox-5/": [
+      "what-you-lose-by-virtualizing-firefox",
+      "managing-the-firefox-profile--virtualize-or-not",
+      "configuring-firefox-defaults",
+      "firefox-features-to-disable",
+      "sequencing-platform",
+      "sequencer-configuration",
+      "installing-firefox",
+      "shortcuts",
+      "first-run-tasks-and-primary-feature-block",
+      "finally",
+      "resources"
+    ],
+    "/sequencing-mozilla-firefox-7/": [
+      "what-you-lose-by-virtualizing-firefox",
+      "managing-the-firefox-profile--virtualize-or-not",
+      "configuring-firefox-defaults",
+      "firefox-features-to-disable",
+      "sequencing-platform",
+      "sequencer-configuration",
+      "installing-firefox",
+      "shortcuts",
+      "first-run-tasks-and-primary-feature-block",
+      "finally"
+    ],
+    "/sequencing-mozilla-firefox-8/": [
+      "what-you-lose-by-virtualizing-firefox",
+      "firefox-features-to-disable",
+      "managing-the-firefox-profile--virtualize-or-not",
+      "configuring-firefox-defaults",
+      "sequencing-platform",
+      "sequencer-configuration",
+      "installing-firefox",
+      "shortcuts",
+      "first-run-tasks-and-primary-feature-block",
+      "finally"
+    ],
+    "/sequencing-mozilla-firefox-with-app-v-5-x/": [
+      "user-experience",
+      "firefox-features-to-disable",
+      "managing-the-firefox-profile",
+      "sequencing-platform",
+      "sequencer-configuration",
+      "installing-firefox",
+      "first-run-tasks-and-primary-feature-block",
+      "automating-the-firefox-sequence",
+      "finally"
+    ],
+    "/sequencing-office-2010-beta-in-app-v-4-6/": [],
+    "/sequencing-the-app-v-management-console/": [
+      "prerequisites",
+      "preparing-the-sequencer",
+      "exclusion-items",
+      "configuring-the-console-install",
+      "sequencing-the-console",
+      "saving-the-package",
+      "running-the-package",
+      "resources"
+    ],
+    "/sequential-start-vms/": [],
+    "/server-managers-power-is-in-the-command-line/": [
+      "what-about-server-core",
+      "more-reading"
+    ],
+    "/service-pack-integration-issues-its-probably-something-simple/": [],
+    "/set-default-formats-for-new-office-documents-from-windows-explorer/": [
+      "microsoft-word-document",
+      "microsoft-excel-worksheet",
+      "microsoft-powerpoint-presentation"
+    ],
+    "/setting-app-v-client-permissions-during-install/": [],
+    "/setting-up-windows-store-for-business/": [
+      "create-an-azure-tenant",
+      "configure-a-domain",
+      "configure-azure-ad-connectadfs",
+      "create-an-azure-global-administrator",
+      "setup-the-windows-store-for-business",
+      "sign-up-and-initial-configuration",
+      "configure-the-app-inventory",
+      "add-apps-to-your-inventory",
+      "managing-apps",
+      "assigning-apps",
+      "conclusion"
+    ],
+    "/setting-visio-viewer-as-default/": [],
+    "/setup-windows-defender-advanced-threat-protection/": [
+      "setting-up-windows-defender-advanced-threat-protection",
+      "onboard-a-windows-10-device-with-intune"
+    ],
+    "/shameless-self-promotion-unattended-install-scripts/": [],
+    "/should-we-need-to-inform-the-user-theyre-running-with-limited-rights/": [],
+    "/signing-git-commits-for-sweet-verified-badges/": [
+      "setup-gpg",
+      "add-your-public-key-to-github",
+      "add-your-signing-key-to-git",
+      "configure-visual-studio-code-and-sign-git-commits"
+    ],
+    "/sizing-terminal-servers-and-the-4gb-memory-limit/": [],
+    "/slide-deck-from-synergy-geek-speak-session-user-environment-management-smackdown/": [],
+    "/slow-program-neighbourhood-agent/": [],
+    "/softgrid-applications-keep-coming-back/": [],
+    "/softgrid-client-error-411136-0e80a704-00001213/": [],
+    "/softgrid-infrastructure-planning-and-design-documents-available/": [],
+    "/softgrid-launch-windows-explorer-inside-the-bubble/": [],
+    "/softgrid-presentation-server-internet-explorer-as-a-help-system/": [],
+    "/softgrid-sequencing-adobe-acrobat-8-the-story-so-far/": [
+      "further-reading"
+    ],
+    "/softgrid-tip-whats-on-that-q-drive/": [],
+    "/software-quality-whats-that/": [],
+    "/some-more-windows-virtual-pc-screens/": [],
+    "/someone-on-the-internet-is-wrong-about-hyper-v-and-i-must-correct-them/": [
+      "consolidate-the-remote-desktop-product-line",
+      "add-more-features-to-hyper-v-scvmm-and-rd-connection-broker",
+      "use-hyper-v-in-the-cloud",
+      "build-a-stronger-community-and-create-grass-roots-excitement",
+      "make-scvmm-free",
+      "conclusion"
+    ],
+    "/sometimes-it-pays-to-rtfm/": [],
+    "/sophos-anti-virus-hide-the-tray-icon/": [],
+    "/specify-a-licensing-server-for-remote-desktop-virtualization-host-and-remotefx-with-powershell/": [],
+    "/speedlinking-nap-and-domain-isolation-round-up-2/": [],
+    "/speedlinking-nap-and-domain-isolation-round-up/": [],
+    "/start-menu-in-windows-7-7048/": [],
+    "/start-menu-in-windows-7-7057/": [],
+    "/step-by-step-guide-demonstrate-8021x-nap-enforcement-in-a-test-lab/": [],
+    "/strengthening-owa-authentication-with-isa-2006-and-rsa-securid/": [],
+    "/sun-java-6-update-3-deployment-script/": [],
+    "/sun-jre-install-script-update/": [],
+    "/sunday-link-love-220209/": [],
+    "/support-site-woes/": [
+      "symantec",
+      "sophos",
+      "mcafee",
+      "trend-micro",
+      "ca"
+    ],
+    "/support-tips-for-administrators/": [],
+    "/svr203-windows-server-2008-r2-work-anywhere-infrastructure/": [
+      "directaccess",
+      "windows-server-2008-r2-remote-desktop-services"
+    ],
+    "/swivel-pinsafe-and-citrix-access-gateway-installation-notes/": [],
+    "/synergy-2015-replay/": [],
+    "/synergy-2016-ux-enterprise-desktop-like-oil-water/": [
+      "session-overview",
+      "session-video-ux-and-the-enterprise-desktop---like-oil-and-water"
+    ],
+    "/take-part-in-the-os-deployment-automation-survey/": [],
+    "/tech-support-in-the-middle-ages/": [],
+    "/teched-emea-2008-first-impressions/": [],
+    "/teched-emea-2008-wrap-up/": [],
+    "/teched-emea-2008/": [],
+    "/testing-citrix-receiver-on-android-without-an-android-device/": [],
+    "/the-case-of-the-disappearing-application-during-sequencing/": [],
+    "/the-joy-of-a-new-laptop/": [],
+    "/the-short-nap-friday-2nd-march-2007/": [],
+    "/the-short-nap-friday-5th-janurary-2007/": [],
+    "/the-short-nap-friday-november-22-2007/": [],
+    "/the-short-nap-friday-september-28-2007/": [],
+    "/the-short-nap-monday-december-17-2007/": [],
+    "/the-short-nap-monday-may-7-2007/": [],
+    "/the-short-nap-saturday-3rd-february-2007/": [],
+    "/the-short-nap-sunday-22nd-april-2007/": [],
+    "/the-short-nap-thursday-february-7-2008/": [],
+    "/the-short-nap-thursday-january-10-2008/": [],
+    "/the-short-nap-thursday-july-11-2007/": [],
+    "/the-short-nap-thursday-june-14-2007/": [],
+    "/the-short-nap-thursday-march-13-2008/": [],
+    "/the-short-nap-thursday-may-31-2007/": [],
+    "/the-short-nap-tuesday-23rd-january-2007/": [],
+    "/the-short-nap-tuesday-february-19-2008/": [],
+    "/the-short-nap-tuesday-march-20th-2007/": [],
+    "/the-short-nap-wednesday-25th-april-2007/": [],
+    "/the-short-nap-wednesday-4th-april-2007/": [],
+    "/the-short-nap-wednesday-may-23-2007/": [],
+    "/the-short-nap-wednesday-september-12-2007/": [],
+    "/the-ten-commandments-of-exchange-server/": [],
+    "/the-windows-network-status-icon-is-evil/": [],
+    "/there-isnt-enough-memory-available-to-create-a-ramdisk-device-booting-vms-on-hyper-v/": [],
+    "/thunderbolt-3/": [
+      "the-quest-for-less-clutter",
+      "the-hunt-for-more-pixels",
+      "playing-hardware-roulette",
+      "pixels-be-gone",
+      "choosing-a-4k-display",
+      "picking-the-right-cable",
+      "thunderbolt-3-docks",
+      "thunderbolt-cable-considerations",
+      "hardware-experiences",
+      "caldigit-ts3-plus",
+      "dell-p2415q",
+      "wrap-up"
+    ],
+    "/thunderbolt-experience-macos-windows/": [
+      "thunderbolt-3-on-macos",
+      "thunderbolt-3-on-windows",
+      "wrap-up",
+      "update"
+    ],
+    "/tip-of-the-day-aint-got-no-tips/": [],
+    "/tips-enabling-sso-salesforce-azure-ad/": [
+      "azure-active-directory",
+      "salesforce",
+      "single-sign-on",
+      "request-signing-certificate-issue",
+      "recommendations",
+      "account-provisioning",
+      "conclusion"
+    ],
+    "/tomorrow-developing-and-running-as-non-admin/": [],
+    "/troubleshoot-with-the-app-v-client-log/": [
+      "using-the-client-log-file",
+      "heres-an-example",
+      "error-codes",
+      "resources"
+    ],
+    "/troubleshooting-an-extraneous-uac-prompt/": [],
+    "/troubleshooting-applications/": [],
+    "/troubleshooting-windows-vista-performance-kbs/": [],
+    "/troubleshooting-woes/": [],
+    "/ts-logon-issues-its-not-what-you-think/": [],
+    "/turning-off-autocomplete-on-a-logon-point/": [],
+    "/tweakvi-encourages-users-to-turn-off-uac/": [],
+    "/ui-consistency-and-microsoft-sans-serif/": [],
+    "/unable-to-set-security-descriptor-on-global-package-files-on-app-v-client-upgrade/": [],
+    "/unattended-citrix-access-management-console/": [],
+    "/unattended-citrix-advanced-access-control-part-1/": [
+      "internet-information-services",
+      "net-framework-20",
+      "sql-server-2005-express-edition-and-sql-server-management-studio-express",
+      "visual-j-version-20-redistributable",
+      "citrix-access-management-console",
+      "web-interface-45",
+      "microsoft-office-and-visio-2003",
+      "exchange-server-2003-management-tools",
+      "advanced-access-control",
+      "what-have-we-got-so-far"
+    ],
+    "/unattended-presentation-server-45/": [
+      "prerequisites",
+      "installing-presentation-server-45",
+      "configuring-the-sun-jre",
+      "installing-presentation-server",
+      "installing-the-access-management-console",
+      "configuring-presentation-server"
+    ],
+    "/unattended-vmware-tools/": [
+      "creating-a-transform-file",
+      "enabling-hardware-acceleration",
+      "installing-vmware-tools"
+    ],
+    "/unattended-windows-deployment-fails-with-0x80004005-under-hyper-v/": [],
+    "/unattended-windows-vista-tech-on-windows-xp2003/": [
+      "windows-internet-explorer-7",
+      "windows-media-player-11",
+      "windows-defender-11",
+      "microsoft-net-framework-30",
+      "windows-desktop-search-301",
+      "remote-desktop-connection-60",
+      "link-layer-topology-discovery-lltd-responder",
+      "full-list"
+    ],
+    "/uninstalling-adobe-reader/": [
+      "adobe-reader-51",
+      "adobe-reader-601",
+      "adobe-reader-709",
+      "adobe-reader-80",
+      "uninstall-strategies",
+      "adobe-reader-3x",
+      "adobe-reader-40"
+    ],
+    "/update-adobe-reader-now-pdf-exploits-in-the-wild/": [],
+    "/update-on-running-adobe-cs3-applications-in-softgrid/": [],
+    "/update-to-fix-flash-handling-on-presentation-server/": [],
+    "/updating-flash-on-presentation-server-consider-speedflash-first/": [],
+    "/uphclean-2x-beta/": [],
+    "/use-a-pac-file-to-make-proxy-settings-dynamic/": [
+      "other-resources"
+    ],
+    "/user-based-and-machine-based-app-v-deployment-in-sccm-2007-r2/": [],
+    "/user-experience-virtualization-intune/": [
+      "why",
+      "how",
+      "onedrive-for-business-as-a-sync-mechanism",
+      "managing-ue-v-with-microsoft-intune",
+      "deploy-ue-v-via-intune",
+      "proactive-remediations",
+      "settings-catalog-configuration-profile",
+      "results",
+      "continuous-deployment-to-azure-blob-storage",
+      "azure-blob-storage-configuration",
+      "summary"
+    ],
+    "/user-experience-virtualzation-profile-container/": [
+      "windows-profiles-version-considerations",
+      "the-profile-container-trade-off",
+      "solving-the-multi-profile-and-multi-platform-challenge",
+      "implementing-ue-v-with-profile-container",
+      "determine-what-needs-to-roam",
+      "roaming-office-and-office-365-proplus",
+      "ue-v-modes",
+      "ue-v-settings-storage-locations",
+      "a-file-server-for-simplicity",
+      "onedrive-for-business-for-cross-platform-consistency",
+      "summary"
+    ],
+    "/using-applicationsourceroot-to-stream-from-a-local-source/": [
+      "configuring-applicationsourceroot-with-group-policy",
+      "using-the-app-v-administrative-template",
+      "using-group-policy-preferences",
+      "other-methods",
+      "resources"
+    ],
+    "/vcredist-powershell-module/": [
+      "why-vcredist",
+      "module",
+      "functions",
+      "get-vclist",
+      "export-vcxml",
+      "get-vcredist",
+      "install-vcredist",
+      "import-vcmdtapp",
+      "import-vccmapp",
+      "tested-on",
+      "to-do"
+    ],
+    "/vdi-uat-testing-azure-pipelines/": [
+      "pester--azure-pipelines",
+      "testing-with-pester",
+      "single-application-test",
+      "multiple-application-tests",
+      "input-file",
+      "azure-pipelines",
+      "agent-pool",
+      "pipeline",
+      "installing-the-azure-pipelines-agent",
+      "running-the-pipeline",
+      "results",
+      "getting-started"
+    ],
+    "/video-using-the-citrix-x1-prototype-mouse/": [],
+    "/view-memory-stats-on-hyper-v/": [],
+    "/virtualising-adobe-reader-x/": [
+      "dont-virtualize-reader",
+      "configuring-the-adobe-reader-installation",
+      "virtualizing-adobe-reader",
+      "conclusion",
+      "resources"
+    ],
+    "/virtualising-apple-safari-5/": [
+      "prerequisites",
+      "creating-a-custom-installation-of-safari",
+      "virtualising-or-sequencing-safari",
+      "conclusion"
+    ],
+    "/virtualising-firefox-dont-forget-to-disable-updates-2/": [
+      "disable-automatic-updates",
+      "disable-the-updates-ui"
+    ],
+    "/virtualising-openoffice-org-3-x/": [
+      "sun-java-runtime-environment",
+      "creating-an-unattended-installation-for-openoffice",
+      "virtualising-or-sequencing-openoffice",
+      "conclusion"
+    ],
+    "/virtualising-paint-net-3-x/": [
+      "prerequisites",
+      "creating-an-unattended-installation-for-paintnet",
+      "virtualising-or-sequencing-paintnet",
+      "conclusion"
+    ],
+    "/vista-restarting-with-applications-open/": [],
+    "/visual-c-redistributable-installer-configmgr/": [
+      "overview",
+      "parameters",
+      "download",
+      "xml",
+      "install",
+      "results",
+      "configmgr",
+      "createcmapp",
+      "smssitecode",
+      "finally"
+    ],
+    "/visual-c-redistributable-installer/": [
+      "using-install-visualcredistributablesps1",
+      "parameters",
+      "xml",
+      "path",
+      "install",
+      "results",
+      "finally"
+    ],
+    "/visualizing-impact-folder-redirection-logon/": [
+      "visualizing-impact-on-user-experience",
+      "test-environments",
+      "demos",
+      "baseline",
+      "file-server-under-99-load",
+      "folder-redirection-enabled-with-file-server-under-99-load",
+      "citrix-profile-management-with-folder-redirection-not-enabled",
+      "conclusion",
+      "part-three"
+    ],
+    "/vmware-esx-server-and-security-update-ms07-22/": [],
+    "/waik-documentation-updates/": [],
+    "/we-dont-need-no-stinking-anti-virus/": [],
+    "/web-interface-for-resource-manager-21-available/": [],
+    "/webcast-enabling-trusted-communications-and-health-policy-enforcement-with-nap/": [],
+    "/webinar-replay-folder-redirection-impacts-user-experience-breaks-stuff/": [],
+    "/what-are-providers-policies/": [
+      "why-would-i-use-them",
+      "how-do-i-use-them",
+      "additional-resources"
+    ],
+    "/what-happened-here-today-was-a-miracle/": [],
+    "/whats-removable-in-windows-7-7048/": [],
+    "/white-paper-the-definitive-guide-to-delivering-microsoft-office-with-app-v/": [],
+    "/why-are-you-still-writing-adm-templates/": [],
+    "/windows-10-management-intune/": [
+      "intune-management-choices",
+      "management-capabilities",
+      "features",
+      "software-deployment",
+      "windows-update",
+      "endpoint-protection",
+      "policies",
+      "remote-administrative-actions",
+      "conclusion"
+    ],
+    "/windows-10-storage-sense-intune/": [
+      "storage-sense-settings",
+      "configure-via-powershell",
+      "wrapping-up",
+      "hold-on"
+    ],
+    "/windows-2003-r2-and-integrated-service-pack-2/": [],
+    "/windows-7-on-a-dell-latitiude-xt2/": [
+      "hardware",
+      "drivers--software",
+      "dell-controlpoint",
+      "fingerprint-sensor",
+      "bluetooth-module",
+      "windows-virtual-pc",
+      "usage"
+    ],
+    "/windows-aero-over-rdp-wpf-remoting/": [],
+    "/windows-and-exchange-technet-sessions-australia/": [],
+    "/windows-clustering-in-vmware-workstation-5/": [],
+    "/windows-command-line-reference-documentation/": [],
+    "/windows-firewall-technet-resources/": [],
+    "/windows-pe-20-and-vmware-workstation/": [],
+    "/windows-script-57-available-for-download/": [],
+    "/windows-server-2003-sp2-administration-tools-pack-available/": [],
+    "/windows-server-2003-sp2-what’s-in-it-for-terminal-servers/": [
+      "new-features",
+      "updates"
+    ],
+    "/windows-server-2008-component-posters/": [],
+    "/windows-server-2008-r2-sp1-whats-in-it-for-remote-desktop-session-host/": [],
+    "/windows-server-2008-sp2-whats-in-it-for-terminal-servers/": [],
+    "/windows-store-experience-enterprise-windows-10/": [
+      "managing-the-windows-store-without-disabling-it",
+      "showing-only-the-business-store",
+      "bypassing-the-business-store",
+      "windows-10-1607-changes-the-store-behaviour",
+      "conclusion"
+    ],
+    "/windows-update-80092026-plus-certificate-crypto-operation-failed/": [],
+    "/windows-vista-101-how-to-leave-uac-on/": [],
+    "/windows-vista-101-multiple-local-group-policy/": [],
+    "/windows-vista-and-font-inconsistency/": [],
+    "/windows-vista-application-compatibility-downloadable-list/": [],
+    "/windows-vista-components-available-for-windows-xp/": [],
+    "/windows-vista-previous-versions-system-restore-and-disk-space/": [],
+    "/windows-vista-product-guide/": [],
+    "/windows-vista-sp1-streamlining-uac-interaction/": [],
+    "/windows-vista-tips/": [],
+    "/windows-vista-windows-update-and-0x8024402c/": [],
+    "/windows-xp-internet-explorer-7-and-sharepoint/": [],
+    "/work-around-for-getting-file-transfer-manager-to-download-from-technetmsdn/": [],
+    "/workaround-for-crashing-app-v-management-console/": [],
+    "/world-of-network-access-protection-chat-transcript-available/": [],
+    "/wsus-update-for-server-manager-in-windows-2008/": [],
+    "/xenapp-vs-horizon-view-rds/": [
+      "feature-comparison",
+      "acknowledgements",
+      "updates"
+    ],
+    "/xendesktop-delivery-group-powershell/": [
+      "linking-the-code-to-the-ui",
+      "the-code"
+    ],
+    "/xendesktop-mcs-machine-catalog-powershell/": [
+      "linking-the-code-to-the-ui",
+      "the-code"
+    ],
+    "/xendesktop-update-mcs-machine-catalog-powershell/": [
+      "linking-the-code-to-the-ui",
+      "the-code"
+    ],
+    "/you-cannot-share-the-normaldot-file-among-multiple-users-in-word/": [],
+    "/you-need-this-app-v-client-client-diag-and-config-tool/": []
+  },
+  "staticSitemapRoutes": [
+    "/",
+    "/10/",
+    "/11/",
+    "/12/",
+    "/13/",
+    "/14/",
+    "/15/",
+    "/16/",
+    "/17/",
+    "/18/",
+    "/19/",
+    "/2/",
+    "/20/",
+    "/21/",
+    "/22/",
+    "/23/",
+    "/24/",
+    "/25/",
+    "/26/",
+    "/27/",
+    "/28/",
+    "/29/",
+    "/3/",
+    "/30/",
+    "/31/",
+    "/32/",
+    "/33/",
+    "/34/",
+    "/35/",
+    "/36/",
+    "/37/",
+    "/38/",
+    "/39/",
+    "/4/",
+    "/40/",
+    "/41/",
+    "/42/",
+    "/43/",
+    "/44/",
+    "/45/",
+    "/46/",
+    "/47/",
+    "/48/",
+    "/49/",
+    "/5/",
+    "/50/",
+    "/51/",
+    "/52/",
+    "/53/",
+    "/54/",
+    "/55/",
+    "/56/",
+    "/57/",
+    "/58/",
+    "/59/",
+    "/6/",
+    "/60/",
+    "/61/",
+    "/62/",
+    "/63/",
+    "/7/",
+    "/8/",
+    "/9/",
+    "/about/",
+    "/AGENTS/",
+    "/changelog/",
+    "/community_review/",
+    "/DESIGN/",
+    "/disclaimer/",
+    "/docs/agents/domain/",
+    "/docs/agents/issue-tracker/",
+    "/docs/redesign/00-project-brief/",
+    "/docs/redesign/01-current-state/",
+    "/docs/redesign/02-requirements/",
+    "/docs/redesign/04-design-directions/",
+    "/docs/redesign/05-design-system/",
+    "/docs/redesign/06-implementation-plan/",
+    "/downloads/2012/07/The-Definitive-Guide-to-Delivering-Microsoft-Office-with-App-V-1.01.pdf",
+    "/downloads/2012/07/The-Definitive-Guide-to-Delivering-Microsoft-Office-with-App-V.pdf",
+    "/downloads/2014/07/BriForum-2014-Hands-off-my-gold-image.pdf",
+    "/google1b9bd801dde4de22.html",
+    "/licence/",
+    "/posts/",
+    "/PRODUCT/",
+    "/projects/",
+    "/tag-automation/",
+    "/tag-evergreen/",
+    "/tag-intune/",
+    "/tag-office/",
+    "/tag-powershell/"
+  ],
+  "legacyInternalLinkExceptions": [
+    {
+      "source": "/200-app-v-recipes-tips-and-tricks-to-keep-you-busy/",
+      "href": "/appvrecipes/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/200-app-v-recipes-tips-and-tricks-to-keep-you-busy/",
+      "href": "/appvrecipes/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/200-app-v-recipes-tips-and-tricks-to-keep-you-busy/",
+      "href": "/virtualisation/sequencing-the-app-v-management-console/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/400-app-v-recipes/",
+      "href": "/appvrecipes/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/access-based-enumeration-in-windows-server/",
+      "href": "/terminal-server/building-dynamic-start-menus-with-access-based-enumeration",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/access-gateway-vs-secure-gateway-part-1-a-case-of-mistaken-identity/",
+      "href": "/isa-server/strengthening-owa-authentication-with-isa-2006-and-rsa-securid",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-cs3-app-v-45-and-0xc0150002/",
+      "href": "/virtualisation/sequencing-adobe-illustrator-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-cs3-app-v-45-and-0xc0150002/",
+      "href": "/virtualisation/sequencing-adobe-indesign-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-cs3-app-v-45-and-0xc0150002/",
+      "href": "/virtualisation/sequencing-adobe-photoshop-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-customisation-wizard-9-available/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-customisation-wizard-9-available/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-reader-81-direct-download-links/",
+      "href": "/deployment/deploying-adobe-reader-81",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-reader-811-available/",
+      "href": "/deployment/deploying-adobe-reader-81",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-reader-xi-deployment/",
+      "href": "/deployment/deploying-adobe-reader-x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/adobe-reader-xi-deployment/",
+      "href": "/deployment/deploying-adobe-reader-x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/AGENTS/",
+      "href": "/AGENTS/.github/copilot-instructions.md",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/announcing-the-server-app-v-recipes-tips-tricks-feed/",
+      "href": "/virtualisation/200-app-v-recipes-tips-and-tricks-to-keep-you-busy/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-5-powershell-one-liners-adding-and-publishing-a-folder-of-app-v-client-packages/",
+      "href": "/virtualisation/app-v-5-powershell-one-liners-adding-and-publishing-app-v-client-packages/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-and-sccm-2007-r2-are-virtualised-applications-delivered-the-same-way/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-and-sccm-2007-r2-are-virtualised-applications-delivered-the-same-way/",
+      "href": "/virtualisation/app-v-talk-slide-deck",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-10-does-app-v-allow-me-to-run-applications-on-linux-or-mac-os/",
+      "href": "/virtualisation/app-v-faq-9-can-app-v-be-used-to-run-16-bit-applications-on-windows-x64",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-11-what-are-the-dependencies-of-the-app-v-client/",
+      "href": "/virtualisation/app-v-faq-10-does-app-v-allow-me-to-run-applications-on-linux-or-mac-os",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-11-what-are-the-dependencies-of-the-app-v-client/",
+      "href": "/virtualisation/app-v-faq-5-what-are-the-current-versions-of-app-v",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client/",
+      "href": "/deployment/app-v-faq-11-what-are-the-dependencies-of-the-app-v-client",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client/",
+      "href": "/deployment/setting-app-v-client-permissions-during-install",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-13-how-do-i-configure-the-app-v-client-in-stand-alone-mode/",
+      "href": "/deployment/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-14-can-i-configure-the-app-v-client-via-group-policy/",
+      "href": "/deployment/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-16-where-can-i-find-information-on-sequencing-applications/",
+      "href": "/appvrecipes",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-17-can-i-run-an-application-on-windows-7-that-was-sequenced-on-windows-xp/",
+      "href": "/deployment/app-v-faq-8-can-i-use-application-compatibility-shims-with-app-v",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-17-can-i-run-an-application-on-windows-7-that-was-sequenced-on-windows-xp/",
+      "href": "/virtualisation/app-v-faq-7-is-app-v-an-application-compatibility-solution",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-18-can-i-virtualise-internet-explorer-with-app-v/",
+      "href": "/virtualisation/remoteapp-for-windows-xp-and-windows-vista-the-missing-pieces",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-19-does-app-v-replace-citrix-xenapp-or-remote-desktop-services/",
+      "href": "/virtualisation/app-v-faq-2-what-is-microsoft-application-virtualization",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-21-does-the-delivery-method-change-how-applications-are-sequenced/",
+      "href": "/deployment/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-21-does-the-delivery-method-change-how-applications-are-sequenced/",
+      "href": "/deployment/app-v-faq-14-can-i-configure-the-app-v-client-via-group-policy",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-21-does-the-delivery-method-change-how-applications-are-sequenced/",
+      "href": "/deployment/app-v-faq-20-what-are-the-deployment-methods-for-app-v",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-25-what-tools-does-microsoft-provide-for-appv/",
+      "href": "/deployment/app-v-faq-12-how-do-i-create-a-silent-installation-for-the-app-v-client",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-25-what-tools-does-microsoft-provide-for-appv/",
+      "href": "/deployment/app-v-faq-14-can-i-configure-the-app-v-client-via-group-policy",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-27-how-do-i-get-an-application-into-the-app-v-bubble-for-troubleshooting/",
+      "href": "/virtualisation/app-v-faq-26-what-3rd-party-tools-are-there-for-managing-app-v",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-5-what-are-the-current-versions-of-app-v/",
+      "href": "/app-v-faq-5-what-are-the-current-versions-of-app-v/App-V 4.6 SP1 Release Notes",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-8-can-i-use-application-compatibility-shims-with-app-v/",
+      "href": "/virtualisation/app-v-faq-7-is-app-v-an-application-compatibility-solution",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-faq-9-can-app-v-be-used-to-run-16-bit-applications-on-windows-x64/",
+      "href": "/virtualisation/app-v-faq-7-is-app-v-an-application-compatibility-solution",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/app-v-frequently-asked-question-series/",
+      "href": "/tag/appvfaq",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/appv-46-sp1-sequencer-helps-you-implement-best-practices/",
+      "href": "/virtualisation/virtualising-adobe-reader-x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/appv5-faq-download-appv5/",
+      "href": "/virtualisation/app-v-faq-4-where-can-i-download-app-v",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/appv5-faq-license-appv5/",
+      "href": "/appv5-faqs/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/appv5-faq-license-appv5/",
+      "href": "/deployment/app-v-faq-3-how-is-app-v-licensed",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/appv5-faq-what-is-appv5/",
+      "href": "/appv5-faqs/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/appv5-faq-what-is-appv5/",
+      "href": "/virtualisation/app-v-faq-2-what-is-microsoft-application-virtualization",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/avoiding-explorers-security-warning-prompts/",
+      "href": "/terminal-server/building-dynamic-start-menus-with-access-based-enumeration",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/book-windows-server-2008-networking-and-network-access-protection/",
+      "href": "/wp-admin/Understanding IPv6 2nd Edition",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/building-dynamic-start-menus-with-access-based-enumeration/",
+      "href": "/windows/access-based-enumeration-in-windows-server",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/building-dynamic-start-menus-with-access-based-enumeration/",
+      "href": "/windows/access-based-enumeration-in-windows-server#comment-13330",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/creating-custom-metaframe-admins-with-vbscript-part-1/",
+      "href": "/scripting/creating-custom-metaframe-admins-with-vbscript-part-2",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/customising-office-2010-before-deployment/",
+      "href": "/tag/office-2007",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/delivering-office-with-app-v-sequencer-recommendations/",
+      "href": "/general/managing-product-activation-with-a-technet-subscription-and-msdn-too/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/delivering-office-with-app-v-the-user-profile/",
+      "href": "/virtualisation/sequencing-mozilla-firefox-7/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/dell-owners-avoid-the-idt-92hdxxx-hd-audio-driver/",
+      "href": "/hardware/windows-7-on-a-dell-latitiude-xt2",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploy-adobe-reader-dc-microsoft-intune-part1/",
+      "href": "/tag/adobe/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploy-and-update-adobe-reader-with-gfi-languard/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-8/",
+      "href": "/deployment/deploying-adobe-reader-81",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-8/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-81/",
+      "href": "/deployment/deploying-adobe-reader-81#comment-609",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-81/",
+      "href": "/deployment/disable-adobe-updater-with-adobe-customization-wizard-8",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-81/",
+      "href": "/deployment/group-policy-application-deployment-done-right",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-81/",
+      "href": "/media/2007/06/Reader8xAdvanced.mst\"",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-81/",
+      "href": "/unattended/unattended-install-adobe-reader-8x",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-9-for-windows/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows#comment-13491",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-x/",
+      "href": "/deployment/adobe-reader-xi-deployment/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-x/",
+      "href": "/deployment/deploying-adobe-reader-81",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/deploying-adobe-reader-x/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/diary-of-an-exchange-2007-upgrade-part-4/",
+      "href": "/exchange/diary-of-an-exchange-2007-upgrade-part-3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/display-corruption-with-mobile-intel-gm45-chipset/",
+      "href": "/hardware/windows-7-on-a-dell-latitiude-xt2",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/dont-virtualize-adobe-reader-x/",
+      "href": "/deployment/deploying-adobe-reader-x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/dont-virtualize-adobe-reader-x/",
+      "href": "/virtualisation/virtualising-adobe-reader-x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/evergreen-change-2025/",
+      "href": "/evergreen/changelog/#2104337",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/evergreen-workbench/",
+      "href": "/packagefactory/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/fixing-explorers-security-warning-prompts/",
+      "href": "/windows/avoiding-explorers-security-warning-prompts",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/flash-player-10-available-still-no-x64-support/",
+      "href": "/general/looking-for-adobe-flash-player-download-links",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/group-policy-preference-client-side-extensions-available/",
+      "href": "/group-policy/why-are-you-still-writing-adm-templates",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-a-recap-from-citrix-synergy-2013/",
+      "href": "/community/hands-off-my-gold-image-video-powershell-mdt-atlantis-ilio-and-xendesktop-deployment/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-a-recap-from-citrix-synergy-2013/",
+      "href": "/community/hands-off-my-gold-image-video-windows-8-zero-touch-deployment/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-a-recap-from-citrix-synergy-2013/",
+      "href": "/community/take-part-in-the-os-deployment-automation-survey/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-a-recap-from-citrix-synergy-2013/",
+      "href": "/deployment/hands-off-my-gold-image-automating-citrix-xenapppvs-image-creation/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-automating-citrix-xenapppvs-image-creation/",
+      "href": "/deployment/hands-off-my-gold-image-microsoft-deployment-toolkit-details/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-microsoft-deployment-toolkit-details/",
+      "href": "/deployment/hands-off-my-gold-image-automating-citrix-xenapppvs-image-creation/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-microsoft-deployment-toolkit-details/",
+      "href": "/deployment/hands-off-my-gold-image-the-task-sequence/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-scripts/",
+      "href": "/deployment/hands-off-my-gold-image-automating-citrix-xenapppvs-image-creation/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-scripts/",
+      "href": "/deployment/hands-off-my-gold-image-microsoft-deployment-toolkit-details/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-scripts/",
+      "href": "/deployment/hands-off-my-gold-image-the-task-sequence/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-task-sequence/",
+      "href": "/deployment/hands-off-my-gold-image-automating-citrix-xenapppvs-image-creation/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-task-sequence/",
+      "href": "/deployment/hands-off-my-gold-image-microsoft-deployment-toolkit-details/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-task-sequence/",
+      "href": "/deployment/hands-off-my-gold-image-microsoft-deployment-toolkit-details/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/hands-off-my-gold-image-the-task-sequence/",
+      "href": "/deployment/hands-off-my-gold-image-the-scripts/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/high-colour-icons-for-citrix-presentation-server-applications/",
+      "href": "/scripting/script-update-published-application-icons",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/high-colour-icons-for-citrix-presentation-server-applications/",
+      "href": "/unattended/wsf-import-published-applications-10",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/is-it-legal-to-virtualize-apple-itunes/",
+      "href": "/virtualisation/sequencing-apple-itunes-10/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/is-it-legal-to-virtualize-apple-itunes/",
+      "href": "/virtualisation/sequencing-apple-itunes-10/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/issues-sequencing-adobe-reader-7-or-8-in-app-v-45/",
+      "href": "/deployment/deploying-adobe-reader-81",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/issues-sequencing-adobe-reader-7-or-8-in-app-v-45/",
+      "href": "/deployment/deploying-adobe-reader-9-for-windows",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/juggling-sun-java-runtimes-in-app-v/",
+      "href": "/terminal-server/presentation-server-and-the-sun-java-vm",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/loading-local-appvirtsoftgrid-packages-on-windows-vista/",
+      "href": "/off-site-news/msi-utility-for-microsoft-application-virtualization-available",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/loading-local-appvirtsoftgrid-packages-on-windows-vista/",
+      "href": "/virtualisation/enable-streaming-from-file-in-softgrid-45",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/looking-for-adobe-flash-player-download-links/",
+      "href": "/unattended/unattended-install-adobe-flash-and-shockwave-players",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/m365apps-frontline-workers/",
+      "href": "/fslogix/applicationkeys/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/m365apps-single-package/",
+      "href": "/fslogix/applicationkeys/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/managing-product-activation-with-a-technet-subscription-and-msdn-too/",
+      "href": "/general/export-your-product-keys-before-your-technet-subscription-expires",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/microsoft-office-click-to-run-for-office-2010-kb-articles-help-explain-how-office-runs-under-app-v/",
+      "href": "/microsoft-office-click-to-run-for-office-2010-kb-articles-help-explain-how-office-runs-under-app-v/An overview of Microsoft Office Click-to-Run for Office 2010",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/migrating-packages-from-app-v-4-x-to-app-v-5-0/",
+      "href": "/virtualisation/delivering-office-with-app-v-sequencer-recommendations/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/my-new-favourite-firefox-extension/",
+      "href": "/photos/parky/images/673/original.aspx",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/nap-component-diagram/",
+      "href": "/windows/windows-server-2008-component-posters",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/nerdio-shell-apps-p1/",
+      "href": "/apptracker/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/nerdio-shell-apps-p2/",
+      "href": "/apptracker/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/nerdio-shell-apps-p2/",
+      "href": "/evergreen/endpoints/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/new-group-policy-white-papers/",
+      "href": "/group-policy/why-are-you-still-writing-adm-templates",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/one-click-citrix-access-management-console-uninstall/",
+      "href": "/deployment/unattended-citrix-access-management-console",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/powershell-versions-across-machines-platforms/",
+      "href": "/tag/powershell/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/",
+      "href": "/virtualisation/sequencing-mozilla-firefox-13-with-app-v-4-6/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/profile-clean-up-script/",
+      "href": "/general/appsense-environment-manager-8-x-baseline-configuration/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/profile-clean-up-script/",
+      "href": "/virtualisation/reduce-logon-times-by-excluding-the-bloat/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/projects/",
+      "href": "/defaults/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/projects/",
+      "href": "/fslogix/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/projects/",
+      "href": "/packagefactory/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/protect-cloud-jump-box-duo-free/",
+      "href": "/1about/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/protect-cloud-jump-box-duo-free/",
+      "href": "/tag/azure-ad",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/protect-cloud-jump-box-duo-free/",
+      "href": "/tag/azure/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/protect-cloud-jump-box-duo-free/",
+      "href": "/tag/mfa/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/providing-redirected-start-menus-to-laptops/",
+      "href": "/terminal-server/building-dynamic-start-menus-with-access-based-enumeration",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/raymond-chen-on-profile-folders/",
+      "href": "/blogs/parky/archive/2006/07/25/1262.aspx",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/reducing-profile-size-with-a-profile-clean-up-script-powershell-edition/",
+      "href": "/user-virtualization/profile-clean-up-script/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/remote-access-makes-users-happy/",
+      "href": "/isa-server/strengthening-owa-authentication-with-isa-2006-and-rsa-securid",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/remote-access-makes-users-happy/",
+      "href": "/remote-access/access-gateway-vs-secure-gateway-part-1-a-case-of-mistaken-identity",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/remote-server-administration-tools-available/",
+      "href": "/off-site-news/group-policy-preference-client-side-extensions-available",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/remote-server-administration-tools-available/",
+      "href": "/off-site-news/iis-70-manager-released-rsat-soon-too",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/remoteapp-for-windows-xp-and-windows-vista-the-missing-pieces/",
+      "href": "/virtualisation/remoteapp-for-hyper-v-hyper-what",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/remoteapp-for-windows-xp-and-windows-vista-the-missing-pieces/",
+      "href": "/virtualisation/remoteapp-for-hyper-v-hyper-what",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/restrict-applications-in-an-app-v-package/",
+      "href": "/virtualisation/app-v-faq-27-how-do-i-get-an-application-into-the-app-v-bubble-for-troubleshooting",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/rimo3-evergreen/",
+      "href": "/apptracker/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/roaming-local-settings-in-office-2010/",
+      "href": "/deployment/customising-office-2010-before-deployment",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/roaming-local-settings-in-office-2010/",
+      "href": "/deployment/customising-office-2010-before-deployment/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/running-the-latest-oracle-jinitiator/",
+      "href": "/unattended/unattended-install-sun-java-runtime-environment-16-update-3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/script-update-published-application-icons/",
+      "href": "/terminal-server/high-colour-icons-for-citrix-presentation-server-applications",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/script-update-published-application-icons/",
+      "href": "/terminal-server/high-colour-icons-for-citrix-presentation-server-applications#comment-3695",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/script-update-published-application-icons/",
+      "href": "/unattended/wsf-update-published-application-icons-10",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-illustrator-cs3/",
+      "href": "/virtualisation/sequencing-adobe-photoshop-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-illustrator-cs3/",
+      "href": "/virtualisation/sequencing-adobe-photoshop-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-illustrator-cs3/",
+      "href": "/virtualisation/softgrid-sequencing-adobe-acrobat-8-–-the-story-so-far",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-indesign-cs3/",
+      "href": "/virtualisation/sequencing-adobe-illustrator-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-indesign-cs3/",
+      "href": "/virtualisation/sequencing-adobe-photoshop-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-indesign-cs3/",
+      "href": "/virtualisation/softgrid-sequencing-adobe-acrobat-8-–-the-story-so-far",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-adobe-photoshop-cs3/",
+      "href": "/virtualisation/softgrid-sequencing-adobe-acrobat-8-–-the-story-so-far",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-apple-itunes-10/",
+      "href": "/virtualisation/sequencing-apple-quicktime-7x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-apple-itunes-11-with-app-v-5/",
+      "href": "/virtualisation/sequencing-apple-itunes-10/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-google-chrome-15/",
+      "href": "/virtualisation/the-case-of-the-disappearing-application-during-sequencing/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-13-with-app-v-4-6/",
+      "href": "/deployment/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-13-with-app-v-4-6/",
+      "href": "/deployment/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-13-with-app-v-4-6/",
+      "href": "/virtualisation/sequencing-mozilla-firefox-5/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-13-with-app-v-4-6/",
+      "href": "/virtualisation/sequencing-mozilla-firefox-7/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-13-with-app-v-4-6/",
+      "href": "/virtualisation/sequencing-mozilla-firefox-8/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-7/",
+      "href": "/virtualisation/sequencing-mozilla-firefox-5/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-with-app-v-5-x/",
+      "href": "/deployment/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-with-app-v-5-x/",
+      "href": "/deployment/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sequencing-mozilla-firefox-with-app-v-5-x/",
+      "href": "/deployment/prepare-mozilla-firefox-for-enterprise-deployment-and-virtualization/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/signing-git-commits-for-sweet-verified-badges/",
+      "href": "/tag/powershell/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/softgrid-tip-whats-on-that-q-drive/",
+      "href": "/virtualisation/softgrid-launch-windows-explorer-inside-the-bubble",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sometimes-it-pays-to-rtfm/",
+      "href": "/virtualisation/unable-to-set-security-descriptor-on-global-package-files-on-app-v-client-upgrade",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/start-menu-in-windows-7-7057/",
+      "href": "/windows/start-menu-in-windows-7-7048",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sun-java-6-update-3-deployment-script/",
+      "href": "/unattended/unattended-install-sun-java-runtime-environment-16-update-3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/sun-jre-install-script-update/",
+      "href": "/unattended/unattended-install-sun-java-runtime-environment-16-update-3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/tip-of-the-day-aint-got-no-tips/",
+      "href": "/category/hall-of-shame",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/troubleshooting-applications/",
+      "href": "/troubleshooting-applications/\"http://www.brianmadden.com/content/content.asp?id=516%22",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/unattended-windows-vista-tech-on-windows-xp2003/",
+      "href": "/windows/windows-vista-components-available-for-windows-xp",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/update-on-running-adobe-cs3-applications-in-softgrid/",
+      "href": "/virtualisation/addressing-licensing-issues-with-adobe-cs3-apps-on-softgrid",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/update-on-running-adobe-cs3-applications-in-softgrid/",
+      "href": "/virtualisation/sequencing-adobe-illustrator-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/update-on-running-adobe-cs3-applications-in-softgrid/",
+      "href": "/virtualisation/sequencing-adobe-indesign-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/update-on-running-adobe-cs3-applications-in-softgrid/",
+      "href": "/virtualisation/sequencing-adobe-photoshop-cs3",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/update-to-fix-flash-handling-on-presentation-server/",
+      "href": "/terminal-server/updating-flash-on-presentation-server-consider-speedflash-first",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/updating-flash-on-presentation-server-consider-speedflash-first/",
+      "href": "/general/looking-for-adobe-flash-player-download-links",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/using-applicationsourceroot-to-stream-from-a-local-source/",
+      "href": "/deployment/app-v-faq-14-can-i-configure-the-app-v-client-via-group-policy",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/virtualising-adobe-reader-x/",
+      "href": "/deployment/deploying-adobe-reader-x/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/virtualising-apple-safari-5/",
+      "href": "/virtualisation/sequencing-apple-quicktime-7x.",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/virtualising-openoffice-org-3-x/",
+      "href": "/download/2010/03/Install-JRE-AppV.txt",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/virtualising-openoffice-org-3-x/",
+      "href": "/download/2010/03/Install-OpenOffice-AppV.txt",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/virtualising-paint-net-3-x/",
+      "href": "/download/2010/05/InstallPaintDotNet.txt",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/visual-c-redistributable-installer/",
+      "href": "/tag/mdt/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/what-are-providers-policies/",
+      "href": "/deployment/app-v-faq-20-what-are-the-deployment-methods-for-app-v/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/what-are-providers-policies/",
+      "href": "http:// http://technet.microsoft.com/en-us/library/cc817174.aspx",
+      "issue": "invalid-url"
+    },
+    {
+      "source": "/white-paper-the-definitive-guide-to-delivering-microsoft-office-with-app-v/",
+      "href": "/community/briforum-talk-office-and-app-v/",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/windows-aero-over-rdp-wpf-remoting/",
+      "href": "/photos/parky/picture1342.aspx",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/windows-command-line-reference-documentation/",
+      "href": "/windows/server-managers-power-is-in-the-command-line",
+      "issue": "missing-route"
+    },
+    {
+      "source": "/xendesktop-delivery-group-powershell/",
+      "href": "/xendesktop-delivery-group-powershell/#http://support.citrix.com/proddocs/topic/citrix-broker-admin-v2-xd75/new-brokerentitlementpolicyrule-xd75.html",
+      "issue": "missing-anchor:http://support.citrix.com/proddocs/topic/citrix-broker-admin-v2-xd75/new-brokerentitlementpolicyrule-xd75.html"
+    },
+    {
+      "source": "/xendesktop-update-mcs-machine-catalog-powershell/",
+      "href": "/xendesktop-update-mcs-machine-catalog-powershell/\"http://support.citrix.com/proddocs/topic/citrix-machinecreation-admin-v2-xd75/get-provtask-xd75.html",
+      "issue": "missing-route"
+    }
+  ]
+}
