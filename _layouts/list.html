@@ -8,36 +8,25 @@ layout: default
     <nav class="breadcrumb-trail" aria-label="Breadcrumb">
       <a href="{{ '/' | relative_url }}" class="breadcrumb-trail__link">Home</a>
       <span class="breadcrumb-trail__sep" aria-hidden="true">/</span>
-      <span class="breadcrumb-trail__current">Category</span>
-      <span class="breadcrumb-trail__sep" aria-hidden="true">/</span>
       <span class="breadcrumb-trail__current">{{ page.title }}</span>
     </nav>
-    <p class="text-xs font-semibold uppercase tracking-widest mb-1"
-       style="color: var(--color-accent)">Category</p>
     <h1 class="text-3xl font-bold text-gray-900 dark:text-slate-50">{{ page.title }}</h1>
     {% if page.description %}
     <p class="text-gray-600 dark:text-slate-400 mt-2">{{ page.description }}</p>
     {% endif %}
+    <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">{{ site.posts | size }} articles</p>
   </header>
 
   {{ content }}
 
-  {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.slug" %}
-  {% assign category_posts_alt = site.categories[page.slug] %}
-  {% if category_posts.size > 0 %}
-    {% assign display_posts = category_posts %}
-  {% else %}
-    {% assign display_posts = category_posts_alt %}
-  {% endif %}
-
-  {% if display_posts.size > 0 %}
+  {% if site.posts.size > 0 %}
   <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-    {% for post in display_posts %}
+    {% for post in site.posts %}
       {% include post-card.html post=post %}
     {% endfor %}
   </div>
   {% else %}
-  <p class="text-gray-600 dark:text-slate-400">No posts in this category yet.</p>
+  <p class="text-gray-600 dark:text-slate-400">No articles are available yet.</p>
   {% endif %}
 
 </div>

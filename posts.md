@@ -1,7 +1,7 @@
 ---
 layout: list
-title: Articles
+title: Posts
 description: >
-  Full list of articles on end user computing, modern management, enterprise mobility, and automation.
+  Full list of posts / articles on end user computing, modern management, enterprise mobility, and automation.
 grouped: true
 ---
