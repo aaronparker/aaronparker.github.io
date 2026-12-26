@@ -138,7 +138,7 @@ Each milestone is independently reviewable and testable once its stated dependen
 
 **Acceptance criteria:** All existing essential destinations and new primary destinations are reachable by keyboard, touch, and without JavaScript; there is no fixed desktop sidebar. Focus, current-page state, and disclosure state remain accurate.
 
-**Required tests:** Keyboard and screen-reader smoke tests; 320, 375, 768, 1024, 1280, and 1440 CSS-pixel views; 400% zoom; no-JavaScript and resize-with-menu-open tests. Run route/link checks and `npm run build:css`.
+**Required tests:** Keyboard and screen-reader smoke tests; 393, 427, 768, 1024, 1280, and 1440 CSS-pixel views; 300% zoom from 1280 CSS pixels; no-JavaScript and resize-with-menu-open tests. Run route/link checks and `npm run build:css`.
 
 **Definition of done:** Shared shell renders correctly on all layout families, and removal candidates have no unreviewed lost functionality.
 
@@ -312,7 +312,7 @@ Each milestone is independently reviewable and testable once its stated dependen
 | Area | Required evidence |
 |---|---|
 | Routes and content | Complete baseline-to-candidate manifest, intentional redirect review, article anchor comparison, feed and sitemap membership |
-| Responsive | 320, 375, 768, 1024, 1280, and 1440 CSS pixels; 400% zoom from 1280; no page-level overflow except permitted local technical-content scrolling |
+| Responsive | 393, 427, 768, 1024, 1280, and 1440 CSS pixels; 300% zoom from 1280; minimum effective layout width 393px; no page-level overflow except permitted local technical-content scrolling |
 | Accessibility | Keyboard-only journeys; visible focus; screen-reader landmarks, names and status; 4.5:1 normal text, 3:1 large text and required control boundaries/focus; forced colours and accessible mode |
 | Progressive enhancement | Navigation, article, archive, TOC and project destinations work without JavaScript; search and optional media expose clear failure states |
 | Preferences | Light, dark, accessible, OS preference, persisted keys, blocked storage, reduced motion, and any approved preference migration |

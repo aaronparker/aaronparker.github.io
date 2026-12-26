@@ -11,12 +11,14 @@
     "baseline:redesign": "node scripts/redesign-baseline.js",
     "baseline:site": "node scripts/site-regression-check.js --update-fixture",
     "test:site": "node scripts/site-regression-check.js",
+    "test:browser": "playwright test",
     "watch": "tailwindcss -i assets/css/main.css -o assets/css/style.css --watch"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/geist-mono": "^6.0.0",
     "@fontsource-variable/sora": "^6.0.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "lucide-static": "^1.96.0",

@@ -41,6 +41,14 @@ jobs:
       - name: Check root URL build
         run: npm run test:site
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Browser smoke tests
+        id: browser
+        continue-on-error: true
+        run: npm run test:browser
+
       - name: Build site with a base URL
         run: bundle exec jekyll build --baseurl /ci-base
         env:
@@ -48,3 +56,7 @@ jobs:
 
       - name: Check base URL build
         run: npm run test:site -- --baseurl /ci-base
+
+      - name: Report browser smoke failures
+        if: ${{ !cancelled() && steps.browser.outcome == 'failure' }}
+        run: exit 1

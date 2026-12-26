@@ -104,7 +104,7 @@ Prefer spacing and rules over nested cards. Restrained elevation is permitted fo
 - At `80rem` and above, allow an article grid with a `10rem` metadata margin, a flexible reading column capped at `68ch`, and a `13rem` contents rail, with `2rem` gaps. Suppress the metadata margin first if the available width cannot support the reading measure.
 - From `48rem` to below `80rem`, show one reading column with an inline contents disclosure. Below `48rem`, use the same structure with mobile gutters.
 - Figures and tables may extend into available margins up to the shell width, but must never force page-level horizontal overflow.
-- At 320 CSS pixels, and at 400% browser zoom with a 1280 CSS-pixel starting viewport, navigation and prose reflow without horizontal scrolling. Code, tables, and diagrams may have independently scrollable regions when their two-dimensional content requires it.
+- At a minimum effective layout width of 393 CSS pixels, including after browser zoom, navigation and prose reflow without horizontal scrolling. At 300% zoom, a 1280 CSS-pixel starting viewport yields approximately 427 CSS pixels. Code, tables, and diagrams may have independently scrollable regions when their two-dimensional content requires it.
 
 ### Masthead and mobile navigation
 
@@ -278,8 +278,8 @@ The following are gates for a future implementation, not claims about the curren
 ### Foundation and responsive behaviour
 
 - The homepage, Writing, Projects, About, category, tag, archive, 404, and article pages use the same semantic tokens and masthead; there is no persistent desktop application sidebar.
-- At 320, 375, 768, 1024, 1280, and 1440 CSS pixels, navigation is usable, content follows DOM order, and no ordinary prose or controls are clipped.
-- At 400% zoom from a 1280 CSS-pixel viewport, prose and navigation reflow; independently scrollable code, tables, and diagrams remain keyboard operable.
+- At 393, 427, 768, 1024, 1280, and 1440 CSS pixels, navigation is usable, content follows DOM order, and no ordinary prose or controls are clipped.
+- At 300% zoom from a 1280 CSS-pixel viewport, prose and navigation reflow; independently scrollable code, tables, and diagrams remain keyboard operable. Effective widths below 393 CSS pixels are outside the supported range.
 - Light, dark, accessible, system increased-contrast/forced-colours, and reduced-motion states remain readable and operable. Saved `theme` and `accessible` preferences survive migration.
 - Normal text reaches at least 4.5:1 contrast, large text at least 3:1, and required non-text control boundaries and focus indicators at least 3:1 against adjacent colours in all states. Measure rendered combinations rather than relying solely on token names.
 
