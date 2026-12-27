@@ -1,0 +1,36 @@
+[
+  {
+    "route": "/dynamic-groups-azure-virtual-desktop/",
+    "title": "Building Entra Dynamic Device Groups for AVD | stealthpuppy",
+    "meta": {
+      "name:description": "Use Entra ID dynamic device groups to automatically target Azure Virtual Desktop session hosts by subscription and resource group - with an interactive rule builder.",
+      "property:og:title": "Building Entra Dynamic Device Groups for AVD",
+      "property:og:description": "Use Entra ID dynamic device groups to automatically target Azure Virtual Desktop session hosts by subscription and resource group - with an interactive rule builder.",
+      "property:og:type": "article",
+      "property:article:published_time": "2026-05-11T10:00:00+10:00",
+      "name:twitter:title": "Building Entra Dynamic Device Groups for AVD",
+      "name:twitter:description": "Use Entra ID dynamic device groups to automatically target Azure Virtual Desktop session hosts by subscription and resource group - with an interactive rule builder.",
+      "name:twitter:card": "summary_large_image"
+    },
+    "absoluteMeta": {
+      "property:og:url": "/dynamic-groups-azure-virtual-desktop/",
+      "property:og:image": "/assets/img/group/image.jpg",
+      "name:twitter:image": "/assets/img/group/image.jpg"
+    }
+  },
+  {
+    "route": "/about/",
+    "title": "About Me | stealthpuppy",
+    "meta": {
+      "name:description": "On end user computing, virtualisation, modern device management, enterprise mobility, & automation.",
+      "property:og:title": "About Me",
+      "property:og:description": "On end user computing, virtualisation, modern device management, enterprise mobility, & automation.",
+      "property:og:type": "website",
+      "name:twitter:title": "About Me",
+      "name:twitter:card": "summary"
+    },
+    "absoluteMeta": {
+      "property:og:url": "/about/"
+    }
+  }
+]

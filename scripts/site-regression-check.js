@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 
 const repoRoot = path.resolve(__dirname, '..');
 const fixturePath = path.join(repoRoot, 'baseline', 'site-regression-fixture.json');
+const metadataFixturePath = path.join(repoRoot, 'baseline', 'site-metadata-fixture.json');
 const siteRoot = path.resolve(repoRoot, optionValue('--site', '_site'));
 const baseUrl = normalizeBaseUrl(optionValue('--baseurl', ''));
 const updateFixture = process.argv.includes('--update-fixture');
@@ -292,6 +293,36 @@ function cardRoutes(html) {
     .map((attrs) => normalizeUrlToRoute(attrs.href));
 }
 
+function checkMetadata(pages, fixtures, absoluteUrl) {
+  assert.ok(Array.isArray(fixtures) && fixtures.length, 'Representative metadata fixture is empty or invalid.');
+
+  for (const fixture of fixtures) {
+    const html = pages.get(fixture.route);
+    assert.ok(html, `Representative metadata page is missing: ${fixture.route}`);
+
+    const titleTags = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
+    assert.equal(titleTags.length, 1, `Expected one title on representative page ${fixture.route}.`);
+    assert.equal(decodeEntities(titleTags[0][1].trim()), fixture.title, `Unexpected title on ${fixture.route}.`);
+
+    const metaTags = tags(html, 'meta').map(attributes);
+    for (const [isAbsolute, expectedValues] of [[false, fixture.meta], [true, fixture.absoluteMeta]]) {
+      assert.ok(expectedValues && typeof expectedValues === 'object' && !Array.isArray(expectedValues),
+        `Invalid metadata fixture on ${fixture.route}.`);
+      for (const [selector, value] of Object.entries(expectedValues)) {
+        const separator = selector.indexOf(':');
+        const attribute = selector.slice(0, separator);
+        const name = selector.slice(separator + 1);
+        assert.ok(separator > 0 && name && ['name', 'property'].includes(attribute),
+          `Invalid metadata selector ${selector} on ${fixture.route}.`);
+        const matches = metaTags.filter((attrs) => attrs[attribute]?.toLowerCase() === name.toLowerCase());
+        assert.equal(matches.length, 1, `Expected one metadata tag ${selector} on ${fixture.route}.`);
+        const expected = isAbsolute ? absoluteUrl(value) : value;
+        assert.equal(matches[0].content, expected, `Unexpected metadata ${selector} on ${fixture.route}.`);
+      }
+    }
+  }
+}
+
 function checkSite(site, fixture) {
   assert.equal(fixture.schemaVersion, 1, 'Unsupported compatibility fixture version.');
   assert.equal(fixture.siteOrigin, siteOrigin, 'Fixture site origin changed unexpectedly.');
@@ -355,23 +386,31 @@ function checkSite(site, fixture) {
   }
 }
 
-const site = readSite();
+if (require.main === module) {
+  const site = readSite();
 
-if (updateFixture) {
-  const fixture = captureFixture(site);
-  fs.mkdirSync(path.dirname(fixturePath), { recursive: true });
-  fs.writeFileSync(fixturePath, `${JSON.stringify(fixture, null, 2)}\n`);
+  if (updateFixture) {
+    const fixture = captureFixture(site);
+    fs.mkdirSync(path.dirname(fixturePath), { recursive: true });
+    fs.writeFileSync(fixturePath, `${JSON.stringify(fixture, null, 2)}\n`);
+  }
+
+  assert.ok(fs.existsSync(fixturePath), `Compatibility fixture is missing: ${fixturePath}`);
+  assert.ok(fs.existsSync(metadataFixturePath), `Metadata fixture is missing: ${metadataFixturePath}`);
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
+  const metadataFixture = JSON.parse(fs.readFileSync(metadataFixturePath, 'utf8'));
+  checkSite(site, fixture);
+  checkMetadata(site.pages, metadataFixture, expectedAbsoluteUrl);
+
+  console.log([
+    `Site regression checks passed: ${site.pages.size} HTML routes`,
+    `${site.postRoutes.length} articles`,
+    `${site.paginationRoutes.length + 1} pagination pages`,
+    `${site.sitemapRoutes.length} sitemap entries`,
+    `${site.feedEntries.length} feed entries`,
+    `${metadataFixture.length} representative metadata pages`,
+    `${site.internalLinkFailures.length} recorded legacy internal-link exceptions`,
+  ].join('; '));
 }
 
-assert.ok(fs.existsSync(fixturePath), `Compatibility fixture is missing: ${fixturePath}`);
-const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
-checkSite(site, fixture);
-
-console.log([
-  `Site regression checks passed: ${site.pages.size} HTML routes`,
-  `${site.postRoutes.length} articles`,
-  `${site.paginationRoutes.length + 1} pagination pages`,
-  `${site.sitemapRoutes.length} sitemap entries`,
-  `${site.feedEntries.length} feed entries`,
-  `${site.internalLinkFailures.length} recorded legacy internal-link exceptions`,
-].join('; '));
+module.exports = { checkMetadata };
