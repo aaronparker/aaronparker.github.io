@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-20T12:11:40.331Z",
+  "label": "baseurl",
+  "revision": "1cabdb9c2af820c3a16c5afeb27f7522669c15e8",
+  "branch": "redesign/2027",
+  "toolchain": {
+    "node": "v24.14.1",
+    "npm": "11.21.3",
+    "ruby": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin27]",
+    "bundler": "4.0.16"
+  },
+  "counts": {
+    "files": 2371,
+    "html": 729,
+    "sitemap": 712,
+    "feedEntries": 10
+  },
+  "pagination": {
+    "pages": [
+      "/2/",
+      "/3/",
+      "/4/",
+      "/5/",
+      "/6/",
+      "/7/",
+      "/8/",
+      "/9/",
+      "/10/",
+      "/11/",
+      "/12/",
+      "/13/",
+      "/14/",
+      "/15/",
+      "/16/",
+      "/17/",
+      "/18/",
+      "/19/",
+      "/20/",
+      "/21/",
+      "/22/",
+      "/23/",
+      "/24/",
+      "/25/",
+      "/26/",
+      "/27/",
+      "/28/",
+      "/29/",
+      "/30/",
+      "/31/",
+      "/32/",
+      "/33/",
+      "/34/",
+      "/35/",
+      "/36/",
+      "/37/",
+      "/38/",
+      "/39/",
+      "/40/",
+      "/41/",
+      "/42/",
+      "/43/",
+      "/44/",
+      "/45/",
+      "/46/",
+      "/47/",
+      "/48/",
+      "/49/",
+      "/50/",
+      "/51/",
+      "/52/",
+      "/53/",
+      "/54/",
+      "/55/",
+      "/56/",
+      "/57/",
+      "/58/",
+      "/59/",
+      "/60/",
+      "/61/",
+      "/62/",
+      "/63/"
+    ],
+    "first": "/2/",
+    "last": "/63/"
+  },
+  "keyPages": [
+    {
+      "route": "/",
+      "bytes": 47241,
+      "title": "stealthpuppy.com | stealthpuppy",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/"
+    },
+    {
+      "route": "/posts/",
+      "bytes": 28784,
+      "title": "Articles | stealthpuppy",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/posts/"
+    },
+    {
+      "route": "/archive/",
+      "bytes": 221926,
+      "title": "Archive | stealthpuppy",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/archive/"
+    },
+    {
+      "route": "/about/",
+      "bytes": 35103,
+      "title": "About Me | stealthpuppy",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/about/"
+    },
+    {
+      "route": "/community_review/",
+      "bytes": 54732,
+      "title": "Community review | stealthpuppy",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/community_review/"
+    },
+    {
+      "route": "/projects/",
+      "bytes": 36937,
+      "title": "Projects | stealthpuppy",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/projects/"
+    },
+    {
+      "route": "/404.html",
+      "bytes": 28367,
+      "title": "stealthpuppy | Aaron Parker on end user computing & automation",
+      "canonical": "https://stealthpuppy.com/redesign-baseline/404.html"
+    }
+  ],
+  "redirects": [
+    "/user-experience-virtualzation-intune/"
+  ],
+  "sitemapSample": [
+    "https://stealthpuppy.com/redesign-baseline/tag-automation/",
+    "https://stealthpuppy.com/redesign-baseline/tag-evergreen/",
+    "https://stealthpuppy.com/redesign-baseline/tag-intune/",
+    "https://stealthpuppy.com/redesign-baseline/tag-office/",
+    "https://stealthpuppy.com/redesign-baseline/tag-powershell/",
+    "https://stealthpuppy.com/redesign-baseline/securing-the-network-using-microsoft-isa-server-2004/",
+    "https://stealthpuppy.com/redesign-baseline/secure-access-to-exchange/",
+    "https://stealthpuppy.com/redesign-baseline/isa-client-spy/",
+    "https://stealthpuppy.com/redesign-baseline/didnt-we-just-have-an-ad/",
+    "https://stealthpuppy.com/redesign-baseline/troubleshooting-woes/",
+    "https://stealthpuppy.com/redesign-baseline/active-directory-migration-tool-v30/",
+    "https://stealthpuppy.com/redesign-baseline/presentation-server-and-the-sun-java-vm/",
+    "https://stealthpuppy.com/redesign-baseline/iis-and-site-identifiers/",
+    "https://stealthpuppy.com/redesign-baseline/citrix-application-isolation-environment-launch-delays/",
+    "https://stealthpuppy.com/redesign-baseline/lessons-from-the-field-presentation-server/",
+    "https://stealthpuppy.com/redesign-baseline/lessons-from-the-field-backup-active-directory/",
+    "https://stealthpuppy.com/redesign-baseline/troubleshooting-applications/",
+    "https://stealthpuppy.com/redesign-baseline/event-search/",
+    "https://stealthpuppy.com/redesign-baseline/support-site-woes/",
+    "https://stealthpuppy.com/redesign-baseline/applying-the-principle-of-least-privilege-to-user-accounts-on-windows-xp/"
+  ]
+}

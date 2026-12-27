@@ -172,6 +172,8 @@ collections:
 # ----------------------------------------------------------------------------------------
 
 exclude:
+  - baseline
+  - docs/redesign/comps
   - .jekyll-cache
   - .sass-cache
   - '*.toml'
@@ -181,6 +183,10 @@ exclude:
   - Gemfile.lock
   - node_modules
   - scripts
+  - tests
+  - test-results
+  - playwright-report
+  - playwright.config.js
   - package.json
   - tailwind.config.js
 include:

@@ -48,6 +48,8 @@ _zip
 /stats.json
 /dist
 /build
+/test-results/
+/playwright-report/
 raft
 rafts
 

@@ -12,12 +12,28 @@ on:
     branches:
       - main
     paths:
-      - "/_posts/**"
-      - "/_layouts/**"
-      - "/_includes/**"
-      - "/_sass/**"
-      - "/assets/**"
-      - "/_config.yml"
+      - "*"
+      - "**/*.md"
+      - "**/*.html"
+      - ".well-known/**"
+      - "_config.yml"
+      - "_data/**"
+      - "_featured_categories/**"
+      - "_featured_tags/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_plugins/**"
+      - "_posts/**"
+      - "_projects/**"
+      - "_sass/**"
+      - "assets/**"
+      - "media/**"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - "docs/**"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

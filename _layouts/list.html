@@ -2,33 +2,37 @@
 layout: default
 ---
 
+{%- assign display_posts = site.posts -%}
+{%- if page.collection == 'featured_categories' -%}
+  {%- assign display_posts = '' | split: '' -%}
+  {%- assign category_slug = page.slug | downcase -%}
+  {%- for post in site.posts -%}
+    {%- for category in post.categories -%}
+      {%- assign category_name = category | downcase -%}
+      {%- if category_name == category_slug -%}
+        {%- assign display_posts = display_posts | push: post -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+
 <div class="px-6 lg:px-10 py-8">
 
   <header class="mb-8">
     <nav class="breadcrumb-trail" aria-label="Breadcrumb">
       <a href="{{ '/' | relative_url }}" class="breadcrumb-trail__link">Home</a>
       <span class="breadcrumb-trail__sep" aria-hidden="true">/</span>
-      <span class="breadcrumb-trail__current">Category</span>
-      <span class="breadcrumb-trail__sep" aria-hidden="true">/</span>
       <span class="breadcrumb-trail__current">{{ page.title }}</span>
     </nav>
-    <p class="text-xs font-semibold uppercase tracking-widest mb-1"
-       style="color: var(--color-accent)">Category</p>
     <h1 class="text-3xl font-bold text-gray-900 dark:text-slate-50">{{ page.title }}</h1>
     {% if page.description %}
     <p class="text-gray-600 dark:text-slate-400 mt-2">{{ page.description }}</p>
     {% endif %}
+    <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">{{ display_posts | size }} articles</p>
   </header>
 
   {{ content }}
-
-  {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.slug" %}
-  {% assign category_posts_alt = site.categories[page.slug] %}
-  {% if category_posts.size > 0 %}
-    {% assign display_posts = category_posts %}
-  {% else %}
-    {% assign display_posts = category_posts_alt %}
-  {% endif %}
 
   {% if display_posts.size > 0 %}
   <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -37,7 +41,7 @@ layout: default
     {% endfor %}
   </div>
   {% else %}
-  <p class="text-gray-600 dark:text-slate-400">No posts in this category yet.</p>
+  <p class="text-gray-600 dark:text-slate-400">No articles are available yet.</p>
   {% endif %}
 
 </div>
