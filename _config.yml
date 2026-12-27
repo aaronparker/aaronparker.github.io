@@ -173,6 +173,7 @@ collections:
 
 exclude:
   - baseline
+  - docs/redesign/comps
   - .jekyll-cache
   - .sass-cache
   - '*.toml'

@@ -53,13 +53,14 @@ The named accessible mode remains independently selectable: black `#000000` grou
 
 ### Typography
 
-| Token | Proposed family and fallback | Use |
+| Token | Family and fallback | Use |
 |---|---|---|
-| `--font-reading` | Source Serif 4, Georgia, serif | Article body and article titles |
-| `--font-interface` | Source Sans 3, system-ui, sans-serif | Masthead, navigation, metadata, controls |
+| `--font-heading` | Sora, Segoe UI, system-ui, sans-serif | Headings, including article titles |
+| `--font-reading` | DM Sans, Segoe UI, system-ui, sans-serif | Article body |
+| `--font-interface` | DM Sans, Segoe UI, system-ui, sans-serif | Masthead, navigation, metadata, controls |
 | `--font-code` | Geist Mono, ui-monospace, monospace | Code, terminal output, technical values |
 
-Source Serif 4 is proposed for a sturdy screen-reading texture and a recognisable publication voice; Source Sans 3 supplies a plain, legible counterpoint. Verify font licensing, available variable subsets, rendering and load cost before adoption.
+Retain the existing Sora, DM Sans, and Geist Mono families for the redesign. Their selection can be reviewed and updated later.
 
 Self-host the selected fonts, use `font-display: swap`, subset where appropriate, and use the fallbacks immediately when fonts cannot load. Do not require a font download to read content.
 
@@ -264,7 +265,7 @@ The following are proposed retirements of **visual decisions**, not permission t
 | Hero image with title and metadata overlaid | Separate article text from optional imagery for readability and consistent no-image layouts. | Retire overlay treatment; retain images and credits. |
 | Accent colour swatches and rainbow as central identity | Replace with one restrained accent; preserve accessible mode and saved preferences while a migration is decided. | Visual direction retires swatch-led identity; removal of controls needs product approval. |
 | Card-grid treatment for every content collection | Use editorial lists, with selected entries allowed additional emphasis. | Retire as the universal default; retain useful content and discovery. |
-| Sora/DM Sans heading and body identity | Replace with the proposed serif/sans pairing after font review. | Proposed; verify licensing and rendered reading quality. |
+| Sora/DM Sans heading and body identity | Retain alongside Geist Mono for code. | Retain for the redesign; review later. |
 | `DESIGN.md` rules requiring a sidebar, accent rarity percentages, no shadows, and particular dark-first styling | Treat as incumbent documentation, not the new system's authority. | Retire as requirements for redesign. |
 | Current hidden-on-hover code copy affordance and zoom disabled for reduced motion | Keep copy visibly operable and keep zoom functional without animation. | Retire interaction decisions, not capabilities. |
 | Duplicate theme initialisation, separate modal focus traps, and duplicate view-toggle scripts | Consolidate only during a scoped implementation, with preference migration and regression coverage. | Technical simplification candidate, not an instruction to remove user choices. |
@@ -302,6 +303,6 @@ The following are gates for a future implementation, not claims about the curren
 
 ### Review before implementation
 
-- Confirm the proposed font licences, exact colour combinations, and the handling of optional preferences and legacy media.
+- Confirm exact colour combinations and the handling of optional preferences and legacy media.
 - Review the homepage, an article, a project index, and mobile navigation as one coherent system; do not treat this document as approval of a visual comp.
 - Record any approved deviations and preserve the site archive, independently of whether a feature is visually restyled.

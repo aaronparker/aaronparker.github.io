@@ -108,12 +108,12 @@ Each milestone is independently reviewable and testable once its stated dependen
 
 **Tasks:**
 
-- Add semantic light, dark, and accessible tokens and typography roles from the design system. Verify font licences, package availability, weights, subsets, and fallbacks before introducing proposed self-hosted fonts.
+- Add semantic light, dark, and accessible tokens and typography roles from the design system. Retain the existing self-hosted Sora, DM Sans, and Geist Mono fonts, with working fallbacks.
 - Consolidate first-paint and runtime appearance logic where safe. Define a state transition table for system light/dark, saved `theme`, `accessible`, storage failure, and accent settings.
 - Retain existing preference controls and values pending a separate removal decision. Keep forced-colours, reduced-motion, print, and legacy component hooks working during the transition.
 - Keep Tailwind `@source` paths complete; ensure any new CSS imports are supported by the existing build. Do not edit ignored compiled CSS as source.
 
-**Dependencies:** M1; visual token and font review.
+**Dependencies:** M1; visual token review.
 
 **Acceptance criteria:** Existing pages remain usable across appearances, saved settings survive reload, and essential content displays when fonts or storage are unavailable. Token combinations meet the contrast thresholds in the design system.
 
@@ -329,7 +329,7 @@ Automated accessibility and HTML checks are supporting evidence, not proof of ac
 | Root homepage replacement breaks `jekyll-paginate` numbered output. | Prove root pagination first; compare all generated pages and ordering. Preserve page-one chronology as well as curated home content. |
 | Historical permalinks, headings, redirects, or comment threads change. | Compare actual baseline output, preserve front matter and URL-based Utterances mapping, and review each intentional exception. |
 | No separately approved information architecture or curated content inventory exists. | Confirm labels, taxonomy roles, featured work, and route map before M3/M8/M9; omit unsupported claims and relationships. |
-| Design system is specified but visual comps and font licences are not approved. | Review coherent comps and font evidence before visible implementation; use fallbacks until selected assets are verified. |
+| Design system is specified but visual comps are not approved. | Review coherent comps before visible implementation; retain the existing font families and working fallbacks. |
 | Ninety days of suitable historical metrics may not exist. | Inventory available data, start collection if needed, and obtain an explicit launch decision; defer fixed success targets until the baseline is valid. |
 | Local Ruby gems were missing during discovery. | Establish a reproducible baseline in M0; record actual failures rather than treating an unbuilt site as validated. |
 | Legacy content has incomplete alt text, data, or accessible diagram descriptions. | Preserve source and links, create authored remediation backlog, and obtain explicit launch decisions for material gaps; do not fabricate alternatives. |
@@ -342,7 +342,7 @@ Automated accessibility and HTML checks are supporting evidence, not proof of ac
 
 1. Approve the milestone order and the root-pagination compatibility approach after the baseline proof.
 2. Confirm navigation labels, taxonomy roles, curated entries, project metadata ownership, and how unknown maintenance status is presented.
-3. Approve representative homepage, article, project, and mobile navigation comps, plus proposed font licences and appearance choices.
+3. Approve representative homepage, article, project, and mobile navigation comps and appearance choices.
 4. Decide whether accent and grid/list preferences, reading progress, or shortcuts should change; retain them until a migration is approved.
 5. Confirm the 90-day measurement and privacy approach, supported browser/assistive-technology matrix, and launch criteria for known legacy accessibility gaps.
 6. Approve the validation and deployment workflow changes, rollback owner, and a separate release decision.
