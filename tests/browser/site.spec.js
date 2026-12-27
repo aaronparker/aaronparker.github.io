@@ -179,6 +179,19 @@ for (const route of ['/posts/', '/archive/']) {
   });
 }
 
+for (const category of ['automation', 'evergreen']) {
+  test(`${category} category lists matching articles and reports their count`, async ({ page }) => {
+    const expected = documents.filter((doc) => doc.categories.toLowerCase().split(' ').includes(category)).map((doc) => doc.url);
+    expect(expected.length).toBeGreaterThan(0);
+    expect(expected.length).toBeLessThan(documents.length);
+    await page.goto(`/${category}/`);
+    await expect(page.getByRole('main').locator('header')).toContainText(`${expected.length} articles`);
+    const cards = page.getByRole('main').locator('a.post-card__title');
+    await expect(cards).toHaveCount(expected.length);
+    expect(await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual(expected);
+  });
+}
+
 test('search to indexed article', async ({ page }) => {
   await page.goto('/');
   const { result } = await openSearch(page);

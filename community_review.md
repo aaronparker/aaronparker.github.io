@@ -66,7 +66,13 @@ Below is a list of publications that I've written, co-authored or contributed to
     {% for pub in group.items %}
     <div class="publication-entry">
       <div class="publication-entry__header">
-        <p class="publication-entry__title">{% if pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
+        {% assign publication_url = pub.url %}
+        {% assign url_start = pub.url | slice: 0, 1 %}
+        {% assign url_prefix = pub.url | slice: 0, 2 %}
+        {% if url_start == '/' and url_prefix != '//' %}
+          {% assign publication_url = pub.url | relative_url %}
+        {% endif %}
+        <p class="publication-entry__title">{% if pub.url %}<a href="{{ publication_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
         <span class="publication-entry__date">{{ pub.date }}</span>
       </div>
     </div>

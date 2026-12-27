@@ -70,18 +70,25 @@ function normalizeUrlToRoute(value, expectedOrigin = siteOrigin) {
   return pathname;
 }
 
-function routeFromInternalUrl(value, sourceRoute) {
-  const url = new URL(value, `${siteOrigin}${baseUrl}${sourceRoute}`);
+function routeFromInternalUrl(value, sourceRoute, pathPrefix = baseUrl) {
+  const url = new URL(value, `${siteOrigin}${pathPrefix}${sourceRoute}`);
   if (url.origin !== siteOrigin) return null;
 
   let pathname = decodeURIComponent(url.pathname);
-  if (baseUrl && pathname === baseUrl) pathname = '/';
-  else if (baseUrl && pathname.startsWith(`${baseUrl}/`)) pathname = pathname.slice(baseUrl.length);
+  const hasBaseUrl = !pathPrefix || pathname === pathPrefix || pathname.startsWith(`${pathPrefix}/`);
+  const absoluteProductionUrl = /^(?:https?:)?\/\//i.test(value);
+  if (pathPrefix && pathname === pathPrefix) pathname = '/';
+  else if (pathPrefix && pathname.startsWith(`${pathPrefix}/`)) pathname = pathname.slice(pathPrefix.length);
   return {
     pathname,
     query: url.search,
     hash: decodeURIComponent(url.hash.slice(1)),
+    missingBaseUrl: !hasBaseUrl && !absoluteProductionUrl,
   };
+}
+
+function isPaginationRoute(route) {
+  return /^\/\d+\/$/.test(route);
 }
 
 function expectedAbsoluteUrl(route) {
@@ -205,7 +212,7 @@ function readSite() {
       .map((match) => decodeEntities(match[1]));
   }
 
-  const paginationRoutes = sorted([...pages.keys()].filter((route) => /^\/\d+\/$/.test(route)))
+  const paginationRoutes = sorted([...pages.keys()].filter(isPaginationRoute))
     .sort((left, right) => Number(left.slice(1, -1)) - Number(right.slice(1, -1)));
 
   const internalLinkFailures = [];
@@ -233,6 +240,8 @@ function readSite() {
 
       if (!matchedRoute && !matchedFile) {
         internalLinkFailures.push({ source: sourceRoute, href: normalizedHref, issue: 'missing-route' });
+      } else if (target.missingBaseUrl) {
+        internalLinkFailures.push({ source: sourceRoute, href: normalizedHref, issue: 'missing-baseurl' });
       } else if (target.hash && matchedRoute && !pageIds.get(matchedRoute).has(target.hash)) {
         internalLinkFailures.push({
           source: sourceRoute,
@@ -271,7 +280,9 @@ function captureFixture(site) {
   const staticRoutes = sorted([...site.pages.keys()].filter((route) => (
     !postRouteSet.has(route) && !paginationRouteSet.has(route)
   )));
-  const staticSitemapRoutes = sorted(site.sitemapRoutes.filter((route) => !postRouteSet.has(route)));
+  const staticSitemapRoutes = sorted(site.sitemapRoutes.filter((route) => (
+    !postRouteSet.has(route) && !isPaginationRoute(route)
+  )));
 
   return {
     schemaVersion: 1,
@@ -358,8 +369,12 @@ function checkSite(site, fixture) {
 
   const postRoutesFromSitemap = site.sitemapRoutes.filter((route) => postRouteSet.has(route));
   equalSorted('Article sitemap membership', postRoutesFromSitemap, site.postRoutes);
-  const staticSitemapRoutes = site.sitemapRoutes.filter((route) => !postRouteSet.has(route));
-  equalSorted('Static sitemap membership', staticSitemapRoutes, fixture.staticSitemapRoutes);
+  const staticSitemapRoutes = site.sitemapRoutes.filter((route) => (
+    !postRouteSet.has(route) && !isPaginationRoute(route)
+  ));
+  equalSorted('Static sitemap membership', staticSitemapRoutes, fixture.staticSitemapRoutes.filter((route) => (
+    !isPaginationRoute(route)
+  )));
   compareInternalLinkFailures(site.internalLinkFailures, fixture.legacyInternalLinkExceptions);
 
   assert.equal(site.feedSelf?.href, expectedAbsoluteUrl('/feed.xml'), 'Atom self URL changed.');
@@ -372,6 +387,7 @@ function checkSite(site, fixture) {
     (_, index) => `/${index + 2}/`,
   );
   assert.deepEqual(site.paginationRoutes, expectedPaginationRoutes, 'Pagination routes are missing or unexpected.');
+  equalSorted('Pagination sitemap membership', site.sitemapRoutes.filter(isPaginationRoute), expectedPaginationRoutes);
 
   const expectedRoutes = site.postRoutes;
   const postsPage = site.pages.get('/posts/');
@@ -415,4 +431,4 @@ if (require.main === module) {
   ].join('; '));
 }
 
-module.exports = { checkMetadata };
+module.exports = { captureFixture, checkMetadata, checkSite, routeFromInternalUrl };

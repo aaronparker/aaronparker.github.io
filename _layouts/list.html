@@ -2,6 +2,21 @@
 layout: default
 ---
 
+{%- assign display_posts = site.posts -%}
+{%- if page.collection == 'featured_categories' -%}
+  {%- assign display_posts = '' | split: '' -%}
+  {%- assign category_slug = page.slug | downcase -%}
+  {%- for post in site.posts -%}
+    {%- for category in post.categories -%}
+      {%- assign category_name = category | downcase -%}
+      {%- if category_name == category_slug -%}
+        {%- assign display_posts = display_posts | push: post -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+
 <div class="px-6 lg:px-10 py-8">
 
   <header class="mb-8">
@@ -14,14 +29,14 @@ layout: default
     {% if page.description %}
     <p class="text-gray-600 dark:text-slate-400 mt-2">{{ page.description }}</p>
     {% endif %}
-    <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">{{ site.posts | size }} articles</p>
+    <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">{{ display_posts | size }} articles</p>
   </header>
 
   {{ content }}
 
-  {% if site.posts.size > 0 %}
+  {% if display_posts.size > 0 %}
   <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-    {% for post in site.posts %}
+    {% for post in display_posts %}
       {% include post-card.html post=post %}
     {% endfor %}
   </div>
