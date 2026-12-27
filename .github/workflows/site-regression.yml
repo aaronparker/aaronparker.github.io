@@ -21,7 +21,7 @@ jobs:
           cache: "npm"
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@d04c0ade5751d863a3a446549819cebffb0a6973
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
         with:
           ruby-version: "3.4.3"
           bundler-cache: true
