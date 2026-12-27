@@ -24,6 +24,11 @@
     "lunr": "^2.3.9",
     "medium-zoom": "^1.1.2"
   },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    }
+  },
   "allowScripts": {
     "@parcel/watcher@2.5.1": true
   }
