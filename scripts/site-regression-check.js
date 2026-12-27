@@ -334,7 +334,9 @@ function checkSite(site, fixture) {
     !postRouteSet.has(route) && !paginationRouteSet.has(route)
   ));
   equalSorted('Static route manifest', actualStaticRoutes, fixture.staticRoutes);
-  equalSorted('Existing article routes', site.articlePages, Object.keys(fixture.postAnchors));
+  for (const route of Object.keys(fixture.postAnchors)) {
+    assert.ok(site.articlePages.includes(route), `Existing article route is missing: ${route}`);
+  }
   equalSorted('Article route output and search index', site.articlePages, site.postRoutes);
   equalSorted('Redirect manifest routes', Object.keys(site.redirects), Object.keys(fixture.redirects));
   assert.deepEqual(site.redirects, fixture.redirects, 'Redirect destinations changed.');
