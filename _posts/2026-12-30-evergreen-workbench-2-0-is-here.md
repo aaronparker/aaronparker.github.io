@@ -1,14 +1,16 @@
 ---
 layout: post
-title: "Evergreen Workbench 2.0"
-description: "Explore the completely redesigned Evergreen Workbench - a front-end to the Evergreen PowerShell module, simplifying Evergreen workflows and publishing packages to Microsoft Intune and Nerdio Manager."
+title: Evergreen Workbench 2.0
+description: Explore the completely redesigned Evergreen Workbench - a front-end to
+  the Evergreen PowerShell module, simplifying Evergreen workflows and publishing
+  packages to Microsoft Intune and Nerdio Manager.
 permalink: "/evergreen-workbench-v2/"
 categories:
-  - Evergreen
+- Evergreen
 tags:
-  - PowerShell
-  - Intune
-  - Nerdio
+- PowerShell
+- Intune
+- Nerdio
 image:
   path: "/assets/img/workbench/image.jpg"
   width: 1920
@@ -18,16 +20,16 @@ image:
     960w: "/assets/img/workbench/image@0,5x.jpg"
     480w: "/assets/img/workbench/image@0,25x.jpg"
   attribution:
-    photographer:     "Hal Gatewood"
-    photographer_url: "https://unsplash.com/@halacious"
-    source:           "Unsplash"
-    source_url:       "https://unsplash.com/photos/black-and-yellow-rotary-tool-v7WyjiyXNr4"
+    photographer: Hal Gatewood
+    photographer_url: https://unsplash.com/@halacious
+    source: Unsplash
+    source_url: https://unsplash.com/photos/black-and-yellow-rotary-tool-v7WyjiyXNr4
 comments: true
 related_posts:
-  - 2026-06-08-evergreen-workbench-release.md
-  - 2026-03-19-evergreen-workbench.md
+- 2026-06-08-evergreen-workbench-release.md
+- 2026-03-19-evergreen-workbench.md
+date: 2026-12-30 14:51 +1100
 ---
-
 - this unordered seed list will be replaced by the toc
 {:toc}
 
@@ -35,7 +37,7 @@ The [Evergreen Workbench](https://eucpilots.com/evergreen/workbench) 1.0 was rel
 
 Version 2.0 is a complete re-write to provide better stability and streamlined workflows, while improving the underlying code and module organisation.
 
-![The Evergreen Workbench 2.0 Apps page](/media/2026/12/workbench2.png)
+![The Evergreen Workbench 2.0 Apps page]({{site.baseurl}}/media/2026/12/workbench2.png)
 
 ## What changed in version 2.0?
 
@@ -115,14 +117,14 @@ Select an application to see the versions recorded in its library inventory, inc
 
 The Packages view brings definitions and local installation together under two tabs. The **Definitions** tab loads and validates `App.json` package definitions, displays their details, and can update definitions with resolved application information. The [Evergreen packages repository](https://github.com/EUCPilots/evergreen-packages) contains definitions to get started with.
 
+The Evergreen packages repository is not an exhaustive list of applications nor does it include all applications supported by Evergreen. Use this repository as a starting point for adding new application definitions.
+{:.note}
+
 The **Install** tab checks definitions against the local machine and can resolve available application versions through Evergreen. Select the applications you want to install or update and review the confirmation before starting.
 
 Architecture is part of that review. The definition's OS architecture requirements and the selected installer architecture affect whether an installation is allowed, blocked, or needs approval. Some installers may also need elevation, so use an appropriately elevated PowerShell session when your installation requires it.
 
 The Install tab is useful for testing a definition before publishing it, or for installing a set of applications on a machine. It is not a required step before publishing a package.
-
-Version 2.0.10 has a known issue where supported `Application.Filter` queries aren't consistently applied during artifact resolution. Version 2.1 fixes this; use a current release and verify the resolved installer, channel, and architecture before installing or publishing.
-{:.note title="Artifact selection"}
 
 ## Publish Win32 apps to Microsoft Intune
 
@@ -130,7 +132,8 @@ The Intune view connects to your tenant and compares local definitions with Intu
 
 Separate actions let you import an application for deployment or import an update for existing installations. The latter assigns the update as required to All Devices and includes a requirement intended to limit installation to devices where the application is already present.
 
-The 2.0.10 implementation requires file or registry detection for that safeguard; MSI-only or script-only detection cannot establish it.
+The Workbench implementation requires file or registry detection for that safeguard; MSI-only or script-only detection cannot establish it.
+{:.note}
 
 Review the confirmation carefully: it describes the selected applications, assignments, and supersedence actions. The Workbench checks versions and matches before publishing, and reports partial results if an operation does not complete. An uncertain provider outcome needs review rather than an automatic retry.
 
@@ -176,7 +179,7 @@ The [Evergreen Web Workbench](https://eucpilots.com/workbench/) is a separate br
 
 The Evergreen Web Workbench has also had a UI refresh to better align to Fluent UI
 
-![The Evergreen Web Workbench running as a progressive web app on macOS](/media/2026/12/web-workbench.png)
+![The Evergreen Web Workbench running as a progressive web app on macOS]({{site.baseurl}}/media/2026/12/web-workbench.png)
 
 ## Getting started
 
