@@ -108,7 +108,7 @@ I'll need to find a workflow that works for me before I can leave Parallels behi
 
 ### Spotify
 
-This one extends far beyond macOS, but one I've been looking to change for a number of years. 
+This one extends far beyond macOS, but one I've been looking to change for a number of years. Moving to another service will require finding a service that's just as simple to use and offers similar features (music discovery in Spotify is simple to use). Moving off Spotify is not just about my music requirements, I also need to ensure my family can move to another service without distruption.
 
 ## What I've started testing
 
