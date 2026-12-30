@@ -22,6 +22,9 @@ image:
 comments: true
 date: 2026-12-30 16:42 +1100
 ---
+- this unordered seed list will be replaced by the toc
+{:toc}
+
 I've been taking a look at the apps I use on my Macs: the ones that make a regular task easier, the ones I rarely open, and the subscriptions that might be worth revisiting. Here's a selection of what I've been using in 2026 and what I'm considering changing in 2027.
 
 ## Apps I've been using
