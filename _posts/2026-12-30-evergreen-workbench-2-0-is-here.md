@@ -1,9 +1,7 @@
 ---
 layout: post
 title: Evergreen Workbench 2.0
-description: Explore the completely redesigned Evergreen Workbench - a front-end to
-  the Evergreen PowerShell module, simplifying Evergreen workflows and publishing
-  packages to Microsoft Intune and Nerdio Manager.
+description: Explore the redesigned Evergreen Workbench - a front-end to the Evergreen PowerShell module, simplifying Evergreen workflows and publishing packages to Microsoft Intune and Nerdio Manager.
 permalink: "/evergreen-workbench-v2/"
 categories:
 - Evergreen
@@ -43,9 +41,9 @@ Version 2.0 is a complete re-write to provide better stability and streamlined w
 
 The biggest change is under the hood. The Workbench now separates its Windows interface from a headless PowerShell API. The interface uses the same public commands that scripts can call for tasks such as finding applications, working with libraries, checking package definitions, and publishing packages.
 
-The interface has also been reorganised. Apps and downloads now share a view, Definitions and Install are grouped under Packages, and Intune and Nerdio Manager each have their own publishing views. Longer-running work runs in background jobs, with progress and messages available in the Workbench.
+The interface has also been reorganised. Apps and downloads share a view, Definitions and Install sit under Packages, and Intune and Nerdio Manager each have their own publishing view. Longer-running work runs in background jobs, with progress and messages available in the Workbench.
 
-The Workbench user interface has also been updated to better align to the Windows 11 Fluent UI. This version of the Workbench looks and feels just like a native Windows desktop application - it was important to me that the Workbench provides the user with a first-class UI experience while using it.
+The user interface now also aligns more closely with Windows 11 Fluent UI. It looks and feels like a native Windows desktop application, giving the Workbench a first-class interface for everyday use.
 
 The Evergreen Workbench 2.0 **requires PowerShell 7.6 or later**. Windows PowerShell 5.1 and earlier PowerShell 7 releases are no longer supported.
 {:.note}
@@ -107,7 +105,7 @@ Downloads are now managed from the Apps view rather than a separate Download vie
 
 ## Manage an Evergreen library
 
-An [Evergreen library](https://eucpilots.com/evergreen/updatelibrary) stores application installers and their metadata in a local directory. The Library view lets you select an existing library, inspect its applications and downloaded artifacts, and run a library update to retrieve newer versions.
+An [Evergreen library](https://eucpilots.com/evergreen/updatelibrary) stores application installers and their metadata in a local directory. The Library view lets you select an existing library, inspect its applications and downloaded artifacts, and run an update to retrieve newer versions.
 
 Select an application to see the versions recorded in its library inventory, including installer paths. You can open the corresponding folder directly from the Workbench.
 
@@ -117,7 +115,7 @@ Select an application to see the versions recorded in its library inventory, inc
 
 The Packages view brings definitions and local installation together under two tabs. The **Definitions** tab loads and validates `App.json` package definitions, displays their details, and can update definitions with resolved application information. The [Evergreen packages repository](https://github.com/EUCPilots/evergreen-packages) contains definitions to get started with.
 
-The Evergreen packages repository is not an exhaustive list of applications nor does it include all applications supported by Evergreen. Use this repository as a starting point for adding new application definitions.
+The Evergreen packages repository is not an exhaustive list of applications, nor does it include every application supported by Evergreen. Use this repository as a starting point for adding new application definitions.
 {:.note}
 
 The **Install** tab checks definitions against the local machine and can resolve available application versions through Evergreen. Select the applications you want to install or update and review the confirmation before starting.
@@ -177,7 +175,7 @@ Settings are stored in `%APPDATA%\EvergreenWorkbench\settings.json`. Provider se
 
 The [Evergreen Web Workbench](https://eucpilots.com/workbench/) is a separate browser-based edition. It remains a useful place to search Evergreen application data, inspect download URLs, and copy a PowerShell command without installing the desktop module. It doesn't provide the desktop Workbench's library management, local installation, or publishing workflows.
 
-The Evergreen Web Workbench has also had a UI refresh to better align to Fluent UI
+The Evergreen Web Workbench has also received a UI refresh that better aligns it with Fluent UI.
 
 ![The Evergreen Web Workbench running as a progressive web app on macOS]({{site.baseurl}}/media/2026/12/web-workbench.png)
 
