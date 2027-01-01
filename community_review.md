@@ -4,7 +4,7 @@ title: Community review
 description: 
 hide_description: true
 ---
-Selected details of community related content. I have presented at events including **Citrix Synergy**, **BriForum** & **E2EVC** conferences in the US, Europe and Australia since 2011, writing here since 2004 and contributing to the community in a number of other areas. 
+Selected details of community related content. I have presented at events including **Workplace Ninjas** (Australia, Switzerland), **NerdioCon**, **World of EUC**, **CUGC**, **Citrix Synergy** (US & Europe), **BriForum** (US & UK) & **E2EVC** (UK & US) conferences in the US, Europe and Australia since 2011, writing here since 2004 and contributing to the community in a number of other areas.
 
 ## Awards
 

@@ -2374,6 +2374,24 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
   gap: 0.25rem;
 }
 
+/* Stack timeline metadata beneath titles on narrow screens. */
+@media (max-width: 639px) {
+  .resume-entry__header,
+  .award-entry__header,
+  .presentation-entry__header,
+  .publication-entry__header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .resume-entry__dates,
+  .award-entry__dates,
+  .presentation-entry__date,
+  .publication-entry__date {
+    margin-top: 0;
+  }
+}
+
 /* Code block pre — reset border-radius/border so parent overflow-hidden handles the corners */
 div.highlight pre { border-radius: 0; border: none; }
 
