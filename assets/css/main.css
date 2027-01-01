@@ -683,9 +683,14 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
     color: #1e293b;
   }
 
-  html:not(.dark) .post-content :not(pre) > code {
+  html:not(.dark):not(.accessible) .post-content :not(pre) > code {
     @apply bg-slate-100;
-    color: var(--color-accent-dark);
+    color: var(--color-accent-deepest);
+  }
+
+  html:not(.dark):not(.accessible) .post-content a,
+  html:not(.dark):not(.accessible) .author-bio__about a {
+    color: var(--color-accent-deepest);
   }
 
   /* --- .note callouts ({:.note title="..."}) --- */
@@ -1549,7 +1554,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .archive-item__date {
-    @apply text-xs font-mono text-gray-400 dark:text-slate-500 flex-shrink-0 w-12;
+    @apply text-xs font-mono text-gray-500 dark:text-slate-500 flex-shrink-0 w-12;
   }
 
   .archive-item__title {
@@ -1764,8 +1769,8 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
     @apply border-gray-200;
   }
 
-  html:not(.dark) .post-share__label {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .post-share__label {
+    @apply text-gray-500;
   }
 
 }
@@ -1795,8 +1800,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
 /* Share buttons — filled brand colours */
 .post-share__btn[data-social="linkedin"]       { background: #0A66C2; }
 .post-share__btn[data-social="linkedin"]:hover { background: #004182; }
-.post-share__btn[data-social="bluesky"]        { background: #1185FE; }
-.post-share__btn[data-social="bluesky"]:hover  { background: #0a6fd8; }
+.post-share__btn[data-social="bluesky"]        { background: #0b6bd1; }
+.post-share__btn[data-social="bluesky"]:hover  { background: #0857a8; }
 #copy-url-btn                                  { background: var(--color-accent-deepest); }
 #copy-url-btn:hover                            { opacity: 0.85; }
 
@@ -1825,12 +1830,12 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-900;
   }
 
-  html:not(.dark) .sidebar__tagline {
-    @apply text-gray-500;
+  html:not(.dark):not(.accessible) .sidebar__tagline {
+    @apply text-gray-600;
   }
 
-  html:not(.dark) .sidebar__section-label {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .sidebar__section-label {
+    @apply text-gray-600;
   }
 
   html:not(.dark) .sidebar__social-link {
@@ -1901,8 +1906,16 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500;
   }
 
-  html:not(.dark) .post-card__meta {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .post-card__meta {
+    @apply text-gray-500;
+  }
+
+  html:not(.dark):not(.accessible) .archive-item__cat {
+    color: var(--color-accent-deepest);
+  }
+
+  html:not(.dark):not(.accessible) .post-card__category {
+    color: var(--color-accent-deepest);
   }
 
   /* --- Post summary --- */
@@ -1939,8 +1952,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply border-gray-200;
   }
 
-  html:not(.dark) .related-posts__title {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .related-posts__title {
+    @apply text-gray-500;
   }
 
   /* --- TOC --- */
@@ -1968,12 +1981,12 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500 hover:text-gray-900;
   }
 
-  html:not(.dark) #toc-container a.toc-active {
-    color: var(--color-accent);
+  html:not(.dark):not(.accessible) #toc-container a.toc-active {
+    color: var(--color-accent-deepest);
   }
 
-  html:not(.dark) .toc-tablet__panel a.toc-active {
-    color: var(--color-accent);
+  html:not(.dark):not(.accessible) .toc-tablet__panel a.toc-active {
+    color: var(--color-accent-deepest);
   }
 
   /* --- Note callouts --- */
@@ -2003,8 +2016,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-700;
   }
 
-  html:not(.dark) .code-lang-badge {
-    @apply bg-gray-100/80 text-gray-400;
+  html:not(.dark):not(.accessible) .code-lang-badge {
+    @apply bg-gray-100/80 text-gray-600;
   }
 
   /* --- Project cards --- */
@@ -2043,8 +2056,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500;
   }
 
-  html:not(.dark) .resume-entry__dates {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .resume-entry__dates {
+    @apply text-gray-500;
   }
 
   html:not(.dark) .resume-entry__description {
@@ -2061,8 +2074,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     background-color: var(--color-accent-dark);
   }
 
-  html:not(.dark) .presentation-year-group__year {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .presentation-year-group__year {
+    @apply text-gray-500;
   }
 
   html:not(.dark) .presentation-entry__title {
@@ -2073,8 +2086,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500;
   }
 
-  html:not(.dark) .presentation-entry__date {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .presentation-entry__date {
+    @apply text-gray-500;
   }
 
   /* --- Award timeline --- */
@@ -2095,8 +2108,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500;
   }
 
-  html:not(.dark) .award-entry__dates {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .award-entry__dates {
+    @apply text-gray-500;
   }
 
   /* --- Publication timeline --- */
@@ -2109,16 +2122,16 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     background-color: var(--color-accent-dark);
   }
 
-  html:not(.dark) .publication-year-group__year {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .publication-year-group__year {
+    @apply text-gray-500;
   }
 
   html:not(.dark) .publication-entry__title {
     @apply text-gray-900;
   }
 
-  html:not(.dark) .publication-entry__date {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .publication-entry__date {
+    @apply text-gray-500;
   }
 
   /* --- Search modal --- */
@@ -2146,8 +2159,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500;
   }
 
-  html:not(.dark) .search-hint {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .search-hint {
+    @apply text-gray-500;
   }
 
   html:not(.dark) .kbd {
@@ -2199,8 +2212,8 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
     @apply text-gray-500;
   }
 
-  html:not(.dark) .section-title {
-    @apply text-gray-400;
+  html:not(.dark):not(.accessible) .section-title {
+    @apply text-gray-500;
   }
 
   html:not(.dark) .breadcrumb-trail {
@@ -2384,6 +2397,9 @@ div.highlight pre { border-radius: 0; border: none; }
 .post-content h2 { font-size: 1.75rem;  font-weight: 700; } /* 28px, was 24px/600 */
 .post-content h3 { font-size: 1.375rem; font-weight: 700; } /* 22px, was 20px/600 */
 .post-content h4 { font-size: 1.125rem; font-weight: 700; } /* 18px, was 600 */
+
+/* Project card titles are headings inside .post-content on the Projects page; keep the card scale */
+.post-content .project-card__body h3 { font-size: 1rem; font-weight: 600; }
 
 /* Inline images inside list items — remove prose image margins */
 .post-content li > img { margin-top: 0; margin-bottom: 0; }
@@ -2611,9 +2627,9 @@ html:not(.dark) .post-content pre.mermaid {
 
   /* Light mode overrides */
   html:not(.dark) #toc-container a { color: #111827; }
-  html:not(.dark) #toc-container a.toc-active { color: #000; font-weight: 700; }
+  html:not(.dark):not(.accessible) #toc-container a.toc-active { color: #000; font-weight: 700; }
   html:not(.dark) .toc-tablet__panel a { color: #111827; }
-  html:not(.dark) .toc-tablet__panel a.toc-active { color: #000; font-weight: 700; }
+  html:not(.dark):not(.accessible) .toc-tablet__panel a.toc-active { color: #000; font-weight: 700; }
   html:not(.dark) .post-meta { color: #374151; }
 }
 
@@ -2863,6 +2879,23 @@ html.accessible .post-meta,
 html.accessible .post-meta__item {
   color: #fde047;
   opacity: 1;
+}
+
+/* Secondary labels that the light-mode contrast rules skip in accessible mode */
+html.accessible .post-card__meta,
+html.accessible .sidebar__tagline,
+html.accessible .post-share__label,
+html.accessible .related-posts__title,
+html.accessible .resume-entry__dates,
+html.accessible .presentation-year-group__year,
+html.accessible .presentation-entry__date,
+html.accessible .award-entry__dates,
+html.accessible .publication-year-group__year,
+html.accessible .publication-entry__date,
+html.accessible .search-hint,
+html.accessible .section-title,
+html.accessible .archive-item__cat {
+  color: #fde047;
 }
 
 html.accessible .post-card__category {
