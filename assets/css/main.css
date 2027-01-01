@@ -1607,7 +1607,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   html:not(.dark) .author-bio {
-    @apply bg-gray-50 border-gray-200;
+    @apply bg-gray-100 border-gray-200;
   }
 
   html:not(.dark) .author-bio__name {
@@ -1818,7 +1818,7 @@ html:not(.dark) .author-bio__social a[data-social="github"]:hover { color: #2429
 
   /* --- Layout surfaces --- */
   html:not(.dark) .sidebar {
-    @apply bg-gray-50 border-gray-200;
+    @apply bg-gray-100 border-gray-200;
   }
 
   html:not(.dark) .sidebar__name {
