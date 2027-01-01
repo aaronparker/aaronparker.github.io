@@ -4,15 +4,19 @@ title: About Me
 description: 
 hide_description: true
 ---
+## History
+
 I'm an **end-user computing specialist** with 30 years experience in pre-sales, design, implementation, and support of end-user computing environments (virtual desktops, modern device management, and enterprise mobility). I've also spent around 20 years in the IT community speaking, presenting, blogging and running open-source projects.
 
 Over my career, I've been an IT engineer, consultant, pre-sales architect, solution architect, developer, and mentor. I enjoy using automation to provide continuous improvements to IT process. I have a wide set of experience and skills in Microsoft, Citrix and VMware-based solutions and have implemented these technologies across government, corporate & not-for-profit organizations, in **Australia**, the **UK** and the **US**.
+
+## Now
 
 I am a Senior PM Architect at Nerdio, focusing on research, development, and strategic product innovation across the Nerdio platform. In this role, I act as the bridge between the Core Engineering teams and the Research and Development team.
 
 My role sits at the intersection of engineering, product, and customer reality. I explore emerging capabilities across Microsoft Azure, Azure Virtual Desktop, Windows 365, and Microsoft Intune, translating real-world operational challenges into practical platform features. This work includes technical research, prototyping, and early-stage design of new capabilities that later become part of Nerdio Manager.
 
-#### Projects at Nerdio
+## Projects at Nerdio
 
 Here's a sample of projects or features that I've worked on at Nerdio:
 

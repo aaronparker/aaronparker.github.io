@@ -15,13 +15,13 @@
     "watch": "tailwindcss -i assets/css/main.css -o assets/css/style.css --watch"
   },
   "devDependencies": {
+    "@fluentui/svg-icons": "^1.1.348",
     "@fontsource-variable/dm-sans": "^6.0.0",
-    "@fontsource-variable/geist-mono": "^6.0.1",
     "@fontsource-variable/sora": "^6.0.1",
+    "@fontsource/dm-mono": "^6.0.1",
     "@playwright/test": "1.66.1",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "lucide-static": "^1.96.0",
     "simple-icons": "^16.42.0",
     "tailwindcss": "^4.3.5"
   },

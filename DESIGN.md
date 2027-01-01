@@ -31,7 +31,7 @@ typography:
     fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
     fontFeature: "normal"
   mono:
-    fontFamily: '"Geist Mono Variable", ui-monospace, "Cascadia Code", monospace'
+    fontFamily: '"DM Mono", ui-monospace, "Cascadia Code", monospace'
     fontFeature: "normal"
   display:
     fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
@@ -175,9 +175,9 @@ Eight additional curated accent colors (Blue, Purple, Pink, Red, Orange, Amber, 
 
 **Display Font:** Geist Variable (self-hosted, variable weight)
 **Body Font:** Geist Variable (same family, tuned for screen reading)
-**Monospace Font:** Geist Mono Variable (self-hosted, code and technical elements)
+**Monospace Font:** DM Mono (self-hosted, code and technical elements)
 
-**Character:** Geist Variable is a humanist sans-serif with a slightly warm tone and natural stroke contrast, striking a balance between technical rigor and approachability. The family's optical sizing and variable-weight axis support responsive typography and intentional hierarchy. Paired with Geist Mono Variable, the system handles both editorial and technical content with visual distinction while maintaining cohesion.
+**Character:** Geist Variable is a humanist sans-serif with a slightly warm tone and natural stroke contrast, striking a balance between technical rigor and approachability. The family's optical sizing and variable-weight axis support responsive typography and intentional hierarchy. Paired with DM Mono, the system handles both editorial and technical content with visual distinction while maintaining cohesion.
 
 ### Hierarchy
 
@@ -191,7 +191,7 @@ Eight additional curated accent colors (Blue, Purple, Pink, Red, Orange, Amber, 
 
 **The Prose Body Rule.** Paragraph text in `.post-content` is rendered with `@apply prose prose-invert` (Tailwind Typography plugin) in dark mode, tuned for long-form reading. Max width is unconstrained in the global prose but container-limited to 65–75ch on larger screens (enforced via `.post-content`). Headings are overridden to bold (700) and tighter line-height (1.2) for visual hierarchy.
 
-**The Code Styling Rule.** Inline `<code>` elements are rendered in Geist Mono Variable with background color matching the secondary surface, no backticks (`before`/`after` content removed), and monospace font applied globally. `<pre>` elements for code blocks are styled with a dark background (#1e293b), border, and syntax highlighting (via Highlight.js or Rouge).
+**The Code Styling Rule.** Inline `<code>` elements are rendered in DM Mono with background color matching the secondary surface, no backticks (`before`/`after` content removed), and monospace font applied globally. `<pre>` elements for code blocks are styled with a dark background (#1e293b), border, and syntax highlighting (via Highlight.js or Rouge).
 
 ## Layout
 

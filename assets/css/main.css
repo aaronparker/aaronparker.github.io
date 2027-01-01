@@ -15,7 +15,7 @@
 /* Self-hosted variable fonts */
 @import "../../assets/fonts/sora/index.css";
 @import "../../assets/fonts/dm-sans/index.css";
-@import "../../assets/fonts/geist-mono/index.css";
+@import "../../assets/fonts/dm-mono/index.css";
 
 /* Tailwind will scan these paths for utility classes */
 @source "../../_layouts/**/*.html";
@@ -34,7 +34,7 @@
   /* Fonts */
   --font-sans: "DM Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-heading: "Sora Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Code", monospace;
+  --font-mono: "DM Mono", ui-monospace, "Cascadia Code", monospace;
 
   /* Accent colour — indigo (default) */
   --color-accent: #818cf8;         /* indigo-400 — used on dark backgrounds */
@@ -208,8 +208,9 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
     @apply text-slate-50 bg-slate-800;
   }
 
-  .sidebar__nav-link svg {
-    @apply w-4 h-4 flex-shrink-0;
+  .sidebar__nav-link svg,
+  .sidebar__social-link svg {
+    @apply block w-5 h-5 flex-shrink-0;
   }
 
   .sidebar__social-link {
@@ -218,8 +219,12 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .sidebar__social-link svg {
-    @apply w-4 h-4 flex-shrink-0;
     transition: transform 150ms ease;
+  }
+
+  /* Brand artwork fills its viewBox; match the inset of Fluent UI icons. */
+  .sidebar__social-link[data-social] svg {
+    @apply p-0.5;
   }
 
   .sidebar__social-link:hover svg {
@@ -412,7 +417,11 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .toc-tablet__chevron {
-    @apply w-4 h-4 text-slate-400 transition-transform duration-150;
+    @apply w-5 h-5 text-slate-400 transition-transform duration-150;
+  }
+
+  .toc-tablet__chevron svg {
+    @apply w-5 h-5;
   }
 
   .toc-tablet__toggle[aria-expanded="true"] .toc-tablet__chevron {
@@ -542,7 +551,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .post-hero-credit__icon svg {
-    @apply w-4 h-4 flex-shrink-0;
+    @apply w-5 h-5 flex-shrink-0;
   }
 
   .post-hero-credit__tooltip {
@@ -587,7 +596,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .post-meta__item svg {
-    @apply w-3.5 h-3.5 flex-shrink-0;
+    @apply w-5 h-5 flex-shrink-0;
     color: var(--color-accent);
   }
 
@@ -780,7 +789,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .series-nav__heading svg {
-    @apply w-3.5 h-3.5 flex-shrink-0;
+    @apply w-5 h-5 flex-shrink-0;
   }
 
   .series-nav__list {
@@ -922,7 +931,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .code-copy-btn svg {
-    @apply w-3.5 h-3.5;
+    @apply w-5 h-5;
   }
 
   /* Floating copy button — shown on hover inside the code listing */
@@ -1378,7 +1387,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .dark-toggle svg {
-    @apply w-4 h-4;
+    @apply w-5 h-5;
     transition: transform 200ms ease;
   }
 
@@ -1587,7 +1596,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .author-bio__social svg {
-    @apply w-4 h-4;
+    @apply w-5 h-5;
   }
 
   html:not(.dark) .author-bio {
@@ -1720,7 +1729,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .post-share__btn svg {
-    @apply w-4 h-4 flex-shrink-0;
+    @apply w-5 h-5 flex-shrink-0;
   }
 
   .post-share__btn--copied {

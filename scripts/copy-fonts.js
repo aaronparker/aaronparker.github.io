@@ -25,7 +25,7 @@ fs.mkdirSync(fontsOutDir, { recursive: true });
 const fonts = [
   { pkg: '@fontsource-variable/sora', dest: 'sora' },
   { pkg: '@fontsource-variable/dm-sans', dest: 'dm-sans' },
-  { pkg: '@fontsource-variable/geist-mono', dest: 'geist-mono' },
+  { pkg: '@fontsource/dm-mono', dest: 'dm-mono' },
 ];
 
 for (const { pkg, dest } of fonts) {

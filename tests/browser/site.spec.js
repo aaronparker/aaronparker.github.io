@@ -91,6 +91,82 @@ test('keyboard reaches skip link and primary navigation with focus indicators', 
   await assertFocusIndicator(firstLink);
 });
 
+for (const width of [393, 1440]) {
+  test(`sidebar icons share aligned dimensions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    if (width < 640) {
+      await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+    }
+    const sidebar = page.getByRole('navigation', { name: 'Site navigation', exact: true });
+    await expect(sidebar).toBeVisible();
+    for (const theme of ['', 'dark', 'accessible']) {
+      await page.evaluate((value) => {
+        document.documentElement.classList.remove('dark', 'accessible');
+        if (value) document.documentElement.classList.add(value);
+      }, theme);
+      const icons = await sidebar.locator('.sidebar__nav-link svg, .sidebar__social-link svg').evaluateAll((elements) =>
+        elements.map((element) => {
+          const rect = element.getBoundingClientRect();
+          const bounds = element.getBBox();
+          const matrix = element.getScreenCTM();
+          return {
+            width: rect.width,
+            height: rect.height,
+            left: rect.left,
+            paintedSize: Math.max(bounds.width * matrix.a, bounds.height * matrix.d),
+          };
+        })
+      );
+      expect(icons.length).toBeGreaterThan(1);
+      for (const icon of icons) {
+        expect(icon.width).toBe(20);
+        expect(icon.height).toBe(20);
+        expect(icon.left).toBeCloseTo(icons[0].left, 1);
+        expect(icon.paintedSize).toBeGreaterThan(12);
+        expect(icon.paintedSize).toBeLessThanOrEqual(18);
+      }
+    }
+  });
+
+  test(`theme icons match sidebar dimensions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const homeIcons = page.locator('.topbar .dark-toggle svg:visible, a[href="/posts/"] svg:visible');
+    expect(await homeIcons.count()).toBeGreaterThan(1);
+    for (const icon of await homeIcons.all()) {
+      await expect(icon).toHaveCSS('width', '20px');
+      await expect(icon).toHaveCSS('height', '20px');
+    }
+
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    const search = page.getByRole('dialog', { name: 'Search' });
+    for (const icon of await search.locator('svg').all()) {
+      await expect(icon).toHaveCSS('width', '20px');
+      await expect(icon).toHaveCSS('height', '20px');
+    }
+    const input = search.getByRole('searchbox');
+    const padding = await input.evaluate((element) => parseFloat(getComputedStyle(element).paddingLeft));
+    expect(padding).toBeGreaterThanOrEqual(40);
+
+    await page.goto(article.url);
+    const articleIcons = page.locator('.post-meta__item svg, .post-tag-pill svg, .post-share__btn svg, .post-hero-credit__icon svg, .code-copy-btn svg, .toc-tablet__chevron svg');
+    expect(await articleIcons.count()).toBeGreaterThan(3);
+    for (const icon of await articleIcons.all()) {
+      await expect(icon).toHaveCSS('width', '20px');
+      await expect(icon).toHaveCSS('height', '20px');
+    }
+
+    await page.goto('/projects/');
+    const projectIcons = page.locator('main header svg');
+    expect(await projectIcons.count()).toBe(3);
+    for (const icon of await projectIcons.all()) {
+      await expect(icon).toHaveCSS('width', '20px');
+      await expect(icon).toHaveCSS('height', '20px');
+    }
+  });
+}
+
 test('keyboard search returns an indexed article and restores opener focus', async ({ page }) => {
   await page.goto('/');
   const { opener, dialog } = await openSearch(page);

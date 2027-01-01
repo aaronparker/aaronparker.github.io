@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies specific icons from lucide-static and simple-icons into _includes/icons/
+// Copies specific icons from @fluentui/svg-icons and simple-icons into _includes/icons/
 // Run via: npm run build:icons
 
 const fs = require('fs');
@@ -8,47 +8,61 @@ const path = require('path');
 const outDir = path.join(__dirname, '..', '_includes', 'icons');
 fs.mkdirSync(outDir, { recursive: true });
 
-// --- Lucide Icons (UI icons) ---
-// Files are at: node_modules/lucide-static/icons/{name}.svg
-const lucideDir = path.join(__dirname, '..', 'node_modules', 'lucide-static', 'icons');
+// --- Fluent UI Icons (UI icons) ---
+// Files are at: node_modules/@fluentui/svg-icons/icons/{name}_{size}_{regular,filled}.svg
+const fluentDir = path.join(__dirname, '..', 'node_modules', '@fluentui', 'svg-icons', 'icons');
 
-const lucideIcons = [
-  'file-text',       // Nav: Blog
-  'folder-open',     // Nav: Projects
-  'user',            // Nav: About
-  'users',           // Nav: Community
-  'calendar',        // Post: Date
-  'clock',           // Post: Reading time
-  'tag',             // Post: Category
-  'info',            // Callout: Note/Info
-  'triangle-alert',  // Callout: Warning
-  'lightbulb',       // Callout: Tip
-  'sun',             // Dark mode: Light
-  'moon',            // Dark mode: Dark
-  'external-link',   // UI: External link
-  'menu',            // UI: Mobile hamburger
-  'x',               // UI: Close
-  'search',          // UI: Search
-  'copy',            // UI: Copy code button
-  'check',           // UI: Copy confirmed
-  'chevron-right',   // UI: Breadcrumb/nav
-];
+const fluentIcons = {
+  'file-text': 'document_24_regular',
+  'folder-open': 'open_folder_24_regular',
+  'user': 'person_24_regular',
+  'users': 'people_24_regular',
+  'calendar': 'calendar_24_regular',
+  'clock': 'clock_24_regular',
+  'tag': 'tag_24_regular',
+  'info': 'info_24_regular',
+  'triangle-alert': 'warning_24_regular',
+  'lightbulb': 'lightbulb_24_regular',
+  'sun': 'weather_sunny_24_regular',
+  'moon': 'weather_moon_24_regular',
+  'external-link': 'arrow_up_right_24_regular',
+  'menu': 'line_horizontal_3_24_regular',
+  'x': 'dismiss_24_regular',
+  'search': 'search_24_regular',
+  'copy': 'copy_24_regular',
+  'check': 'checkmark_24_regular',
+  'chevron-right': 'chevron_right_24_regular',
+  'eye': 'eye_24_regular',
+  'house': 'home_24_regular',
+  'link': 'link_24_regular',
+  'file-text-filled': 'document_24_filled',
+  'folder-open-filled': 'open_folder_24_filled',
+  'clipboard-bullet-list-filled': 'clipboard_bullet_list_20_filled',
+  'user-filled': 'person_24_filled',
+  'users-filled': 'people_24_filled',
+  'calendar-filled': 'calendar_24_filled',
+};
 
-let lucideCount = 0;
-for (const name of lucideIcons) {
-  const src = path.join(lucideDir, `${name}.svg`);
+let fluentCount = 0;
+for (const [name, fluentName] of Object.entries(fluentIcons)) {
+  const src = path.join(fluentDir, `${fluentName}.svg`);
   const dest = path.join(outDir, `${name}.svg`);
   if (fs.existsSync(src)) {
     let svg = fs.readFileSync(src, 'utf8');
-    // Ensure currentColor so Tailwind text-* utilities control the color
-    svg = svg.replace(/stroke="[^"]*"/, 'stroke="currentColor"');
+    // Ensure currentColor so Tailwind text-* utilities control the colour.
+    if (!/<svg[^>]*\bfill=/.test(svg)) {
+      svg = svg.replace('<svg ', '<svg fill="currentColor" ');
+    } else {
+      svg = svg.replace(/(<svg[^>]*)\bfill="[^"]*"/, '$1fill="currentColor"');
+    }
+    svg = svg.replace(/<title>[^<]*<\/title>/, '');
     fs.writeFileSync(dest, svg);
-    lucideCount++;
+    fluentCount++;
   } else {
-    console.warn(`  ⚠ Lucide icon not found: ${name}.svg`);
+    console.warn(`  ⚠ Fluent UI icon not found: ${fluentName}.svg`);
   }
 }
-console.log(`✓ Copied ${lucideCount} Lucide icons → _includes/icons/`);
+console.log(`✓ Copied ${fluentCount} Fluent UI icons → _includes/icons/`);
 
 // --- Simple Icons (brand/social icons) ---
 // Files are at: node_modules/simple-icons/icons/{slug}.svg

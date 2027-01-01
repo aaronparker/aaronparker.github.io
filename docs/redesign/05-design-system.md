@@ -58,9 +58,9 @@ The named accessible mode remains independently selectable: black `#000000` grou
 | `--font-heading` | Sora, Segoe UI, system-ui, sans-serif | Headings, including article titles |
 | `--font-reading` | DM Sans, Segoe UI, system-ui, sans-serif | Article body |
 | `--font-interface` | DM Sans, Segoe UI, system-ui, sans-serif | Masthead, navigation, metadata, controls |
-| `--font-code` | Geist Mono, ui-monospace, monospace | Code, terminal output, technical values |
+| `--font-code` | DM Mono, ui-monospace, monospace | Code, terminal output, technical values |
 
-Retain the existing Sora, DM Sans, and Geist Mono families for the redesign. Their selection can be reviewed and updated later.
+Retain the existing Sora and DM Sans families and use DM Mono for code. Their selection can be reviewed and updated later.
 
 Self-host the selected fonts, use `font-display: swap`, subset where appropriate, and use the fallbacks immediately when fonts cannot load. Do not require a font download to read content.
 
@@ -265,7 +265,7 @@ The following are proposed retirements of **visual decisions**, not permission t
 | Hero image with title and metadata overlaid | Separate article text from optional imagery for readability and consistent no-image layouts. | Retire overlay treatment; retain images and credits. |
 | Accent colour swatches and rainbow as central identity | Replace with one restrained accent; preserve accessible mode and saved preferences while a migration is decided. | Visual direction retires swatch-led identity; removal of controls needs product approval. |
 | Card-grid treatment for every content collection | Use editorial lists, with selected entries allowed additional emphasis. | Retire as the universal default; retain useful content and discovery. |
-| Sora/DM Sans heading and body identity | Retain alongside Geist Mono for code. | Retain for the redesign; review later. |
+| Sora/DM Sans heading and body identity | Retain alongside DM Mono for code. | Retain for the redesign; review later. |
 | `DESIGN.md` rules requiring a sidebar, accent rarity percentages, no shadows, and particular dark-first styling | Treat as incumbent documentation, not the new system's authority. | Retire as requirements for redesign. |
 | Current hidden-on-hover code copy affordance and zoom disabled for reduced motion | Keep copy visibly operable and keep zoom functional without animation. | Retire interaction decisions, not capabilities. |
 | Duplicate theme initialisation, separate modal focus traps, and duplicate view-toggle scripts | Consolidate only during a scoped implementation, with preference migration and regression coverage. | Technical simplification candidate, not an instruction to remove user choices. |

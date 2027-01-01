@@ -108,7 +108,7 @@ Each milestone is independently reviewable and testable once its stated dependen
 
 **Tasks:**
 
-- Add semantic light, dark, and accessible tokens and typography roles from the design system. Retain the existing self-hosted Sora, DM Sans, and Geist Mono fonts, with working fallbacks.
+- Add semantic light, dark, and accessible tokens and typography roles from the design system. Retain the existing self-hosted Sora and DM Sans fonts and use DM Mono for code, with working fallbacks.
 - Consolidate first-paint and runtime appearance logic where safe. Define a state transition table for system light/dark, saved `theme`, `accessible`, storage failure, and accent settings.
 - Retain existing preference controls and values pending a separate removal decision. Keep forced-colours, reduced-motion, print, and legacy component hooks working during the transition.
 - Keep Tailwind `@source` paths complete; ensure any new CSS imports are supported by the existing build. Do not edit ignored compiled CSS as source.

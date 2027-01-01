@@ -140,7 +140,7 @@ The incumbent system exposes:
 - Font tokens:
   - `--font-sans`: DM Sans
   - `--font-heading`: Sora
-  - `--font-mono`: Geist Mono
+  - `--font-mono`: DM Mono
 - Accent tokens:
   - `--color-accent`
   - `--color-accent-dark`
@@ -184,8 +184,8 @@ The site uses a small dependency set and no bundler:
 - Lunr 2.3.9: client-side full-text search
 - Medium Zoom 1.1.2: image zoom dependency
 - Tailwind CSS 4.3.5 and Tailwind Typography
-- Fontsource DM Sans, Sora, and Geist Mono
-- Lucide and Simple Icons assets copied during the build
+- Fontsource DM Sans, Sora, and DM Mono
+- Fluent UI and Simple Icons assets copied during the build
 
 ### Standalone browser modules
 
