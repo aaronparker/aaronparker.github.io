@@ -9,8 +9,6 @@ layout: default
 
   <!-- Hero image -->
   {% if page.image.path %}
-  {% assign pub_date = page.date | date: "%Y-%m-%d" %}
-  {% assign updated_date = page.last_modified_at | date: "%Y-%m-%d" %}
   <div class="post-hero-wrap">
     <div class="post-hero">
       <picture>
@@ -44,15 +42,6 @@ layout: default
               {{ page.date | date: "%b %-d, %Y" }}
             </time>
           </span>
-          {% if updated_date != pub_date %}
-          <span class="post-meta__item">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            Updated
-            <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">
-              {{ page.last_modified_at | date: "%b %-d, %Y" }}
-            </time>
-          </span>
-          {% endif %}
           <span class="post-meta__item">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             {{ reading_time }} min read
@@ -134,17 +123,6 @@ layout: default
               {{ page.date | date: "%b %-d, %Y" }}
             </time>
           </span>
-          {% assign pub_date = page.date | date: "%Y-%m-%d" %}
-          {% assign updated_date = page.last_modified_at | date: "%Y-%m-%d" %}
-          {% if updated_date != pub_date %}
-          <span class="post-meta__item">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            Updated
-            <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">
-              {{ page.last_modified_at | date: "%b %-d, %Y" }}
-            </time>
-          </span>
-          {% endif %}
           <span class="post-meta__item">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             {{ reading_time }} min read
