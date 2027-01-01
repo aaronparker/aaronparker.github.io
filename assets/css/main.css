@@ -607,7 +607,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
 
   /* --- Post summary callout --- */
   .post-summary {
-    @apply bg-slate-800 border-l-4 border-slate-600
+    @apply bg-slate-800 border-l-4 border-r-4 border-slate-600
            text-slate-300 text-sm leading-relaxed
            rounded-lg px-5 py-4 mb-8;
   }
@@ -690,7 +690,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
 
   /* --- .note callouts ({:.note title="..."}) --- */
   .note {
-    @apply relative my-6 rounded-lg border-l-4 p-4 pl-12;
+    @apply relative my-6 rounded-lg border-l-4 border-r-4 p-4 pl-12;
     border-color: var(--color-accent);
     background: color-mix(in srgb, var(--color-accent) 10%, transparent);
   }
@@ -891,6 +891,13 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
    ============================================================================= */
 
 @layer components {
+
+  .post-summary,
+  .post-content .note,
+  .post-content .highlighter-rouge > div.highlight,
+  .post-content pre:not(.mermaid):not(.highlight pre) {
+    box-shadow: 0 2px 6px rgb(15 23 42 / 0.12);
+  }
 
   div.highlight {
     @apply relative rounded-lg overflow-hidden my-4;
@@ -2416,6 +2423,12 @@ div.highlight pre { border-radius: 0; border: none; }
   .post-hero {
     background: white !important;
     color: black !important;
+    box-shadow: none !important;
+  }
+
+  .post-content .note,
+  .post-content .highlighter-rouge > div.highlight,
+  .post-content pre:not(.mermaid) {
     box-shadow: none !important;
   }
 

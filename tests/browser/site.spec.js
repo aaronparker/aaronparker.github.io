@@ -175,6 +175,60 @@ test('keyboard search returns an indexed article and restores opener focus', asy
   await expect(opener).toBeFocused();
 });
 
+test('post summary and note callouts have matching left and right borders', async ({ page }) => {
+  await page.goto('/macos-apps-2026/');
+  const callouts = page.locator('.post-summary, .post-content .note');
+  expect(await callouts.count()).toBeGreaterThan(1);
+
+  for (const theme of ['', 'dark', 'accessible']) {
+    await page.evaluate((value) => {
+      document.documentElement.classList.remove('dark', 'accessible');
+      if (value) document.documentElement.classList.add(value);
+    }, theme);
+    for (const callout of await callouts.all()) {
+      const borders = await callout.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          leftWidth: style.borderLeftWidth,
+          rightWidth: style.borderRightWidth,
+          leftColor: style.borderLeftColor,
+          rightColor: style.borderRightColor,
+        };
+      });
+      expect(borders.leftWidth).toBe('4px');
+      expect(borders.rightWidth).toBe(borders.leftWidth);
+      expect(borders.rightColor).toBe(borders.leftColor);
+    }
+  }
+});
+
+test('post summary, notes and code blocks have subtle screen-only shadows', async ({ page }) => {
+  await page.goto('/evergreen-workbench-v2/');
+  await page.locator('.post-content').evaluate((content) => {
+    content.insertAdjacentHTML('beforeend', '<pre data-test="plain-code"><code>plain code</code></pre><pre class="mermaid" data-test="diagram">graph TD</pre>');
+  });
+  const surfaces = page.locator('.post-summary, .post-content .note, .post-content .highlighter-rouge > div.highlight, [data-test="plain-code"]');
+  for (const selector of ['.post-summary', '.post-content .note', '.post-content .highlighter-rouge > div.highlight', '[data-test="plain-code"]']) {
+    expect(await page.locator(selector).count()).toBeGreaterThan(0);
+  }
+  for (const theme of ['', 'dark', 'accessible']) {
+    await page.evaluate((value) => {
+      document.documentElement.classList.remove('dark', 'accessible');
+      if (value) document.documentElement.classList.add(value);
+    }, theme);
+    for (const surface of await surfaces.all()) {
+      await expect(surface).not.toHaveCSS('box-shadow', 'none');
+    }
+    for (const surface of await page.locator('.post-content .highlight pre, [data-test="diagram"]').all()) {
+      await expect(surface).toHaveCSS('box-shadow', 'none');
+    }
+  }
+  await page.emulateMedia({ media: 'print' });
+  for (const surface of await surfaces.all()) {
+    await expect(surface).toHaveCSS('box-shadow', 'none');
+  }
+});
+
 test('mobile navigation opens and closes by keyboard without stranding focus', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 800 });
   await page.goto('/');

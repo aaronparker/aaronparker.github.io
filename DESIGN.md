@@ -111,7 +111,7 @@ components:
 stealthpuppy is a digital garden for engineers, architects, and technical leaders. The design embodies modernity, technical sophistication, and accessibility—creating a space where complex topics become digestible and approachable. The visual system uses a layered, contrast-driven aesthetic with intentional accent color flexibility (9 themes + accessible mode), allowing visitors to make the interface their own while maintaining focus on content. Dark mode is the primary experience with high-contrast light mode support; an accessible high-contrast yellow theme overlays at any time.
 
 **Key Characteristics:**
-- **Layered by contrast:** depth through tonal shifts, not shadows
+- **Layered by contrast:** depth primarily through tonal shifts, with subtle shadows on post callouts and code blocks
 - **Accent-flexible:** 8 curated color themes + rainbow, plus forced high-contrast accessible yellow
 - **Content-first:** typography and spacing orchestrated for reading clarity
 - **Technically refined:** monospace pair for code, feature-complete responsive behavior
@@ -167,7 +167,7 @@ Eight additional curated accent colors (Blue, Purple, Pink, Red, Orange, Amber, 
 
 **The Accent Rarity Rule.** The primary accent (whichever theme is active) is applied sparingly—typically to links, focus rings, and button backgrounds—never covering more than 8–10% of a screen. Its rarity is the design principle: restraint makes it read as intentional and elevated.
 
-**The Layered Depth Rule.** Contrast is achieved through tonal shifts (slate-900 → slate-800 → slate-700), not drop shadows. This creates a clean, refined aesthetic appropriate to technical content. On hover, subtle elevation is signaled by background color change and a 200ms ease transition, not a shadow.
+**The Layered Depth Rule.** Contrast is primarily achieved through tonal shifts (slate-900 → slate-800 → slate-700). Post summaries, notes, and code blocks also use a subtle drop shadow to distinguish them from surrounding prose.
 
 **The Accessible Override Rule.** When `.accessible` is present on `<html>`, the forced yellow (#fde047) + black (#000) + white (#fff) palette completely replaces all accent colors and surface tones, overriding theme preferences. No exceptions.
 
@@ -253,7 +253,7 @@ The layout is a **sidebar + main content** model optimized for reading and navig
 
 ## Elevation & Depth
 
-This system uses **layered contrast** to express depth, not shadows. Surfaces are arranged in a clear hierarchy using Tailwind's slate scale; no `box-shadow` is employed for structural depth.
+This system primarily uses **layered contrast** to express depth. Surfaces are arranged in a clear hierarchy using Tailwind's slate scale, with subtle shadows on post summaries, notes, and code blocks.
 
 ### Surface Hierarchy
 
@@ -269,9 +269,9 @@ This system uses **layered contrast** to express depth, not shadows. Surfaces ar
 - **Focus:** 3px solid outline in accent color at 2px offset
 - **Disabled:** `opacity-50` and `pointer-events-none`
 
-### No Shadows (Deliberate)
+### Post Content Shadows
 
-Shadows are not used in this system. Depth is expressed purely through color contrast and state transitions. This choice supports the "technical, refined" aesthetic and ensures the interface works well at all brightness levels and in high-contrast accessible mode.
+Post summaries, notes, and code blocks use a soft `0 2px 6px` shadow. The shadow is removed in print; contrast and borders remain responsible for distinguishing surfaces.
 
 ## Shapes
 
@@ -399,7 +399,7 @@ The design employs subtle, measured rounding to distinguish components without s
 
 - **Don't** use more than two accent colors on a single screen (one primary, one for contrast or error states).
 - **Don't** apply rounding beyond 8px; keep the interface technically refined.
-- **Don't** add shadows; depth is expressed through tonal contrast only.
+- **Don't** rely on shadows alone to distinguish surfaces.
 - **Don't** change the sidebar width without updating the `--sidebar-width` CSS variable and all responsive offsets.
 - **Don't** ignore the accessible yellow override; it's not optional—test it.
 - **Don't** set line-height below 1.2 for headings or 1.6 for body text; readability suffers.
