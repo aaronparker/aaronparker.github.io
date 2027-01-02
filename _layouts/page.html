@@ -4,14 +4,13 @@ layout: default
 
 <div class="px-6 lg:px-10 py-8{% unless page.full_width %} max-w-4xl{% endunless %}">
 
-  {% unless page.hide_description %}
-  <header class="mb-8">
-    <h1 class="text-3xl font-bold text-gray-900 dark:text-slate-50 leading-tight">{{ page.title }}</h1>
-    {% if page.description %}
-    <p class="text-gray-600 dark:text-slate-400 mt-2 text-lg">{{ page.description }}</p>
-    {% endif %}
-  </header>
-  {% endunless %}
+  {% if page.header_variant == 'projects' %}
+    {% include page-header.html projects=true %}
+  {% else %}
+    {% unless page.hide_description %}
+    {% include page-header.html %}
+    {% endunless %}
+  {% endif %}
 
   <div class="post-content">
     {{ content }}

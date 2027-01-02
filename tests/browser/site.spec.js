@@ -447,6 +447,70 @@ for (const [width, columns] of [[320, 1], [768, 2], [1440, 3], [1800, 3]]) {
   });
 }
 
+for (const width of [320, 1440]) {
+  test(`page headers share typography at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const headings = [];
+    const descriptions = [];
+    const themeColors = { light: [], dark: [], accessible: [] };
+    for (const [route, title] of [
+      ['/about/', 'About me'],
+      ['/community/', 'Community'],
+      ['/projects/', 'Projects'],
+      ['/archive/', 'Archive'],
+    ]) {
+      await page.goto(route);
+      const heading = page.getByRole('main').getByRole('heading', { level: 1 });
+      await expect(heading).toHaveCount(1);
+      await expect(heading).toHaveText(title);
+      const header = page.getByRole('main').locator('header').filter({ has: page.getByRole('heading', { level: 1 }) });
+      await expect(header).toBeVisible();
+      headings.push(await heading.evaluate((element) => {
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return {
+          font: style.fontFamily, size: style.fontSize, weight: style.fontWeight,
+          lineHeight: style.lineHeight, left: rect.left,
+        };
+      }));
+      if (route !== '/about/') {
+        descriptions.push(await header.locator('p').first().evaluate((element) => {
+          const style = getComputedStyle(element);
+          return { font: style.fontFamily, size: style.fontSize, lineHeight: style.lineHeight };
+        }));
+      }
+      for (const theme of Object.keys(themeColors)) {
+        await page.evaluate((value) => {
+          document.documentElement.classList.remove('dark', 'accessible');
+          if (value !== 'light') document.documentElement.classList.add(value);
+        }, theme);
+        themeColors[theme].push(await heading.evaluate((element) => getComputedStyle(element).color));
+      }
+      await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(route === '/community/' ? 1 : 0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    for (const heading of headings.slice(1)) expect(heading).toEqual(headings[0]);
+    for (const description of descriptions.slice(1)) expect(description).toEqual(descriptions[0]);
+    for (const colors of Object.values(themeColors)) {
+      for (const color of colors.slice(1)) expect(color).toBe(colors[0]);
+    }
+  });
+}
+
+test('Projects header preserves metadata and keyboard-accessible view controls', async ({ page }) => {
+  await page.goto('/projects/');
+  const header = page.getByRole('main').locator('header').filter({ has: page.getByRole('heading', { name: 'Projects', level: 1 }) });
+  await expect(header).toContainText('Projects and tools for end-user computing, device management, and automation.');
+  await expect(header).toContainText(/Updated \w+ \d{1,2}, \d{4}/);
+  const list = header.getByRole('button', { name: 'List view' });
+  await list.focus();
+  await assertFocusIndicator(list);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#project-grid')).toHaveClass(/project-list/);
+  await header.getByRole('button', { name: 'Grid view' }).click();
+  await expect(page.locator('#project-grid')).not.toHaveClass(/project-list/);
+});
+
 test('Projects content fills the centered shell', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/projects/');
