@@ -9,7 +9,12 @@ layout: default
 
     {% include toc-mobile.html mobile=true %}
 
-    <div class="post-content">
+    <div class="post-content flow-root">
+      {% if page.url == '/about/' %}
+      <div class="not-prose float-right ml-6 mb-4 w-56 h-56 sm:w-64 sm:h-64">
+        <img src="{{ '/assets/img/aaronparker-drawing.jpeg' | relative_url }}" alt="" width="256" height="256" class="no-zoom w-full h-full object-cover rounded-lg">
+      </div>
+      {% endif %}
       {{ content }}
     </div>
 

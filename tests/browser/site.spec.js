@@ -109,6 +109,47 @@ test('keyboard reaches skip link and primary navigation with focus indicators', 
 });
 
 for (const width of [393, 1440]) {
+  test(`About portrait doubles Home dimensions and wraps text at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const portrait = page.locator('img[src$="/aaronparker-drawing.jpeg"]');
+    const homeBounds = await portrait.boundingBox();
+    const source = await portrait.getAttribute('src');
+    const size = width < 640 ? 112 : 128;
+    expect(homeBounds.width).toBe(size);
+    expect(homeBounds.height).toBe(size);
+
+    await page.getByRole('link', { name: 'More about me' }).click();
+    await expect(page).toHaveURL('/about/');
+    await expect(portrait).toHaveAttribute('src', source);
+    const aboutBounds = await portrait.boundingBox();
+    const headerBounds = await page.locator('.about-page > header').boundingBox();
+    expect(aboutBounds.width).toBe(size * 2);
+    expect(aboutBounds.height).toBe(size * 2);
+    expect(aboutBounds.x + aboutBounds.width).toBeCloseTo(headerBounds.x + headerBounds.width, 1);
+    await expect(portrait).toHaveCSS('view-transition-name', 'none');
+    await expect(portrait.locator('..')).toHaveCSS('float', 'right');
+    if (width >= 640) {
+      const line = await page.locator('.post-content > p').first().evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const rect = range.getClientRects()[0];
+        return { right: rect.right, top: rect.top };
+      });
+      expect(line.right).toBeLessThan(aboutBounds.x);
+      expect(line.top).toBeLessThan(aboutBounds.y + aboutBounds.height);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
+test('Community review does not inherit the About portrait', async ({ page }) => {
+  await page.goto('/community_review/');
+  await expect(page.getByRole('heading', { name: 'Community review', exact: true })).toBeVisible();
+  await expect(page.locator('img[src$="/aaronparker-drawing.jpeg"]')).toHaveCount(0);
+});
+
+for (const width of [393, 1440]) {
   test(`Connect menu icons share aligned dimensions at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
