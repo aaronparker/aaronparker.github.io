@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let tabletList = null;
   if (tabletContainer) {
     tabletList = tocList.cloneNode(true);
+    tabletList.removeAttribute('id');
     tabletContainer.appendChild(tabletList);
 
     if (tabletToggle) {

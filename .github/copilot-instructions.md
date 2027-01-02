@@ -46,7 +46,7 @@ Replace the path with the file being checked. CI runs Vale and codespell on chan
 ### Content and Jekyll
 
 - Posts use `/:categories/:year-:month-:day-:title/` permalinks. Keep descriptions concise for SEO and social previews. Post images can include responsive `srcset` values and attribution.
-- The generic page layout defaults to `max-w-4xl`; set `full_width: true` in front matter to use the centered shell's full width. The about layout is full width by default.
+- The generic page layout defaults to `max-w-4xl`; set `full_width: true` in front matter to use the centered shell's full width. The about layout uses the same width cap and adds a responsive TOC.
 - `featured_categories` publish at `/:name/`; `featured_tags` publish at `/tag-:name/`. Blog pagination is 12 posts per page at `/:num/`.
 - `page.outdated: true` forces the outdated-content notice; `false` suppresses it. Otherwise the notice appears when the last-modified year is at least two years old.
 - A post with `image.path` renders its title and metadata over the hero image; without an image, it uses the standard post heading. Keep image attribution in `image.attribution` and its responsive sources in `image.srcset`.
@@ -60,7 +60,7 @@ Replace the path with the file being checked. CI runs Vale and codespell on chan
 
 - `dark-mode.js` reads the saved light/dark choice and system preference. Accessible mode overrides dark mode; switching modes updates the classes and saved preferences.
 - `accent-theme.js` reads and writes `localStorage['accent-theme']` and applies `.theme-{name}` to `<html>`.
-- `toc.js` moves Kramdown's `#markdown-toc` into the layout's TOC containers and uses an `IntersectionObserver` to highlight the active heading. The TOC is hidden below the `xl` breakpoint.
+- `toc.js` moves Kramdown's `#markdown-toc` into the layout's TOC containers and uses an `IntersectionObserver` to highlight the active heading. Below `xl`, posts show the toggle from `md` upward; about pages show it at all widths.
 - `keyboard-shortcuts.js` maps `/` to search, `?` to the shortcuts dialog, `d` to dark mode, arrow keys to pagination, and `Esc` to closing dialogs.
 
 ### Icons and visual behavior

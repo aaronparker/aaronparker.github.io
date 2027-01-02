@@ -231,7 +231,7 @@ The layout is a centered, shared-width navigation and reading shell. The sticky 
 
 ### TOC (Table of Contents) Sidebar
 
-- Hidden below 1280px; sticky on large screens
+- Sticky on the right at 1280px and wider; About and Community use a collapsible TOC on smaller screens
 - Width: 240px, aligned with the right edge of the centered content area
 - Border-left in `border-dark`
 - Lists kramdown-generated `#markdown-toc` with scroll-spy highlighting (IntersectionObserver) and smooth scroll on click

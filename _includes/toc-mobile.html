@@ -1,0 +1,11 @@
+<div class="toc-tablet xl:hidden{% if include.mobile %} !block xl:!hidden{% endif %}" data-toc-shell>
+  <button id="toc-tablet-toggle"
+          class="toc-tablet__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="toc-container-tablet">
+    <span>On this page</span>
+    <span class="toc-tablet__chevron" aria-hidden="true">{% include icons/chevron-right.svg %}</span>
+  </button>
+  <div id="toc-container-tablet" class="toc-tablet__panel hidden" role="navigation" aria-label="Table of contents"></div>
+</div>

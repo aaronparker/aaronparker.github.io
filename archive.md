@@ -4,6 +4,7 @@ title: Archive
 description: All articles, grouped by year.
 sitemap: false
 no_toc: true
+full_width: true
 ---
 
 {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}

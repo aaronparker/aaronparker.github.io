@@ -334,25 +334,71 @@ for (const [width, columns] of [[320, 1], [768, 2], [1440, 3], [1800, 3]]) {
   });
 }
 
-for (const route of ['/about/', '/community_review/', '/projects/']) {
-  test(`page content fills the centered shell: ${route}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(route);
-    const sizes = await page.evaluate(() => {
-      const main = document.querySelector('main');
-      const container = main.firstElementChild;
-      const content = container.querySelector('.post-content');
-      return {
-        main: main.getBoundingClientRect().width,
-        container: container.getBoundingClientRect().width,
-        content: content.getBoundingClientRect().width,
-        paragraphMaxWidth: getComputedStyle(content.querySelector('p')).maxWidth,
-      };
-    });
-    expect(sizes.container).toBeCloseTo(sizes.main, 1);
-    expect(sizes.content).toBeCloseTo(sizes.main - 80, 1);
-    if (route !== '/projects/') expect(sizes.paragraphMaxWidth).toBe('none');
+test('Projects content fills the centered shell', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/');
+  const sizes = await page.evaluate(() => {
+    const main = document.querySelector('main');
+    const container = main.firstElementChild;
+    const content = container.querySelector('.post-content');
+    return {
+      main: main.getBoundingClientRect().width,
+      container: container.getBoundingClientRect().width,
+      content: content.getBoundingClientRect().width,
+    };
   });
+  expect(sizes.container).toBeCloseTo(sizes.main, 1);
+  expect(sizes.content).toBeCloseTo(sizes.main - 80, 1);
+});
+
+for (const [route, headings] of [
+  ['/about/', ['History', 'Now', 'Projects at Nerdio', 'Selected Work History', 'About stealthpuppy.com']],
+  ['/community_review/', ['Awards', 'Speaking & Presentations', 'Publications']],
+]) {
+  for (const width of [320, 768, 1024, 1280, 1440, 1800]) {
+    test(`${route} retains the page width and a usable TOC at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const bounds = await page.evaluate(() => {
+        const main = document.querySelector('main').getBoundingClientRect();
+        const content = document.querySelector('.about-page').getBoundingClientRect();
+        const toc = document.querySelector('aside[data-toc-shell]').getBoundingClientRect();
+        return {
+          viewport: document.documentElement.clientWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          mainWidth: main.width,
+          mainRight: main.right,
+          contentWidth: content.width,
+          contentRight: content.right,
+          tocLeft: toc.left,
+          tocRight: toc.right,
+        };
+      });
+      expect(bounds.contentWidth).toBeCloseTo(Math.min(bounds.mainWidth, 896), 1);
+      expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.viewport);
+      let toc;
+      if (width >= 1280) {
+        toc = page.locator('#toc-container');
+        await expect(toc).toBeVisible();
+        expect(bounds.tocRight).toBeCloseTo(bounds.mainRight - 40, 1);
+        expect(bounds.tocLeft).toBeGreaterThan(bounds.contentRight);
+      } else {
+        const toggle = page.getByRole('button', { name: 'On this page' });
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        toc = page.locator('#toc-container-tablet');
+      }
+      await expect(toc.getByRole('link')).toHaveText(headings);
+      await expect(page.locator('#markdown-toc')).toHaveCount(1);
+      const link = toc.getByRole('link', { name: headings[0], exact: true });
+      await expect(link).toBeVisible();
+      const target = await link.getAttribute('href');
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${target}$`));
+      await expect(page.locator(target)).toBeVisible();
+    });
+  }
 }
 
 test('project cards fit a 320px viewport', async ({ page }) => {

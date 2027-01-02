@@ -211,17 +211,7 @@ layout: default
       {% endif %}
 
       {% if page.no_toc != true %}
-      <div class="toc-tablet xl:hidden" data-toc-shell>
-        <button id="toc-tablet-toggle"
-                class="toc-tablet__toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="toc-container-tablet">
-          <span>On this page</span>
-          <span class="toc-tablet__chevron" aria-hidden="true">{% include icons/chevron-right.svg %}</span>
-        </button>
-        <div id="toc-container-tablet" class="toc-tablet__panel hidden" role="navigation" aria-label="Table of contents"></div>
-      </div>
+      {% include toc-mobile.html %}
       {% endif %}
 
       <!-- Article body -->
@@ -366,11 +356,7 @@ layout: default
 
     <!-- TOC column — populated by toc.js -->
     {% if page.no_toc != true %}
-    <aside class="hidden xl:block xl:ml-auto xl:w-60 flex-shrink-0" data-toc-shell role="navigation" aria-label="Table of contents">
-      <div id="toc-container">
-        <p class="toc-title">On this page</p>
-      </div>
-    </aside>
+    {% include toc-desktop.html %}
     {% endif %}
 
   </div><!-- /flex -->
