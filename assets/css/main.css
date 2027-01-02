@@ -3137,8 +3137,55 @@ html:not(.dark) .topbar .topbar__link {
 
 html:not(.dark) .topbar .topbar__link:hover,
 html:not(.dark) .topbar .topbar__link--active {
-  background: #e2e8f0;
+  background: #f1f5f9;
   color: #111827;
+}
+
+.topbar__link--active,
+.sidebar__primary .sidebar__nav-link--active {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+html:not(.dark):not(.accessible) .topbar__link--active,
+html:not(.dark):not(.accessible) .sidebar__primary .sidebar__nav-link--active {
+  text-decoration-color: color-mix(in srgb, var(--color-accent-deepest) 60%, #475569);
+}
+
+html.accessible .topbar__link--active,
+html.accessible .sidebar__primary .sidebar__nav-link--active {
+  text-decoration-color: currentColor;
+}
+
+html.dark .topbar #search-btn:is(:hover, :focus-visible) {
+  color: var(--color-accent);
+}
+
+html:not(.dark):not(.accessible) .topbar #search-btn:is(:hover, :focus-visible) {
+  color: color-mix(in srgb, var(--color-accent-deepest) 60%, #475569);
+}
+
+html:not(.dark):not(.accessible) .topbar #search-btn:focus-visible {
+  outline-color: var(--color-accent-deepest);
+}
+
+html.dark .topbar #sidebar-toggle[aria-expanded="true"],
+html.dark .connect-menu[open] > summary {
+  background-color: color-mix(in srgb, var(--color-accent) 15%, #1e293b);
+  color: #f8fafc;
+}
+
+html:not(.dark):not(.accessible) .topbar #sidebar-toggle[aria-expanded="true"],
+html:not(.dark):not(.accessible) .connect-menu[open] > summary {
+  background-color: color-mix(in srgb, var(--color-accent-deepest) 6%, #fff);
+  color: #111827;
+}
+
+html.accessible .topbar #sidebar-toggle[aria-expanded="true"],
+html.accessible .connect-menu[open] > summary {
+  box-shadow: inset 0 0 0 2px #fde047;
 }
 
 .connect-menu {

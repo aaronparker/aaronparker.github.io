@@ -64,6 +64,23 @@ async function assertFocusIndicator(locator) {
   expect(indicator.focusVisible && (indicator.outline || indicator.shadow), 'Focused element has a visible focus indicator').toBe(true);
 }
 
+async function contrastRatio(locator, property) {
+  return locator.evaluate((el, foreground) => {
+    const style = getComputedStyle(el);
+    const context = document.createElement('canvas').getContext('2d');
+    const luminance = (color) => {
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const channels = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
+        .map((value) => value / 255)
+        .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    };
+    const colors = [luminance(style[foreground]), luminance(style.backgroundColor)].sort((a, b) => b - a);
+    return (colors[0] + 0.05) / (colors[1] + 0.05);
+  }, property);
+}
+
 async function openSearch(page) {
   const opener = page.getByRole('button', { name: 'Search', exact: true });
   await opener.focus();
@@ -227,6 +244,62 @@ test('Connect restores focus when search opens and when the layout changes', asy
   await expect(connect).not.toHaveAttribute('open', '');
   await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
 });
+
+for (const width of [390, 1440]) {
+  test(`topbar color feedback follows control states at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/archive/');
+    await page.addStyleTag({ content: '* { transition: none !important; }' });
+    const search = page.getByRole('button', { name: 'Search', exact: true });
+    const menu = page.locator('#sidebar-toggle');
+    const connect = page.locator(width < 900 ? '.connect-menu--mobile' : '.connect-menu--desktop');
+    const trigger = connect.locator('summary');
+
+    for (const theme of ['', 'theme-green', 'dark', 'dark theme-orange', 'accessible']) {
+      await page.evaluate((value) => {
+        document.documentElement.classList.remove('dark', 'accessible', 'theme-green', 'theme-orange');
+        if (value) document.documentElement.classList.add(...value.split(' '));
+      }, theme);
+      await search.hover();
+      const searchColors = await contrastRatio(search, 'color');
+      expect(searchColors, `${theme || 'light'} search hover contrast`).toBeGreaterThanOrEqual(3);
+      await page.keyboard.press('Tab');
+      await search.focus();
+      await assertFocusIndicator(search);
+
+      if (width >= 900) {
+        const active = page.locator('.topbar__link--active');
+        await expect(active).toHaveCSS('text-decoration-line', 'underline');
+        expect(await contrastRatio(active, 'textDecorationColor'), `${theme || 'light'} active underline contrast`).toBeGreaterThanOrEqual(3);
+      }
+
+      await menu.click();
+      await expect(menu).toHaveAttribute('aria-expanded', 'true');
+      if (width < 900) {
+        const active = page.locator('.sidebar__primary .sidebar__nav-link--active');
+        await expect(active).toHaveCSS('text-decoration-line', 'underline');
+        expect(await contrastRatio(active, 'textDecorationColor'), `${theme || 'light'} active underline contrast`).toBeGreaterThanOrEqual(3);
+      }
+      await page.mouse.move(0, 100);
+      const menuOpen = await menu.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { background: style.backgroundColor, shadow: style.boxShadow };
+      });
+      expect(theme === 'accessible' ? menuOpen.shadow !== 'none' : menuOpen.background !== 'rgba(0, 0, 0, 0)').toBe(true);
+
+      await trigger.click();
+      await expect(connect).toHaveAttribute('open', '');
+      await page.mouse.move(0, 100);
+      const connectOpen = await trigger.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { background: style.backgroundColor, shadow: style.boxShadow };
+      });
+      expect(theme === 'accessible' ? connectOpen.shadow !== 'none' : connectOpen.background !== 'rgba(0, 0, 0, 0)').toBe(true);
+      await page.keyboard.press('Escape');
+      if (width < 900) await page.keyboard.press('Escape');
+    }
+  });
+}
 
 for (const width of [390, 1440]) {
   test(`Connect hover contrast remains readable at ${width}px`, async ({ page }) => {
