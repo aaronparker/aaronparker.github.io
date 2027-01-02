@@ -1,12 +1,17 @@
 // Accent colour theme — apply before paint to prevent flash
 (function () {
   var t = localStorage.getItem('accent-theme');
+  if (t === 'rainbow') {
+    t = 'blue';
+    localStorage.setItem('accent-theme', t);
+  }
   if (t) document.documentElement.classList.add('theme-' + t);
 })();
 
-var ACCENT_THEMES = ['blue', 'purple', 'pink', 'red', 'orange', 'amber', 'green', 'rainbow'];
+var ACCENT_THEMES = ['blue', 'purple', 'pink', 'red', 'orange', 'amber', 'green'];
 
 function setAccentTheme(name) {
+  if (!ACCENT_THEMES.includes(name)) return;
   ACCENT_THEMES.forEach(function (t) {
     document.documentElement.classList.remove('theme-' + t);
   });

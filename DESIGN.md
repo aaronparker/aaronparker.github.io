@@ -28,37 +28,52 @@ colors:
   border-light: "#e5e7eb"
 typography:
   sans:
-    fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
+    fontFamily: '"DM Sans Variable", "Segoe UI", system-ui, sans-serif'
+    fontFeature: "normal"
+  heading:
+    fontFamily: '"Sora Variable", "Segoe UI", system-ui, sans-serif'
     fontFeature: "normal"
   mono:
     fontFamily: '"DM Mono", ui-monospace, "Cascadia Code", monospace'
     fontFeature: "normal"
   display:
-    fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
-    fontSize: "clamp(2.25rem, 7vw, 3.75rem)"
+    fontFamily: '"Sora Variable", "Segoe UI", system-ui, sans-serif'
+    fontSize: "text-3xl sm:text-4xl lg:text-5xl"
     fontWeight: "700"
     lineHeight: "1.2"
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
+    fontFamily: '"Sora Variable", "Segoe UI", system-ui, sans-serif'
     fontSize: "1.875rem"
     fontWeight: "700"
     lineHeight: "1.2"
-    letterSpacing: "normal"
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
+    fontFamily: '"Sora Variable", "Segoe UI", system-ui, sans-serif'
     fontSize: "1.5rem"
     fontWeight: "700"
     lineHeight: "1.3"
     letterSpacing: "normal"
+  section:
+    fontFamily: '"Sora Variable", "Segoe UI", system-ui, sans-serif'
+    fontSize: "1.25rem"
+    fontWeight: "600"
+    lineHeight: "1.35"
+    letterSpacing: "normal"
+  subsection:
+    fontFamily: '"Sora Variable", "Segoe UI", system-ui, sans-serif'
+    fontSize: "1.125rem"
+    fontWeight: "600"
+    lineHeight: "1.4"
+    letterSpacing: "normal"
   body:
-    fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
+    fontFamily: '"DM Sans Variable", "Segoe UI", system-ui, sans-serif'
     fontSize: "1rem"
     fontWeight: "400"
-    lineHeight: "1.6"
+    lineHeight: "1.75"
     letterSpacing: "normal"
   label:
-    fontFamily: '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
+    fontFamily: '"DM Sans Variable", "Segoe UI", system-ui, sans-serif'
     fontSize: "0.875rem"
     fontWeight: "500"
     lineHeight: "1.4"
@@ -173,23 +188,25 @@ Eight additional curated accent colors (Blue, Purple, Pink, Red, Orange, Amber, 
 
 ## Typography
 
-**Display Font:** Geist Variable (self-hosted, variable weight)
-**Body Font:** Geist Variable (same family, tuned for screen reading)
+**Display Font:** Sora Variable (self-hosted, variable weight)
+**Body Font:** DM Sans Variable (self-hosted, tuned for screen reading)
 **Monospace Font:** DM Mono (self-hosted, code and technical elements)
 
-**Character:** Geist Variable is a humanist sans-serif with a slightly warm tone and natural stroke contrast, striking a balance between technical rigor and approachability. The family's optical sizing and variable-weight axis support responsive typography and intentional hierarchy. Paired with DM Mono, the system handles both editorial and technical content with visual distinction while maintaining cohesion.
+**Character:** Sora gives titles and headings a crisp, distinctive voice; DM Sans keeps long-form reading open and neutral. DM Mono marks code and technical literals without turning prose into a costume. The self-hosted variable sans faces support the weight steps used across the page.
 
 ### Hierarchy
 
-- **Display** (700, clamp(2.25rem, 7vw, 3.75rem), 1.2): Hero headings and page titles. Used sparingly; typically only on homepage hero or major section breaks. Responsive fluid sizing ensures readability across all screen sizes (36px–60px effective range).
-- **Headline** (700, 30px, 1.2): Post titles, major section headings, modal titles. Applied to `<h2>` in `.post-content` (override Tailwind Typography's 24px default).
-- **Title** (700, 24px, 1.3): Subsection headings, card titles, sidebar section labels. Applied to `<h3>` and `<h4>` in `.post-content`.
-- **Body** (400, 16px, 1.6): Default paragraph text, list items, and standard content. Tuned for screen reading comfort with 65–75 character optimal line length (enforced by container queries on post-content).
-- **Label** (500, 14px, 1.4, 0.025em tracking): Metadata, navigation labels, button text, form labels, and callout badges. Uses 0.025em letter-spacing for clarity at smaller sizes.
+- **Display** (700, 30px / 36px / 48px, 1.2): Responsive article titles, using Tailwind's `text-3xl sm:text-4xl lg:text-5xl` steps with balanced wrapping.
+- **Headline** (700, 30px, 1.2): H1 headings inside article content.
+- **Title** (700, 24px, 1.3): H2 section headings inside article content.
+- **Section** (600, 20px, 1.35): H3 headings inside article content.
+- **Subsection** (600, 18px, 1.4): H4 headings inside article content.
+- **Body** (400, 16px, 1.75): Paragraphs and lists in DM Sans. The article column is capped at 68ch for a comfortable reading measure.
+- **Label** (500, 14px, 1.4, 0.025em tracking): Metadata, navigation labels, button text, form labels, and callout badges. Compact dates and category tags may use 12px where density requires it.
 
 ### Named Rules
 
-**The Prose Body Rule.** Paragraph text in `.post-content` is rendered with `@apply prose prose-invert` (Tailwind Typography plugin) in dark mode, tuned for long-form reading. Max width is unconstrained in the global prose but container-limited to 65–75ch on larger screens (enforced via `.post-content`). Headings are overridden to bold (700) and tighter line-height (1.2) for visual hierarchy.
+**The Prose Body Rule.** Paragraph text in `.post-content` uses Tailwind Typography's `prose` scale in DM Sans, with dark-mode colors from `prose-invert`. The article column is limited to 68ch by `#post-main`; heading sizes and weights are explicitly stepped from H1 through H4.
 
 **The Code Styling Rule.** Inline `<code>` elements are rendered in DM Mono with background color matching the secondary surface, no backticks (`before`/`after` content removed), and monospace font applied globally. `<pre>` elements for code blocks are styled with a dark background (#1e293b), border, and syntax highlighting (via Highlight.js or Rouge).
 
@@ -390,7 +407,7 @@ The design employs subtle, measured rounding to distinguish components without s
 - **Do** use the prose component styles for `.post-content` to ensure reading comfort.
 - **Do** respect dark mode as the primary experience; optimize for it first.
 - **Do** use monospace for code, terminal output, and technical terms.
-- **Do** maintain 65–75 character line length in body text for readability.
+- **Do** maintain a 65–75ch measure in body text for readability.
 - **Do** use the 4px / 8px / 16px / 24px / 32px spacing scale consistently.
 - **Do** apply 200ms ease transitions to interactive state changes (hover, focus, press).
 - **Do** test responsive behavior on mobile (< 640px) with the sidebar overlay.

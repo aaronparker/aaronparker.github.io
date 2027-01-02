@@ -58,36 +58,6 @@ html.theme-amber  { --color-accent: #fbbf24; --color-accent-dark: #b45309; --col
 html.theme-green  { --color-accent: #4ade80; --color-accent-dark: #16a34a; --color-accent-deepest: #15803d; }
 html.theme-gray   { --color-accent: #94a3b8; --color-accent-dark: #64748b; --color-accent-deepest: #475569; }
 
-/* Rainbow theme — assigns distinct hues to headings and links */
-html.theme-rainbow {
-  --color-accent: #818cf8;
-  --color-accent-dark: #6366f1;
-  --color-accent-deepest: #4338ca;
-}
-
-/* Rainbow: distribute distinct hues across links and headings */
-html.theme-rainbow a,
-html.theme-rainbow .sidebar__nav-link,
-html.theme-rainbow .sidebar__social-link { color: #0f766e; }
-
-html.theme-rainbow h1 { color: #60a5fa; }
-html.theme-rainbow h2 { color: #c084fc; }
-html.theme-rainbow h3 { color: #f472b6; }
-html.theme-rainbow h4 { color: #f87171; }
-html.theme-rainbow h5 { color: #fb923c; }
-html.theme-rainbow h6 { color: #fbbf24; }
-html.theme-rainbow h7,
-html.theme-rainbow h8,
-html.theme-rainbow h9 { color: #4ade80; }
-
-html.theme-rainbow a:hover { color: #ffffff; }
-html.theme-rainbow .sidebar__nav-link:hover { color: #115e59; }
-
-/* Keep share badges legible on brand backgrounds in rainbow mode */
-html.theme-rainbow .post-share__btn,
-html.theme-rainbow .post-share__btn:hover,
-html.theme-rainbow .post-share__btn:visited { color: #fff; }
-
 /* Accessible theme overrides accent tokens with high-visibility yellow */
 html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --color-accent-deepest: #92400e; }
 
@@ -384,23 +354,6 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
     transition: border-color 150ms ease, padding-left 150ms ease, color 150ms ease;
   }
 
-  html.theme-rainbow #toc-container a:hover,
-  html.theme-rainbow #toc-container a:focus-visible {
-    color: #fff;
-    background-image: linear-gradient(
-      90deg,
-      #60a5fa 0%,
-      #c084fc 16.66%,
-      #f472b6 33.33%,
-      #f87171 50%,
-      #fb923c 66.66%,
-      #fbbf24 83.33%,
-      #4ade80 100%
-    );
-    border-left-color: transparent;
-    padding-left: 0.5rem;
-  }
-
   #toc-container a.toc-active {
     color: var(--color-accent);
     border-left-color: var(--color-accent);
@@ -608,7 +561,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   /* --- Post summary callout --- */
   .post-summary {
     @apply bg-slate-800 border-l-4 border-r-4 border-slate-600
-           text-slate-300 text-sm leading-relaxed
+           text-slate-300 text-base leading-relaxed
            rounded-lg px-5 py-4 mb-8;
   }
 
@@ -648,27 +601,10 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
     text-decoration: none;
   }
 
-  html:not(.theme-rainbow) .post-content a:not(.project-card):not(:has(> img)):hover {
+  .post-content a:not(.project-card):not(:has(> img)):hover {
     background-color: var(--color-accent-dark);
     color: #ffffff;
     text-decoration: none;
-  }
-
-  html.theme-rainbow .post-content a:not(.project-card):not(:has(> img)):is(:hover, :focus-visible) {
-    background-image: linear-gradient(
-      90deg,
-      #60a5fa 0%,
-      #c084fc 16.66%,
-      #f472b6 33.33%,
-      #f87171 50%,
-      #fb923c 66.66%,
-      #fbbf24 83.33%,
-      #4ade80 100%
-    );
-    color: #ffffff;
-    text-decoration: none;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
   }
 
   /* Inline code — pill style (not inside pre) */
@@ -1068,7 +1004,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .project-card__body p {
-    @apply text-slate-400 text-sm flex-1 m-0 leading-relaxed;
+    @apply text-slate-400 text-base flex-1 m-0 leading-relaxed;
   }
 
   /* When the whole card is an <a>, suppress link colour on body text */
@@ -1097,6 +1033,11 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   .resume-timeline {
     @apply my-6 pl-6 space-y-8;
     border-left: 2px solid var(--color-accent);
+  }
+
+  .about-page .post-content > p,
+  .about-page .post-content > ul {
+    max-width: 68ch;
   }
 
   .resume-entry {
@@ -1128,7 +1069,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .resume-entry__description {
-    @apply text-slate-400 text-sm leading-relaxed m-0;
+    @apply text-slate-400 text-base leading-relaxed m-0;
   }
 }
 
@@ -1167,7 +1108,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .presentation-entry__title {
-    @apply font-semibold text-slate-50 text-sm m-0;
+    @apply font-semibold text-slate-50 text-base m-0;
   }
 
   .presentation-entry__meta {
@@ -1215,7 +1156,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .award-entry__name {
-    @apply font-semibold text-slate-50 text-sm m-0;
+    @apply font-semibold text-slate-50 text-base m-0;
   }
 
   .award-entry__category {
@@ -1259,7 +1200,7 @@ html.accessible   { --color-accent: #fde047; --color-accent-dark: #fde047; --col
   }
 
   .publication-entry__title {
-    @apply font-semibold text-slate-50 text-sm m-0;
+    @apply font-semibold text-slate-50 text-base m-0;
   }
 
   .publication-entry__date {
@@ -2410,14 +2351,17 @@ div.highlight pre { border-radius: 0; border: none; }
   text-wrap: pretty;
 }
 
-/* Post content heading sizes — override Tailwind Typography */
+/* Post content heading scale — override Tailwind Typography */
 .post-content h1 { font-size: 1.875rem; font-weight: 700; } /* 30px — never overrides the page title */
-.post-content h2 { font-size: 1.75rem;  font-weight: 700; } /* 28px, was 24px/600 */
-.post-content h3 { font-size: 1.375rem; font-weight: 700; } /* 22px, was 20px/600 */
-.post-content h4 { font-size: 1.125rem; font-weight: 700; } /* 18px, was 600 */
+.post-content h2 { font-size: 1.5rem;   font-weight: 700; } /* 24px */
+.post-content h3 { font-size: 1.25rem;  font-weight: 600; } /* 20px */
+.post-content h4 { font-size: 1.125rem; font-weight: 600; } /* 18px */
 
 /* Project card titles are headings inside .post-content on the Projects page; keep the card scale */
 .post-content .project-card__body h3 { font-size: 1rem; font-weight: 600; }
+
+/* Resume entry titles are items in a timeline, not section headings. */
+.post-content .resume-entry__title { font-size: 1rem; font-weight: 600; }
 
 /* Inline images inside list items — remove prose image margins */
 .post-content li > img { margin-top: 0; margin-bottom: 0; }
