@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const menu = document.getElementById('sidebar');
   if (!toggle || !menu) return;
   const connectMenus = Array.from(document.querySelectorAll('.connect-menu'));
+  const desktopNav = document.querySelector('.topbar__primary');
+  const desktopLayout = window.matchMedia('(min-width: 900px)');
 
   function closeConnectMenus() {
     connectMenus.forEach(function (item) { item.open = false; });
@@ -37,6 +39,10 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     menu.hidden = false;
+    const mobileConnect = menu.querySelector('.connect-menu--mobile');
+    if (mobileConnect && window.matchMedia('(max-width: 899px)').matches) {
+      mobileConnect.open = true;
+    }
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close navigation');
     const first = Array.from(menu.querySelectorAll('a[href]:not([tabindex="-1"]), button:not([disabled])'))
@@ -93,12 +99,24 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!menu.contains(event.relatedTarget)) closeMenu(false);
   });
 
-  window.matchMedia('(min-width: 900px)').addEventListener('change', function () {
-    const focusInConnect = connectMenus.some(function (item) {
-      return item.open && item.contains(document.activeElement);
-    });
+  document.addEventListener('focusout', function (event) {
+    if (event.relatedTarget || !document.hasFocus()) return;
+    if (desktopLayout.matches && (event.target === toggle || menu.contains(event.target))) {
+      desktopNav.querySelector('a').focus();
+    } else if (!desktopLayout.matches && desktopNav.contains(event.target)) {
+      toggle.focus();
+    }
+  }, true);
+
+  desktopLayout.addEventListener('change', function (event) {
+    const focusInMenu = menu.contains(document.activeElement) || document.activeElement === toggle;
+    const focusInDesktopNav = desktopNav.contains(document.activeElement);
     closeConnectMenus();
-    closeMenu(menu.contains(document.activeElement));
-    if (focusInConnect) toggle.focus();
+    closeMenu(false);
+    if (event.matches && focusInMenu) {
+      desktopNav.querySelector('a').focus();
+    } else if (!event.matches && focusInDesktopNav) {
+      toggle.focus();
+    }
   });
 });

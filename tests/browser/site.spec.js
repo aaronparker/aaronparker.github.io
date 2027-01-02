@@ -114,7 +114,7 @@ for (const width of [393, 1440]) {
     await page.goto('/');
     if (width < 900) await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
     const connect = page.locator(width < 900 ? '.connect-menu--mobile' : '.connect-menu--desktop');
-    await connect.locator('summary').click();
+    if (width >= 900) await connect.locator('summary').click();
     for (const theme of ['', 'dark', 'accessible']) {
       await page.evaluate((value) => {
         document.documentElement.classList.remove('dark', 'accessible');
@@ -189,6 +189,7 @@ for (const width of [320, 899, 900, 1440]) {
     const mobile = width < 900;
     const menuToggle = page.getByRole('button', { name: 'Open navigation' });
     if (mobile) await menuToggle.click();
+    else await expect(page.locator('#sidebar-toggle')).toBeHidden();
     const navigation = page.getByRole('navigation', { name: mobile ? 'Site navigation' : 'Main navigation' });
     const links = navigation.locator(mobile ? '.sidebar__primary > a' : ':scope > a');
     await expect(links.nth(2)).toHaveText('Projects');
@@ -203,12 +204,27 @@ for (const width of [320, 899, 900, 1440]) {
     }
     const connect = page.locator(mobile ? '.connect-menu--mobile' : '.connect-menu--desktop');
     const trigger = connect.locator('summary');
+    if (mobile) {
+      await expect(connect).toHaveAttribute('open', '');
+      await expect(connect.getByRole('link', { name: 'GitHub' })).toBeVisible();
+    }
     await trigger.focus();
+    if (mobile) {
+      await page.keyboard.press('Enter');
+      await expect(connect).not.toHaveAttribute('open', '');
+    }
     await page.keyboard.press('Enter');
     await expect(connect).toHaveAttribute('open', '');
     const social = connect.getByRole('navigation', { name: 'Connect' });
     await expect(social.getByRole('link')).toHaveText(['GitHub', 'LinkedIn', 'Bluesky', 'Ko-fi', 'Spotify', 'RSS Feed']);
     await expect(social.getByRole('link', { name: 'RSS Feed' })).toHaveAttribute('href', '/feed.xml');
+    if (mobile) {
+      const panel = await navigation.boundingBox();
+      const firstLink = await links.first().boundingBox();
+      const lastLink = await social.getByRole('link', { name: 'RSS Feed' }).boundingBox();
+      expect(firstLink.y - panel.y).toBeGreaterThanOrEqual(16);
+      expect(panel.y + panel.height - (lastLink.y + lastLink.height)).toBeGreaterThanOrEqual(16);
+    }
     await page.keyboard.press('Tab');
     await expect(social.getByRole('link', { name: 'GitHub' })).toBeFocused();
     await page.keyboard.press('Escape');
@@ -219,8 +235,12 @@ for (const width of [320, 899, 900, 1440]) {
       await expect(menuToggle).toBeFocused();
     }
 
-    if (mobile) await menuToggle.click();
-    await trigger.click();
+    if (mobile) {
+      await menuToggle.click();
+      await expect(connect).toHaveAttribute('open', '');
+    } else {
+      await trigger.click();
+    }
     await page.locator('main').click({ position: { x: 10, y: 10 } });
     await expect(connect).not.toHaveAttribute('open', '');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -243,6 +263,25 @@ test('Connect restores focus when search opens and when the layout changes', asy
   await page.setViewportSize({ width: 899, height: 900 });
   await expect(connect).not.toHaveAttribute('open', '');
   await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
+});
+
+test('resizing to desktop closes the mobile menu and restores visible focus', async ({ page }) => {
+  await page.setViewportSize({ width: 899, height: 900 });
+  await page.goto('/');
+  const toggle = page.locator('#sidebar-toggle');
+  await toggle.click();
+  await expect(page.locator('#sidebar')).toBeVisible();
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect(toggle).toBeHidden();
+  await expect(page.locator('#sidebar')).toBeHidden();
+  await expect(page.locator('.topbar__primary a').first()).toBeFocused();
+
+  await page.setViewportSize({ width: 899, height: 900 });
+  await toggle.focus();
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect(page.locator('.topbar__primary a').first()).toBeFocused();
+  await page.setViewportSize({ width: 899, height: 900 });
+  await expect(toggle).toBeFocused();
 });
 
 for (const width of [390, 1440]) {
@@ -273,22 +312,23 @@ for (const width of [390, 1440]) {
         expect(await contrastRatio(active, 'textDecorationColor'), `${theme || 'light'} active underline contrast`).toBeGreaterThanOrEqual(3);
       }
 
-      await menu.click();
-      await expect(menu).toHaveAttribute('aria-expanded', 'true');
       if (width < 900) {
+        await menu.click();
+        await expect(menu).toHaveAttribute('aria-expanded', 'true');
         const active = page.locator('.sidebar__primary .sidebar__nav-link--active');
         await expect(active).toHaveCSS('text-decoration-line', 'underline');
         expect(await contrastRatio(active, 'textDecorationColor'), `${theme || 'light'} active underline contrast`).toBeGreaterThanOrEqual(3);
+        await page.mouse.move(0, 100);
+        const menuOpen = await menu.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return { background: style.backgroundColor, shadow: style.boxShadow };
+        });
+        expect(theme === 'accessible' ? menuOpen.shadow !== 'none' : menuOpen.background !== 'rgba(0, 0, 0, 0)').toBe(true);
       }
-      await page.mouse.move(0, 100);
-      const menuOpen = await menu.evaluate((el) => {
-        const style = getComputedStyle(el);
-        return { background: style.backgroundColor, shadow: style.boxShadow };
-      });
-      expect(theme === 'accessible' ? menuOpen.shadow !== 'none' : menuOpen.background !== 'rgba(0, 0, 0, 0)').toBe(true);
 
-      await trigger.click();
+      if (width >= 900) await trigger.click();
       await expect(connect).toHaveAttribute('open', '');
+      if (width < 900) await trigger.focus();
       await page.mouse.move(0, 100);
       const connectOpen = await trigger.evaluate((el) => {
         const style = getComputedStyle(el);
@@ -309,7 +349,7 @@ for (const width of [390, 1440]) {
     if (width < 900) await page.getByRole('button', { name: 'Open navigation' }).click();
     const connect = page.locator(width < 900 ? '.connect-menu--mobile' : '.connect-menu--desktop');
     const trigger = connect.locator('summary');
-    await trigger.click();
+    if (width >= 900) await trigger.click();
     for (const theme of ['', 'dark', 'accessible']) {
       await page.evaluate((value) => {
         document.documentElement.classList.remove('dark', 'accessible');
@@ -480,7 +520,8 @@ test('project cards fit a 320px viewport', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
-test('desktop menu closes on outside click and preserves accent selection', async ({ page }) => {
+test('mobile menu closes on outside click and preserves accent selection', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/');
   const toggle = page.getByRole('button', { name: 'Open navigation' });
   await toggle.click();
@@ -493,6 +534,7 @@ test('desktop menu closes on outside click and preserves accent selection', asyn
 });
 
 test('search opened from the navigation menu restores focus to its toggle', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/');
   const toggle = page.getByRole('button', { name: 'Open navigation' });
   await toggle.click();
@@ -503,8 +545,9 @@ test('search opened from the navigation menu restores focus to its toggle', asyn
 });
 
 test('navigation closes when keyboard focus leaves its toggle', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  const toggle = page.locator('#sidebar-toggle');
   await toggle.click();
   await page.keyboard.press('Shift+Tab');
   await expect(toggle).toBeFocused();

@@ -3281,6 +3281,7 @@ html:not(.dark):not(.accessible) .topbar .connect-menu__links a:hover {
 .sidebar__nav {
   flex: none;
   overflow: visible;
+  padding-block: 1rem;
 }
 
 .sidebar__primary {
@@ -3323,6 +3324,12 @@ html.accessible .topbar .connect-menu summary:hover span,
 html.accessible .topbar .connect-menu summary:hover svg {
   background-color: #fde047;
   color: #000 !important;
+}
+
+@media (min-width: 900px) {
+  #sidebar-toggle {
+    display: none;
+  }
 }
 
 @media (max-width: 899px) {

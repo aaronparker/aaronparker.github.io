@@ -18,6 +18,8 @@ This changelog covers changes to the site theme and design. It does not track ch
 - **Mobile navigation behaviour** — the menu button now uses distinct open/close icons and remains available after the navigation moved out of the desktop sidebar
 - **Simplified hamburger menu** — removed the author headshot, name, and byline from the hamburger menu
 - **Complete narrow-navigation menu** — About, Community, Projects, and Archive now appear in the hamburger menu below narrow-width breakpoints
+- **Desktop menu toggle hidden** — the hamburger button is hidden when navigation links fit in the top bar
+- **Connect links expanded by default** — opening the narrow-screen menu now reveals the Connect links without an extra interaction; the section remains collapsible
 - **Footer theme selection** — moved the colour swatches from the hamburger menu to a centered row above the footer copyright and license text
 
 ### Tables of contents
