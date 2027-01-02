@@ -2706,7 +2706,7 @@ html.accessible .view-btn--active svg {
 }
 
 /* Accent swatches — irrelevant in accessible mode */
-html.accessible .sidebar__footer {
+html.accessible .footer-theme-picker {
   display: none;
 }
 

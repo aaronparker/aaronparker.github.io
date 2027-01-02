@@ -1,28 +1,8 @@
-{% assign author = site.data.authors[site.author] | default: site.data.authors.first[1] %}
-
 <nav id="sidebar" class="sidebar" aria-label="Site navigation" hidden>
   <div class="flex flex-col h-full overflow-hidden">
-
-    <!-- Header: avatar + name + tagline + main nav -->
-    <div class="sidebar__header">
-      <div class="flex flex-col items-center text-center">
-        {% if author.picture.path %}
-        <a href="{{ '/' | relative_url }}" tabindex="-1" aria-hidden="true">
-          <img src="{{ author.picture.path | relative_url }}"
-               alt="{{ author.name }}"
-               class="sidebar__avatar mb-3">
-        </a>
-        {% endif %}
-        <a href="{{ '/' | relative_url }}" class="sidebar__name no-underline hover:opacity-80 transition-opacity">
-          {{ author.name | default: site.title }}
-        </a>
-        {% if site.description %}
-        <p class="sidebar__tagline mt-1">{{ site.description }}</p>
-        {% endif %}
-      </div>
-
-      <!-- Navigation links -->
-      <nav class="sidebar__primary flex flex-col gap-1 w-full" aria-label="Main navigation">
+    <!-- Scrollable nav section -->
+    <div class="sidebar__nav">
+      <nav class="sidebar__primary flex-col gap-1 w-full" aria-label="Main navigation">
         {% for link in site.menu %}
         <a href="{{ link.url | relative_url }}"
            class="sidebar__nav-link {% if page.url == link.url or page.url contains link.url %}sidebar__nav-link--active{% endif %}"
@@ -45,25 +25,7 @@
           Archive
         </a>
       </nav>
-    </div>
-
-    <!-- Scrollable nav section -->
-    <div class="sidebar__nav">
-
       {% include connect-menu.html variant="mobile" %}
-
     </div><!-- /sidebar__nav -->
-
-    <!-- Footer: accent swatches (always full size, always visible) -->
-    <div class="sidebar__footer">
-      <button class="accent-swatch" data-accent="blue" data-theme-label="Blue" aria-label="Blue theme" style="background-color:#3b82f6"></button>
-      <button class="accent-swatch" data-accent="purple" data-theme-label="Purple" aria-label="Purple theme" style="background-color:#a855f7"></button>
-      <button class="accent-swatch" data-accent="pink" data-theme-label="Pink" aria-label="Pink theme" style="background-color:#ec4899"></button>
-      <button class="accent-swatch" data-accent="red" data-theme-label="Red" aria-label="Red theme" style="background-color:#ef4444"></button>
-      <button class="accent-swatch" data-accent="orange" data-theme-label="Orange" aria-label="Orange theme" style="background-color:#f97316"></button>
-      <button class="accent-swatch" data-accent="amber" data-theme-label="Amber" aria-label="Amber theme" style="background-color:#f59e0b"></button>
-      <button class="accent-swatch" data-accent="green" data-theme-label="Green" aria-label="Green theme" style="background-color:#22c55e"></button>
-    </div>
-
   </div>
 </nav>
