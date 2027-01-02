@@ -56,10 +56,10 @@ author:
 menu:
   - title:             About
     url:               /about/
-  - title:             Community
-    url:               /community_review/
   - title:             Projects
     url:               /projects/
+  - title:             Community
+    url:               /community_review/
 
 # Add links to the footer.
 # Typically you'll want to link to your cookie- or privacy policy (if applicable), etc..

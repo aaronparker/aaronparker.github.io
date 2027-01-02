@@ -18,12 +18,6 @@
           {{ link.title }}
         </a>
         {% endfor %}
-        <a href="{{ '/archive/' | relative_url }}"
-           class="sidebar__nav-link {% if page.url == '/archive/' %}sidebar__nav-link--active{% endif %}"
-           {% if page.url == '/archive/' %}aria-current="page"{% endif %}>
-          {% include icons/calendar-filled.svg %}
-          Archive
-        </a>
       </nav>
       {% include connect-menu.html variant="mobile" %}
     </div><!-- /sidebar__nav -->

@@ -14,9 +14,6 @@ layout: base
          class="topbar__link{% if page.url == link.url or page.url contains link.url %} topbar__link--active{% endif %}"
          {% if page.url == link.url or page.url contains link.url %}aria-current="page"{% endif %}>{{ link.title }}</a>
       {% endfor %}
-      <a href="{{ '/archive/' | relative_url }}"
-         class="topbar__link{% if page.url == '/archive/' %} topbar__link--active{% endif %}"
-         {% if page.url == '/archive/' %}aria-current="page"{% endif %}>Archive</a>
       {% include connect-menu.html variant="desktop" %}
     </nav>
     <div class="topbar__actions">
