@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (tabletContainer) {
     tabletList = tocList.cloneNode(true);
     tabletList.removeAttribute('id');
+    tabletList.querySelectorAll('[id]').forEach(function (element) {
+      element.removeAttribute('id');
+    });
     tabletContainer.appendChild(tabletList);
 
     if (tabletToggle) {

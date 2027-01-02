@@ -3118,6 +3118,10 @@ html:not(.dark) .topbar .topbar__link {
   color: #475569;
 }
 
+html.accessible .topbar .connect-menu > summary {
+  color: var(--color-accent);
+}
+
 html:not(.dark) .topbar .topbar__link:hover,
 html:not(.dark) .topbar .topbar__link--active {
   background: #f1f5f9;
