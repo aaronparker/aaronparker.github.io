@@ -6,10 +6,7 @@ layout: base
   <div class="topbar__inner">
     <a href="{{ '/' | relative_url }}" class="topbar__brand">
       <img src="{{ '/media/stealthpuppy.png' | relative_url }}" alt="" class="w-6 h-6 rounded-sm flex-shrink-0">
-      <span class="topbar__brand-copy">
-        <span class="topbar__title">{{ site.title }}</span>
-        <span class="topbar__author">{{ site.author.name | default: site.title }}</span>
-      </span>
+      <span>{{ site.title }}</span>
     </a>
     <nav class="topbar__primary" aria-label="Main navigation">
       {% for link in site.menu %}

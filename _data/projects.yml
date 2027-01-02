@@ -6,7 +6,7 @@
   url: https://eucpilots.com/evergreen/
   tags: [PowerShell]
 
-- title: Evergreen Desktop Workbench
+- title: Evergreen Workbench (desktop)
   description: >
     EvergreenUI is a PowerShell module providing a GUI for Evergreen via the Evergreen Workbench desktop application.
     Simplifies browsing and downloading application versions. Supports Windows only.
@@ -14,9 +14,9 @@
   url: https://eucpilots.com/evergreen/workbench/
   tags: [PowerShell]
 
-- title: Evergreen Web Workbench
+- title: Evergreen Workbench (web)
   description: >
-    A web-based version of the Evergreen desktop Workbench. Tracks the latest version and download
+    A web-based version of the Evergreen Workbench. Tracks the latest version and download
     URLs for all applications supported by Evergreen. Updated every 24 hours.
   image: /assets/projects/webworkbench.jpeg
   url: https://eucpilots.com/workbench/
