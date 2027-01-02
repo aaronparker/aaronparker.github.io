@@ -92,20 +92,18 @@ test('keyboard reaches skip link and primary navigation with focus indicators', 
 });
 
 for (const width of [393, 1440]) {
-  test(`sidebar icons share aligned dimensions at ${width}px`, async ({ page }) => {
+  test(`Connect menu icons share aligned dimensions at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    if (width < 640) {
-      await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
-    }
-    const sidebar = page.getByRole('navigation', { name: 'Site navigation', exact: true });
-    await expect(sidebar).toBeVisible();
+    if (width < 900) await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+    const connect = page.locator(width < 900 ? '.connect-menu--mobile' : '.connect-menu--desktop');
+    await connect.locator('summary').click();
     for (const theme of ['', 'dark', 'accessible']) {
       await page.evaluate((value) => {
         document.documentElement.classList.remove('dark', 'accessible');
         if (value) document.documentElement.classList.add(value);
       }, theme);
-      const icons = await sidebar.locator('.sidebar__nav-link svg, .sidebar__social-link svg').evaluateAll((elements) =>
+      const icons = await connect.locator('a.sidebar__social-link svg:visible').evaluateAll((elements) =>
         elements.map((element) => {
           const rect = element.getBoundingClientRect();
           const bounds = element.getBBox();
@@ -118,7 +116,7 @@ for (const width of [393, 1440]) {
           };
         })
       );
-      expect(icons.length).toBeGreaterThan(1);
+      expect(icons.length).toBeGreaterThan(0);
       for (const icon of icons) {
         expect(icon.width).toBe(20);
         expect(icon.height).toBe(20);
@@ -166,6 +164,242 @@ for (const width of [393, 1440]) {
     }
   });
 }
+
+for (const width of [320, 899, 900, 1440]) {
+  test(`Archive and Connect navigation work at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const mobile = width < 900;
+    const menuToggle = page.getByRole('button', { name: 'Open navigation' });
+    if (mobile) await menuToggle.click();
+    const navigation = page.getByRole('navigation', { name: mobile ? 'Site navigation' : 'Main navigation' });
+    const links = navigation.locator(mobile ? '.sidebar__primary > a' : ':scope > a');
+    await expect(links.nth(2)).toHaveText('Projects');
+    await expect(links.nth(3)).toHaveText('Archive');
+    await expect(links.nth(3)).toHaveAttribute('href', '/archive/');
+    if (!mobile) {
+      const bounds = await page.evaluate(() => ({
+        navigation: document.querySelector('.topbar__primary').getBoundingClientRect().right,
+        actions: document.querySelector('.topbar__actions').getBoundingClientRect().left,
+      }));
+      expect(bounds.navigation).toBeLessThanOrEqual(bounds.actions);
+    }
+    const connect = page.locator(mobile ? '.connect-menu--mobile' : '.connect-menu--desktop');
+    const trigger = connect.locator('summary');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(connect).toHaveAttribute('open', '');
+    const social = connect.getByRole('navigation', { name: 'Connect' });
+    await expect(social.getByRole('link')).toHaveText(['GitHub', 'LinkedIn', 'Bluesky', 'Ko-fi', 'Spotify', 'RSS Feed']);
+    await expect(social.getByRole('link', { name: 'RSS Feed' })).toHaveAttribute('href', '/feed.xml');
+    await page.keyboard.press('Tab');
+    await expect(social.getByRole('link', { name: 'GitHub' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(connect).not.toHaveAttribute('open', '');
+    await expect(trigger).toBeFocused();
+    if (mobile) {
+      await page.keyboard.press('Escape');
+      await expect(menuToggle).toBeFocused();
+    }
+
+    if (mobile) await menuToggle.click();
+    await trigger.click();
+    await page.locator('main').click({ position: { x: 10, y: 10 } });
+    await expect(connect).not.toHaveAttribute('open', '');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('Connect restores focus when search opens and when the layout changes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const connect = page.locator('.connect-menu--desktop');
+  const trigger = connect.locator('summary');
+  await trigger.click();
+  await connect.getByRole('link', { name: 'GitHub' }).focus();
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await connect.getByRole('link', { name: 'GitHub' }).focus();
+  await page.setViewportSize({ width: 899, height: 900 });
+  await expect(connect).not.toHaveAttribute('open', '');
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
+});
+
+for (const width of [390, 1440]) {
+  test(`Connect hover contrast remains readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.addStyleTag({ content: '* { transition: none !important; }' });
+    if (width < 900) await page.getByRole('button', { name: 'Open navigation' }).click();
+    const connect = page.locator(width < 900 ? '.connect-menu--mobile' : '.connect-menu--desktop');
+    const trigger = connect.locator('summary');
+    await trigger.click();
+    for (const theme of ['', 'dark', 'accessible']) {
+      await page.evaluate((value) => {
+        document.documentElement.classList.remove('dark', 'accessible');
+        if (value) document.documentElement.classList.add(value);
+      }, theme);
+      for (const element of [trigger, connect.getByRole('link', { name: 'GitHub' })]) {
+        await element.hover();
+        const contrast = await element.evaluate((el) => {
+          const style = getComputedStyle(el);
+          const context = document.createElement('canvas').getContext('2d');
+          const luminance = (color) => {
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            const values = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3).map((value) => value / 255);
+            const channels = values.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+          };
+          const colors = [luminance(style.color), luminance(style.backgroundColor)].sort((a, b) => b - a);
+          return { ratio: (colors[0] + 0.05) / (colors[1] + 0.05), color: style.color, background: style.backgroundColor, tag: el.tagName };
+        });
+        expect(contrast.ratio, `${theme || 'light'} mode: ${JSON.stringify(contrast)}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}
+
+test('desktop navigation and content share a centered width', async ({ page }) => {
+  await page.setViewportSize({ width: 1800, height: 900 });
+  await page.goto('/');
+  const bounds = await page.evaluate(() => {
+    const header = document.querySelector('.topbar').getBoundingClientRect();
+    const main = document.querySelector('.main-content').getBoundingClientRect();
+    return { headerLeft: header.left, headerRight: header.right, mainLeft: main.left, mainRight: main.right, viewport: innerWidth };
+  });
+  expect(bounds.headerLeft).toBeCloseTo(bounds.mainLeft, 1);
+  expect(bounds.headerRight).toBeCloseTo(bounds.mainRight, 1);
+  expect(bounds.mainLeft).toBeCloseTo(bounds.viewport - bounds.mainRight, 1);
+  expect(bounds.mainLeft).toBeGreaterThan(0);
+});
+
+for (const width of [1280, 1440, 1800]) {
+  test(`article and TOC share the centered area at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(article.url);
+    await page.evaluate(() => document.fonts.ready);
+    const dimensions = await page.evaluate(() => {
+      const main = document.querySelector('#post-main');
+      const row = main.parentElement;
+      const toc = document.querySelector('aside[data-toc-shell]');
+      const measure = document.createElement('span');
+      measure.style.cssText = 'position: absolute; width: 68ch';
+      main.appendChild(measure);
+      const oldWidth = measure.getBoundingClientRect().width;
+      measure.remove();
+      const content = main.getBoundingClientRect();
+      const sidebar = toc.getBoundingClientRect();
+      const container = row.getBoundingClientRect();
+      return {
+        oldWidth,
+        contentWidth: content.width,
+        contentRight: content.right,
+        tocLeft: sidebar.left,
+        tocRight: sidebar.right,
+        innerRight: container.right - parseFloat(getComputedStyle(row).paddingRight),
+        viewport: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      };
+    });
+    await expect(page.locator('#toc-container')).toBeVisible();
+    expect(dimensions.contentWidth).toBeGreaterThan(dimensions.oldWidth);
+    expect(dimensions.tocLeft - dimensions.contentRight).toBeGreaterThanOrEqual(32);
+    expect(dimensions.tocRight).toBeCloseTo(dimensions.innerRight, 1);
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.viewport);
+  });
+}
+
+test('homepage displays twelve posts without duplicating the next page', async ({ page }) => {
+  await page.goto('/');
+  const firstPage = await page.locator('#posts-container a.post-card__title').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(firstPage).toHaveLength(12);
+  await page.getByRole('link', { name: 'Older posts' }).click();
+  const secondPage = await page.locator('#posts-container a.post-card__title').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(secondPage).toHaveLength(12);
+  expect(secondPage.filter((href) => firstPage.includes(href))).toEqual([]);
+});
+
+for (const [width, columns] of [[320, 1], [768, 2], [1440, 3], [1800, 3]]) {
+  test(`project grid has ${columns} columns at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/projects/');
+    const grid = page.locator('#project-grid');
+    await expect(grid).toHaveCSS('grid-template-columns', new RegExp(`^(?:\\S+\\s+){${columns - 1}}\\S+$`));
+    await page.getByRole('button', { name: 'List view' }).click();
+    await expect(grid).toHaveCSS('grid-template-columns', /^\S+$/);
+  });
+}
+
+for (const route of ['/about/', '/community_review/', '/projects/']) {
+  test(`page content fills the centered shell: ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const sizes = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      const container = main.firstElementChild;
+      const content = container.querySelector('.post-content');
+      return {
+        main: main.getBoundingClientRect().width,
+        container: container.getBoundingClientRect().width,
+        content: content.getBoundingClientRect().width,
+        paragraphMaxWidth: getComputedStyle(content.querySelector('p')).maxWidth,
+      };
+    });
+    expect(sizes.container).toBeCloseTo(sizes.main, 1);
+    expect(sizes.content).toBeCloseTo(sizes.main - 80, 1);
+    if (route !== '/projects/') expect(sizes.paragraphMaxWidth).toBe('none');
+  });
+}
+
+test('project cards fit a 320px viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/projects/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('desktop menu closes on outside click and preserves accent selection', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await toggle.click();
+  await page.getByRole('button', { name: 'Green theme' }).click();
+  await expect(page.getByRole('button', { name: 'Green theme' })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('main').click({ position: { x: 10, y: 10 } });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/theme-green/);
+});
+
+test('search opened from the navigation menu restores focus to its toggle', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await toggle.click();
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+});
+
+test('navigation closes when keyboard focus leaves its toggle', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await toggle.click();
+  await page.keyboard.press('Shift+Tab');
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('long posts retain reading progress after rendering related cards', async ({ page }) => {
+  await page.goto('/evergreen-workbench-v2/');
+  const progress = page.locator('#reading-progress');
+  await expect(progress).not.toHaveClass(/hidden/);
+  await page.evaluate(() => window.scrollTo(0, 1000));
+  await expect(progress).not.toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
+});
 
 test('keyboard search returns an indexed article and restores opener focus', async ({ page }) => {
   await page.goto('/');

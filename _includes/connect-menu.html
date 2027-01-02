@@ -1,0 +1,37 @@
+{% assign connect_author = site.data.authors[site.author] | default: site.data.authors.first[1] %}
+<details class="connect-menu connect-menu--{{ include.variant }}">
+  <summary class="{% if include.variant == 'desktop' %}topbar__link{% else %}sidebar__nav-link{% endif %}">
+    Connect
+    <span class="connect-menu__chevron" aria-hidden="true">{% include icons/chevron-right.svg %}</span>
+  </summary>
+  <nav class="connect-menu__links" aria-label="Connect">
+    {% if connect_author.social.github %}
+    <a href="https://github.com/{{ connect_author.social.github }}" class="sidebar__social-link" data-social="github" target="_blank" rel="noopener noreferrer">
+      {% include icons/github.svg %} GitHub
+    </a>
+    {% endif %}
+    {% if connect_author.social.linkedin %}
+    <a href="https://linkedin.com/in/{{ connect_author.social.linkedin }}" class="sidebar__social-link" data-social="linkedin" target="_blank" rel="noopener noreferrer">
+      {% include icons/linkedin.svg %} LinkedIn
+    </a>
+    {% endif %}
+    {% if connect_author.social.bluesky %}
+    <a href="https://bsky.app/profile/{{ connect_author.social.bluesky }}" class="sidebar__social-link" data-social="bluesky" target="_blank" rel="noopener noreferrer">
+      {% include icons/bluesky.svg %} Bluesky
+    </a>
+    {% endif %}
+    {% if connect_author.social.kofi %}
+    <a href="https://ko-fi.com/{{ connect_author.social.kofi }}" class="sidebar__social-link" data-social="kofi" target="_blank" rel="noopener noreferrer">
+      {% include icons/kofi.svg %} Ko-fi
+    </a>
+    {% endif %}
+    {% if connect_author.social.spotify %}
+    <a href="https://open.spotify.com/{{ connect_author.social.spotify }}" class="sidebar__social-link" data-social="spotify" target="_blank" rel="noopener noreferrer">
+      {% include icons/spotify.svg %} Spotify
+    </a>
+    {% endif %}
+    <a href="{{ '/feed.xml' | relative_url }}" class="sidebar__social-link" data-social="rss">
+      {% include icons/rss.svg %} RSS Feed
+    </a>
+  </nav>
+</details>

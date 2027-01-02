@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<div class="px-6 lg:px-10 py-8 max-w-4xl">
+<div class="px-6 lg:px-10 py-8{% unless page.full_width %} max-w-4xl{% endunless %}">
 
   {% unless page.hide_description %}
   <header class="mb-8">

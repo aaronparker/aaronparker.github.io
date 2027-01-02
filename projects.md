@@ -4,6 +4,7 @@ title: Projects
 description: Projects and tools for end-user computing, device management, and automation.
 featured: true
 hide_description: true
+full_width: true
 ---
 
 <header class="mb-8 flex items-start justify-between gap-4">

@@ -2,38 +2,44 @@
 layout: base
 ---
 
-<!-- Mobile top bar -->
 <header class="topbar">
-  <a href="{{ '/' | relative_url }}" class="flex items-center gap-2 text-gray-900 dark:text-slate-50 font-semibold text-sm no-underline truncate">
-    {{ site.title }}
-    <img src="{{ '/media/stealthpuppy.png' | relative_url }}" alt="" aria-hidden="true" class="w-6 h-6 rounded-sm flex-shrink-0">
-  </a>
-  <div class="flex items-center gap-1">
-    <button id="search-btn" class="dark-toggle" aria-label="Search">
-      {% include icons/search.svg %}
-    </button>
-    <button id="dark-toggle-mobile" class="dark-toggle" aria-label="Switch to dark mode">
-      <span class="dark:hidden">{% include icons/moon.svg %}</span>
-      <span class="hidden dark:inline">{% include icons/sun.svg %}</span>
-    </button>
-    <button id="accessible-toggle-mobile" class="dark-toggle" aria-label="Enable accessible theme" aria-pressed="false">
-      {% include icons/eye.svg %}
-    </button>
-    <button id="sidebar-toggle" class="dark-toggle lg:hidden" aria-label="Open navigation" aria-expanded="false">
-      <span class="sidebar-toggle__icon sidebar-toggle__icon--menu" aria-hidden="true">{% include icons/menu.svg %}</span>
-      <span class="sidebar-toggle__icon sidebar-toggle__icon--close" aria-hidden="true">{% include icons/x.svg %}</span>
-    </button>
+  <div class="topbar__inner">
+    <a href="{{ '/' | relative_url }}" class="topbar__brand">
+      <img src="{{ '/media/stealthpuppy.png' | relative_url }}" alt="" class="w-6 h-6 rounded-sm flex-shrink-0">
+      <span>{{ site.title }}</span>
+    </a>
+    <nav class="topbar__primary" aria-label="Main navigation">
+      {% for link in site.menu %}
+      <a href="{{ link.url | relative_url }}"
+         class="topbar__link{% if page.url == link.url or page.url contains link.url %} topbar__link--active{% endif %}"
+         {% if page.url == link.url or page.url contains link.url %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+      <a href="{{ '/archive/' | relative_url }}"
+         class="topbar__link{% if page.url == '/archive/' %} topbar__link--active{% endif %}"
+         {% if page.url == '/archive/' %}aria-current="page"{% endif %}>Archive</a>
+      {% include connect-menu.html variant="desktop" %}
+    </nav>
+    <div class="topbar__actions">
+      <button id="search-btn" class="dark-toggle" aria-label="Search">
+        {% include icons/search.svg %}
+      </button>
+      <button id="dark-toggle-mobile" class="dark-toggle" aria-label="Switch to dark mode">
+        <span class="dark:hidden">{% include icons/moon.svg %}</span>
+        <span class="hidden dark:inline">{% include icons/sun.svg %}</span>
+      </button>
+      <button id="accessible-toggle-mobile" class="dark-toggle" aria-label="Enable accessible theme" aria-pressed="false">
+        {% include icons/eye.svg %}
+      </button>
+      <button id="sidebar-toggle" class="dark-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <span class="sidebar-toggle__icon sidebar-toggle__icon--menu" aria-hidden="true">{% include icons/menu.svg %}</span>
+        <span class="sidebar-toggle__icon sidebar-toggle__icon--close" aria-hidden="true">{% include icons/x.svg %}</span>
+      </button>
+    </div>
+    {% include sidebar.html %}
+    <div id="reading-progress" class="reading-progress hidden" aria-hidden="true"></div>
   </div>
-  <div id="reading-progress" class="reading-progress hidden" aria-hidden="true"></div>
 </header>
 
-<!-- Sidebar overlay (mobile) -->
-<div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden" aria-hidden="true"></div>
-
-<!-- Sidebar -->
-{% include sidebar.html %}
-
-<!-- Main content area (offset by sidebar width on desktop) -->
 <main id="main-content" class="main-content">
   {{ content }}
   {% include footer.html %}

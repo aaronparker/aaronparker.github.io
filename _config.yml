@@ -82,7 +82,7 @@ copyright:             © 2005 - 2026. All rights reserved.
 permalink:             /:categories/:year-:month-:day-:title/
 
 # Pagination configuration (used by the `blog` layout)
-paginate:              10
+paginate:              12
 paginate_path:         /:num/
 
 
