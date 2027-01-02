@@ -8,6 +8,31 @@ permalink: /changelog/
 
 This changelog covers changes to the site theme and design. It does not track changes to individual blog posts or article content. **Note**: the site theme is not licensed for copying or modification.
 
+## 2027-01-02
+
+### Navigation
+
+- **Centered top navigation** — replaced the desktop sidebar layout with a shared, centered top bar containing the site brand, primary navigation, Archive, Connect menu, search, theme controls, and mobile menu
+- **Author branding** — the top bar now includes the stealthpuppy brand mark and Aaron Parker's name
+- **Clearer active and open states** — active navigation links, search focus, open menus, and the expanded mobile menu now have theme-aware visual feedback with consistent accent and accessible-mode treatment
+- **Mobile navigation behaviour** — the menu button now uses distinct open/close icons and remains available after the navigation moved out of the desktop sidebar
+- **Simplified hamburger menu** — removed the author headshot, name, and byline from the hamburger menu
+- **Complete narrow-navigation menu** — About, Community, Projects, and Archive now appear in the hamburger menu below narrow-width breakpoints
+- **Desktop menu toggle hidden** — the hamburger button is hidden when navigation links fit in the top bar
+- **Connect links expanded by default** — opening the narrow-screen menu now reveals the Connect links without an extra interaction; the section remains collapsible
+- **Footer theme selection** — moved the colour swatches from the hamburger menu to a centered row above the footer copyright and license text
+
+### Tables of contents
+
+- **Responsive TOCs** — shared desktop and collapsible tablet/ mobile table-of-contents components added to About and Community pages; post pages now reuse the same components
+- **TOC synchronization** — desktop and tablet TOC lists stay synchronized, with unique container IDs and the active heading behaviour preserved across breakpoints
+- **Wider post reading column** — desktop post content can expand to 80 characters while retaining the dedicated TOC column
+
+### Homepage and content
+
+- **Author introduction** — the first page of the Articles listing now shows Aaron Parker's profile drawing, role, experience, and a link to the About page
+- **Updated page and project naming** — the blog heading now reads "Articles", the homepage description reflects the Senior PM Architect role at Nerdio, and the Evergreen Workbench project names distinguish the desktop and web versions
+
 ## 2026-08-11
 
 ### Reading experience

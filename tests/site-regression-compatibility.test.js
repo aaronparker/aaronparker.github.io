@@ -4,13 +4,13 @@ const { captureFixture, checkSite, routeFromInternalUrl } = require('../scripts/
 
 function makeSite(count) {
   const postRoutes = Array.from({ length: count }, (_, index) => `/article-${index + 1}/`);
-  const paginationRoutes = Array.from({ length: Math.ceil(count / 10) - 1 }, (_, index) => `/${index + 2}/`);
+  const paginationRoutes = Array.from({ length: Math.ceil(count / 12) - 1 }, (_, index) => `/${index + 2}/`);
   const cards = (routes) => routes.map((route) => `<a class="post-card__title" href="${route}">Article</a>`).join('');
   const pages = new Map([
-    ['/', cards(postRoutes.slice(0, 10))],
+    ['/', cards(postRoutes.slice(0, 12))],
     ['/posts/', cards(postRoutes)],
     ...postRoutes.map((route) => [route, '<article></article>']),
-    ...paginationRoutes.map((route, index) => [route, cards(postRoutes.slice((index + 1) * 10, (index + 2) * 10))]),
+    ...paginationRoutes.map((route, index) => [route, cards(postRoutes.slice((index + 1) * 12, (index + 2) * 12))]),
   ]);
   return {
     pages,
@@ -29,7 +29,7 @@ function makeSite(count) {
 }
 
 function baseline() {
-  const fixture = captureFixture(makeSite(11));
+  const fixture = captureFixture(makeSite(13));
   // Fixtures captured before pagination became dynamic include numbered sitemap routes.
   fixture.staticSitemapRoutes.push('/2/');
   return fixture;
@@ -37,21 +37,21 @@ function baseline() {
 
 test('new articles and a new pagination page preserve baseline compatibility', () => {
   const fixture = baseline();
-  assert.ok(!captureFixture(makeSite(11)).staticSitemapRoutes.includes('/2/'));
-  checkSite(makeSite(11), fixture);
-  checkSite(makeSite(21), fixture);
+  assert.ok(!captureFixture(makeSite(13)).staticSitemapRoutes.includes('/2/'));
+  checkSite(makeSite(13), fixture);
+  checkSite(makeSite(25), fixture);
 });
 
 test('a baseline article cannot disappear when the archive changes', () => {
-  assert.throws(() => checkSite(makeSite(10), baseline()), /Existing article route is missing/);
+  assert.throws(() => checkSite(makeSite(12), baseline()), /Existing article route is missing/);
 });
 
 test('pagination sitemap must contain exactly the dynamically expected pages', () => {
   const fixture = baseline();
-  const missing = makeSite(21);
+  const missing = makeSite(25);
   missing.sitemapRoutes = missing.sitemapRoutes.filter((route) => route !== '/3/');
   assert.throws(() => checkSite(missing, fixture), /Pagination sitemap membership/);
-  const unexpected = makeSite(21);
+  const unexpected = makeSite(25);
   unexpected.sitemapRoutes.push('/4/');
   assert.throws(() => checkSite(unexpected, fixture), /Pagination sitemap membership/);
 });

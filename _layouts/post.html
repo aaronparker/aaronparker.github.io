@@ -3,7 +3,7 @@ layout: default
 ---
 
 {% assign words = content | number_of_words %}
-{% assign reading_time = words | divided_by: 200 | plus: 1 %}
+{% assign post_reading_time = words | divided_by: 200 | plus: 1 %}
 
 <article itemscope itemtype="http://schema.org/BlogPosting">
 
@@ -17,7 +17,7 @@ layout: default
           srcset="{{ page.image.srcset['1920w'] | relative_url }} 1920w,
                   {{ page.image.srcset['960w'] | relative_url }} 960w,
                   {{ page.image.srcset['480w'] | relative_url }} 480w"
-          sizes="(max-width: 1023px) calc(100vw - 48px), calc(100vw - 360px)">
+          sizes="(max-width: 1280px) calc(100vw - 48px), 1232px">
         {% endif %}
         <img src="{{ page.image.path | relative_url }}"
              alt=""
@@ -44,7 +44,7 @@ layout: default
           </span>
           <span class="post-meta__item">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            {{ reading_time }} min read
+            {{ post_reading_time }} min read
           </span>
           {% if page.categories.size > 0 %}
           <span class="post-meta__item">
@@ -90,7 +90,7 @@ layout: default
   <div class="flex gap-0 xl:gap-8 px-6 lg:px-10 py-8">
 
     <!-- Main content -->
-    <div id="post-main" class="min-w-0 flex-1 max-w-[68ch]">
+    <div id="post-main" class="min-w-0 flex-1 max-w-[68ch] xl:max-w-[80ch]">
 
       {% if page.image.path %}
       <!-- Hero present: title/meta shown in overlay — render tags only if show_tags: true -->
@@ -125,7 +125,7 @@ layout: default
           </span>
           <span class="post-meta__item">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            {{ reading_time }} min read
+            {{ post_reading_time }} min read
           </span>
           {% if page.categories.size > 0 %}
           <span class="post-meta__item">
@@ -211,17 +211,7 @@ layout: default
       {% endif %}
 
       {% if page.no_toc != true %}
-      <div class="toc-tablet xl:hidden" data-toc-shell>
-        <button id="toc-tablet-toggle"
-                class="toc-tablet__toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="toc-container-tablet">
-          <span>On this page</span>
-          <span class="toc-tablet__chevron" aria-hidden="true">{% include icons/chevron-right.svg %}</span>
-        </button>
-        <div id="toc-container-tablet" class="toc-tablet__panel hidden" role="navigation" aria-label="Table of contents"></div>
-      </div>
+      {% include toc-mobile.html %}
       {% endif %}
 
       <!-- Article body -->
@@ -323,7 +313,7 @@ layout: default
       })();
       </script>
 
-      {% if reading_time >= 6 %}
+      {% if post_reading_time >= 6 %}
       <script>
       (function() {
         var bar = document.getElementById('reading-progress');
@@ -366,11 +356,7 @@ layout: default
 
     <!-- TOC column — populated by toc.js -->
     {% if page.no_toc != true %}
-    <aside class="hidden xl:block flex-shrink-0" data-toc-shell role="navigation" aria-label="Table of contents">
-      <div id="toc-container">
-        <p class="toc-title">On this page</p>
-      </div>
-    </aside>
+    {% include toc-desktop.html %}
     {% endif %}
 
   </div><!-- /flex -->

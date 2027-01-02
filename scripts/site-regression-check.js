@@ -9,7 +9,7 @@ const siteRoot = path.resolve(repoRoot, optionValue('--site', '_site'));
 const baseUrl = normalizeBaseUrl(optionValue('--baseurl', ''));
 const updateFixture = process.argv.includes('--update-fixture');
 const siteOrigin = 'https://stealthpuppy.com';
-const postsPerPage = 10;
+const postsPerPage = 12;
 
 function optionValue(option, defaultValue) {
   const index = process.argv.indexOf(option);

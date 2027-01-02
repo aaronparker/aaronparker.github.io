@@ -25,7 +25,7 @@ Replace the path with the file being checked. CI runs Vale and codespell on chan
 ## Architecture
 
 - This is a Jekyll 4.4 site with a local theme. `_config.yml` configures plugins, defaults, collections, and permalinks; layouts and includes are implemented in this repository rather than a remote theme.
-- Layouts compose from `_layouts/base.html`, which owns the document shell, shared scripts, and global modals, through `_layouts/default.html`, which adds the sidebar, top bar, and page shell. Page layouts provide post, blog, category, tag, home, about, and redirect views; reusable UI lives in `_includes/`.
+- Layouts compose from `_layouts/base.html`, which owns the document shell, shared scripts, and global modals, through `_layouts/default.html`, which adds the top navigation and centered page shell. Page layouts provide post, blog, category, tag, home, about, and redirect views; reusable UI lives in `_includes/`.
 - Posts and drafts are Markdown files with Jekyll front matter. Featured categories and tags are collections. The about page reads resume, profile, publication, presentation, and award data from `_data/`.
 - Tailwind CSS v4 is configured in `assets/css/main.css` and compiled to the ignored `assets/css/style.css`. The CSS-first configuration includes the typography plugin, custom dark and accessible variants, theme tokens, and `@source` paths used to discover utility classes.
 - The JavaScript has no bundler: files in `assets/js/` are standalone browser modules loaded by the base layout. Search uses Lunr and the generated `assets/js/search-index.json`; image zoom uses medium-zoom. `scripts/` copies npm-provided fonts and vendor libraries into `assets/` and generates SVGs in `_includes/icons/`.
@@ -39,14 +39,15 @@ Replace the path with the file being checked. CI runs Vale and codespell on chan
 
 - Tailwind scans the paths declared by `@source` in `assets/css/main.css`. When adding markup outside those paths, update the source list so its utility classes are emitted.
 - Dark mode (`.dark`), accessible mode (`.accessible`), and accent themes (`.theme-{name}`) are classes on `<html>`. Their preferences are persisted in local storage. Accent colors are controlled by `--color-accent`, `--color-accent-dark`, and `--color-accent-deepest`.
-- Accessible mode uses a high-contrast yellow accent (`#fde047`). Theme values and component colors are defined in `assets/css/main.css`; use those tokens rather than introducing parallel accent colors. The sidebar width is controlled by `--sidebar-width`.
+- Accessible mode uses a high-contrast yellow accent (`#fde047`). Theme values and component colors are defined in `assets/css/main.css`; use those tokens rather than introducing parallel accent colors. The top navigation and main content share a centered maximum width.
 - `.post-content` uses Tailwind Typography. If a Tailwind utility overrides a component rule, add the necessary rule outside `@layer` blocks at the bottom of `assets/css/main.css`.
 - Image-only paragraphs in `.post-content` have dedicated spacing and line-height rules near the bottom of `main.css`; preserve those selectors when changing article image markup.
 
 ### Content and Jekyll
 
 - Posts use `/:categories/:year-:month-:day-:title/` permalinks. Keep descriptions concise for SEO and social previews. Post images can include responsive `srcset` values and attribution.
-- `featured_categories` publish at `/:name/`; `featured_tags` publish at `/tag-:name/`. Blog pagination is 10 posts per page at `/:num/`.
+- The generic page layout defaults to `max-w-4xl`; set `full_width: true` in front matter to use the centered shell's full width. The about layout uses the same width cap and adds a responsive TOC.
+- `featured_categories` publish at `/:name/`; `featured_tags` publish at `/tag-:name/`. Blog pagination is 12 posts per page at `/:num/`.
 - `page.outdated: true` forces the outdated-content notice; `false` suppresses it. Otherwise the notice appears when the last-modified year is at least two years old.
 - A post with `image.path` renders its title and metadata over the hero image; without an image, it uses the standard post heading. Keep image attribution in `image.attribution` and its responsive sources in `image.srcset`.
 - `page.series` enables navigation across posts with the same series value, ordered by `series_part`.
@@ -59,7 +60,7 @@ Replace the path with the file being checked. CI runs Vale and codespell on chan
 
 - `dark-mode.js` reads the saved light/dark choice and system preference. Accessible mode overrides dark mode; switching modes updates the classes and saved preferences.
 - `accent-theme.js` reads and writes `localStorage['accent-theme']` and applies `.theme-{name}` to `<html>`.
-- `toc.js` moves Kramdown's `#markdown-toc` into the layout's TOC containers and uses an `IntersectionObserver` to highlight the active heading. The TOC is hidden below the `xl` breakpoint.
+- `toc.js` moves Kramdown's `#markdown-toc` into the layout's TOC containers and uses an `IntersectionObserver` to highlight the active heading. Below `xl`, posts show the toggle from `md` upward; about pages show it at all widths.
 - `keyboard-shortcuts.js` maps `/` to search, `?` to the shortcuts dialog, `d` to dark mode, arrow keys to pagination, and `Esc` to closing dialogs.
 
 ### Icons and visual behavior
